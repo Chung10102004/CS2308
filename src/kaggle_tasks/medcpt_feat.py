@@ -3,6 +3,7 @@
 Ra: out/feats/medcpt/<bộ>__<split>.tsv  (qid, docid, score)
 """
 import json
+import os
 
 import torch
 from transformers import AutoModel, AutoTokenizer
@@ -34,7 +35,15 @@ def main():
     am = AutoModel.from_pretrained(A_ID).to(dev).eval()
     if dev == "cuda":
         qm, am = qm.half(), am.half()
-    for ds, info in pack.manifest["datasets"].items():
+    todo = dict(pack.manifest["datasets"])
+    if os.environ.get("MEDCPT_EXTRA") == "1":
+        todo = {}
+        for r in pack.extra:
+            todo.update(json.loads((r / "PACK2_MANIFEST.json").read_text())["datasets"])
+    only = os.environ.get("MEDCPT_ONLY")                    # vd. "bioasq,ohsumed": chỉ tập test của các bộ này (đủ cho LambdaMART, chạy được trên CPU)
+    if only:
+        todo = {d: {"runs": [f"{d}__test"]} for d in only.split(",")}
+    for ds, info in todo.items():
         corpus = pack.corpus(ds)
         jobs = []
         for rname in info["runs"]:
@@ -45,7 +54,7 @@ def main():
         A = encode(am, atok, [(corpus[d].get("title") or "", corpus[d].get("text") or "") for d in dids], 512, dev, pairs=True)
         pos = {d: i for i, d in enumerate(dids)}
         for split, cand, qs, qids in jobs:
-            Q = encode(qm, qtok, [qs[q] for q in qids], 64, dev)
+            Q = encode(qm, qtok, [qs[q] for q in qids], 256 if ds == "trec-ct" else 64, dev)      # hồ sơ bệnh nhân dài ~180 token
             p = out / "feats" / "medcpt" / f"{ds}__{split}.tsv"
             p.parent.mkdir(parents=True, exist_ok=True)
             with open(p, "w") as f:

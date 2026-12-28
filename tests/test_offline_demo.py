@@ -18,3 +18,13 @@ def test_offline_demo_rejects_unknown_dataset():
     from src.demo import offline_app
     with pytest.raises(ValueError):
         offline_app.dataset_data("../../API.json")
+
+
+def test_offline_demo_shows_gold_labels_from_test_qrels():
+    """Gói Kaggle không có nhãn test; demo phải đọc nhãn từ dữ liệu gốc, không được ra toàn 'chưa có nhãn'."""
+    from src.demo import offline_app
+    from src.utils.paths import ROOT
+    if not (ROOT / "data/raw/beir/trec-covid/qrels/test.tsv").exists():
+        pytest.skip("thiếu dữ liệu gốc")
+    r = offline_app.demo_result("trec-covid", "9")
+    assert any(d["relevance"] is not None for d in r["before"] + r["after"])

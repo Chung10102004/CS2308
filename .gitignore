@@ -16,4 +16,5 @@ results/kaggle/*/out/*.pt
 results/kaggle/*/out/words.json
 results/kaggle/medcpt_feat/out/feats/
 results/runs/*/train/
-results/runs/*/dev/
+# run tải về từ Kaggle đã được chép sang results/runs/ (tránh lưu hai bản)
+results/kaggle/*/out/runs/

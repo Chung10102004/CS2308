@@ -229,7 +229,7 @@ def table_improvements():
                 cells.append(DASH)
                 continue
             v = [evaluate(load_qrels(d, "test"), read_run(r))["nDCG@10"] for r in runs]
-            cells.append(f"{100 * np.mean(v):.2f}" + (f" ± {100 * np.std(v):.2f}" if len(v) > 1 else ""))
+            cells.append(f"{100 * np.mean(v):.2f}" + (f" ± {100 * np.std(v, ddof=1):.2f}" if len(v) > 1 else ""))
         dv = f"{np.mean(devs):.4f}" if devs else DASH
         mark = " ← chọn (R2b)" if sel.get("chosen") == tag else ""
         o.append(f"| {label}{mark} | {len(devs)} | {dv} | " + " | ".join(cells) + " |")

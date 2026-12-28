@@ -19,7 +19,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.nn.utils.rnn import pack_padded_sequence, pad_packed_sequence
 
-from .common import (E2_VARIANTS, SMOKE, TEST_SETS, Pack, Timer, doc_text, gpu_name, ndcg10, out_dir, run_name,
+from .common import (CONTROL, E2_VARIANTS, NEW_BIO, SMOKE, TEST_SETS, Pack, Timer, clean_train, doc_text, gpu_name, ndcg10, out_dir, run_name,
                      write_run)
 
 TOKEN = re.compile(r"[a-z0-9]+(?:[-'][a-z0-9]+)*")
@@ -36,12 +36,24 @@ OOV_MODE = os.environ.get("BILSTM_OOV", "random")          # random | alacarte
 OOV_TRAIN = os.environ.get("BILSTM_OOV_TRAIN", "0") == "1"
 ABLATION = os.environ.get("BILSTM_ABLATION", "0") == "1"
 DEV_RUNS = os.environ.get("BILSTM_DEV_RUNS", "0") == "1"
-TRAIN_SETS = [("nfcorpus", "train"), ("scifact", "train")]
-DEV_SETS = [("nfcorpus", "dev"), ("scifact", "dev")]
+TRAIN_ON = os.environ.get("BILSTM_TRAIN", "nfcorpus,scifact").split(",")
+TRAIN_SETS = [(d, "train") for d in TRAIN_ON]
+DEV_SETS = [(d, "dev") for d in TRAIN_ON]
+# v1/v2 lấy bài đúng từ toàn bộ qrels nhưng bài sai chỉ từ BM25 top-100 → bài đúng lúc train ít trùng từ hơn bài sai.
+# POS_POOL=1: bài đúng cũng chỉ lấy trong top-100 (đúng phân phối lúc rerank) — phép thử cho giả thuyết "lấy mẫu lệch".
+POS_POOL = os.environ.get("BILSTM_POS_POOL", "0") == "1"
+EXTRA = os.environ.get("BILSTM_EXTRA", "0") == "1"          # chấm thêm các bộ mở rộng; dùng emb cắt theo vocab hợp nhất
+MAX_GROUPS = int(os.environ.get("BILSTM_MAX_GROUPS", "0"))   # >0: cắt số nhóm mỗi epoch (để hai cách lấy mẫu có cùng lượng dữ liệu)
+PARALLEL = os.environ.get("BILSTM_PARALLEL")                # JSON: danh sách env, mỗi cấu hình một GPU
+if EXTRA:
+    TEST_SETS = TEST_SETS + NEW_BIO + CONTROL
 
 
 def find_emb() -> Path:
     from .common import find_pack
+    if EXTRA:                                 # emb của vocab hợp nhất = bản có nhiều từ nhất trong các input
+        c = [p.parent for p in Path("/kaggle/input").rglob("emb.npy")]
+        return max(c, key=lambda d: (d / "words.json").stat().st_size)
     try:
         v2 = find_pack() / "emb_v2"          # có cả vector gốc (found) lẫn vector suy ra (imputed)
         if (v2 / "emb.npy").exists():
@@ -151,16 +163,25 @@ class Data:
         groups = []
         for ds, split in TRAIN_SETS:
             qs, cand, qrels = self.pack.queries(ds, split), self.pack.run(ds, split), self.pack.qrels(ds, split)
+            bad = set()
+            if ds == "bioasq":                # cùng bộ lọc rò rỉ với BioRerank
+                if not hasattr(self, "_clean"):
+                    self._clean = clean_train(self.pack, ds)
+                    print("lọc rò rỉ:", self._clean[2], flush=True)
+                qs, bad, _ = self._clean
             for qid, text in qs.items():
-                pos = [d for d, r in qrels.get(qid, {}).items() if r > 0 and d in self.pack.corpus(ds)]
-                neg = [d for d, _ in cand.get(qid, []) if qrels.get(qid, {}).get(d, 0) <= 0]
+                pos = [d for d, r in qrels.get(qid, {}).items() if r > 0 and d in self.pack.corpus(ds) and d not in bad]
+                neg = [d for d, _ in cand.get(qid, []) if qrels.get(qid, {}).get(d, 0) <= 0 and d not in bad]
+                if POS_POOL:
+                    pool = {d for d, _ in cand.get(qid, [])}
+                    pos = [d for d in pos if d in pool]
                 if not pos or not neg:
                     continue
                 for p in rng.sample(pos, min(2, len(pos))):
                     ns = rng.sample(neg, GROUP - 1) if len(neg) >= GROUP - 1 else rng.choices(neg, k=GROUP - 1)
                     groups.append((self.vocab.ids(text, QLEN), [self.doc_ids(ds, d) for d in [p] + ns]))
         rng.shuffle(groups)
-        return groups
+        return groups[:MAX_GROUPS] if MAX_GROUPS else groups
 
 
 @torch.no_grad()
@@ -275,6 +296,16 @@ def run_config(pack, out, dev, tag, seeds, oov_mode, use_em, lat_first=True):
 
 
 def main():
+    if PARALLEL:
+        import subprocess
+        import sys
+        ps = [subprocess.Popen([sys.executable, "-c", f"import sys; sys.path[:0]={sys.path[:1]!r}; "
+                                "from src.kaggle_tasks import bilstm as b; b.main()"],
+                               env={**{k: v for k, v in os.environ.items() if k != "BILSTM_PARALLEL"}, **e,
+                                    "CUDA_VISIBLE_DEVICES": str(i % max(1, torch.cuda.device_count()))}) for i, e in enumerate(json.loads(PARALLEL))]
+        if any([p.wait() for p in ps]):
+            raise SystemExit("một cấu hình BiLSTM lỗi")
+        return
     pack, out = Pack(), out_dir("bilstm")
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     if ABLATION:   # bỏ từng thành phần của v2, seed 0

@@ -23,6 +23,47 @@ PREFIX = ('<|im_start|>system\nJudge whether the Document meets the requirements
 SUFFIX = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
 MAX_DOC, BATCH = int(os.environ.get("QWEN_MAX_DOC", "512")), int(os.environ.get("QWEN_BATCH", "8"))
 SETS = TEST_SETS + [("nfcorpus", "dev"), ("scifact", "dev")]
+if os.environ.get("QWEN_SETS"):                           # vd. "bioasq,ohsumed,trec-ct"
+    SETS = [(d, "test") for d in os.environ["QWEN_SETS"].split(",")]
+
+
+MAX_Q = 384
+
+
+def cut(tok, text, n):
+    """Cắt còn n token rồi giải mã lại, để chuỗi cuối được token hóa MỘT lần đúng như model card."""
+    ids = tok.encode(text, add_special_tokens=False)
+    return text if len(ids) <= n else tok.decode(ids[:n], skip_special_tokens=True)
+
+
+def build(tok, query, docs, max_doc, instruct=INSTRUCT, cache=None):
+    """Chuỗi token cho từng cặp, đúng định dạng chính thức của Qwen3-Reranker. Dùng chung cho mọi cỡ và mọi bản tinh chỉnh."""
+    pre, suf = tok.encode(PREFIX, add_special_tokens=False), tok.encode(SUFFIX, add_special_tokens=False)
+    q, cache = cut(tok, query, MAX_Q), {} if cache is None else cache
+    ds = []
+    for d in docs:
+        k = (hash(d), max_doc)
+        if k not in cache:
+            cache[k] = cut(tok, d[:12000], max_doc)
+        ds.append(cache[k])
+    enc = tok([f"<Instruct>: {instruct}\n<Query>: {q}\n<Document>: {d}" for d in ds], add_special_tokens=False)["input_ids"]
+    return [pre + e + suf for e in enc]
+
+
+def yes_minus_no(model, tok, seqs, dev):
+    """logit(yes) − logit(no) ở token cuối, tính lớp ra ở float32 (fp16 làm nhiều điểm bị tròn thành hòa)."""
+    L = max(map(len, seqs))
+    ids = torch.full((len(seqs), L), tok.pad_token_id, dtype=torch.long)
+    att = torch.zeros((len(seqs), L), dtype=torch.long)
+    for r, s in enumerate(seqs):                     # đệm bên trái để token cuối là token cần đọc
+        ids[r, L - len(s):] = torch.tensor(s)
+        att[r, L - len(s):] = 1
+    core = model.get_base_model() if hasattr(model, "get_base_model") else model
+    h = core.model(input_ids=ids.to(dev), attention_mask=att.to(dev)).last_hidden_state[:, -1]
+    W = core.lm_head.weight[[tok.convert_tokens_to_ids("yes"), tok.convert_tokens_to_ids("no")]].float()
+    with torch.autocast("cuda", enabled=False):
+        z = h.float() @ W.T
+    return z[:, 0] - z[:, 1]
 
 
 class Scorer:
@@ -31,32 +72,16 @@ class Scorer:
         self.tok = AutoTokenizer.from_pretrained(MODEL, padding_side="left")
         dtype = torch.float16 if device.startswith("cuda") else torch.float32
         self.model = AutoModelForCausalLM.from_pretrained(MODEL, torch_dtype=dtype).to(device).eval()
-        self.yes = self.tok.convert_tokens_to_ids("yes")
-        self.no = self.tok.convert_tokens_to_ids("no")
-        self.pre = self.tok.encode(PREFIX, add_special_tokens=False)
-        self.suf = self.tok.encode(SUFFIX, add_special_tokens=False)
-
-    def _ids(self, query, doc):
-        d = self.tok.encode(doc, add_special_tokens=False)[:MAX_DOC]
-        body = self.tok.encode(f"<Instruct>: {INSTRUCT}\n<Query>: {query}\n<Document>: ", add_special_tokens=False)
-        return self.pre + body + d + self.suf
+        self.cache = {}
 
     @torch.inference_mode()
     def score(self, query, docs):
-        seqs = [self._ids(query, d) for d in docs]
+        seqs = build(self.tok, query, docs, MAX_DOC, cache=self.cache)
         order = sorted(range(len(seqs)), key=lambda i: -len(seqs[i]))
         out = [0.0] * len(seqs)
         for s in range(0, len(order), BATCH):
             idx = order[s:s + BATCH]
-            L = max(len(seqs[i]) for i in idx)
-            ids = torch.full((len(idx), L), self.tok.pad_token_id, dtype=torch.long)
-            att = torch.zeros((len(idx), L), dtype=torch.long)
-            for r, i in enumerate(idx):          # đệm bên trái để token cuối là token cần đọc
-                ids[r, L - len(seqs[i]):] = torch.tensor(seqs[i])
-                att[r, L - len(seqs[i]):] = 1
-            logits = self.model(input_ids=ids.to(self.dev), attention_mask=att.to(self.dev)).logits[:, -1, :]
-            sc = (logits[:, self.yes] - logits[:, self.no]).float().tolist()
-            for i, v in zip(idx, sc):
+            for i, v in zip(idx, yes_minus_no(self.model, self.tok, [seqs[i] for i in idx], self.dev).tolist()):
                 out[i] = v
         return out
 

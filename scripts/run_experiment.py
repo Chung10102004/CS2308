@@ -40,7 +40,7 @@ def summarize(qrels, runs, restrict_to=None):
     ms = [evaluate(qrels, r, restrict_to=restrict_to) for r in runs]
     keys = ms[0].keys()
     out = {k: float(np.mean([m[k] for m in ms])) for k in keys}
-    out.update({f"{k}_sd": float(np.std([m[k] for m in ms])) for k in keys} if len(ms) > 1 else {})
+    out.update({f"{k}_sd": float(np.std([m[k] for m in ms], ddof=1)) for k in keys} if len(ms) > 1 else {})
     pq = [per_query(qrels if restrict_to is None else {q: v for q, v in qrels.items() if q in set(restrict_to)}, r)
           for r in runs]
     out["per_query"] = {q: float(np.mean([p[q] for p in pq])) for q in pq[0]}

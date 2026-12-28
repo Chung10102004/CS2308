@@ -10,7 +10,7 @@ MEDCPT = "Jin et al. 2023, MedCPT, arXiv:2307.00589, Table 1 (first-stage khác:
 
 # (tên, nhóm/thế hệ, năm, {bộ: nDCG@10}, nguồn, ghi chú)
 ABDALLAH_ROWS = [
-    ("BM25", "Lexical", 1994, {"trec-covid": 59.47, "nfcorpus": 30.75, "scifact": 67.89}, ABDALLAH + ", Table 2/3", ""),
+    ("BM25", "Lexical", 1994, {"trec-covid": 59.47, "nfcorpus": 30.75, "scifact": 67.89}, RANKGPT, "Abdallah et al. không in dòng BM25; số lấy từ RankGPT Table 1"),
     ("monoBERT (340M)", "Cross-encoder", 2019, {"trec-covid": 70.01, "nfcorpus": 36.88, "scifact": 71.36}, ABDALLAH + ", Table 2", ""),
     ("bge-reranker-base", "Cross-encoder", 2023, {"trec-covid": 67.50, "nfcorpus": 31.10, "scifact": 70.60}, ABDALLAH + ", Table 2", ""),
     ("bge-reranker-large", "Cross-encoder", 2023, {"trec-covid": 74.30, "nfcorpus": 34.80, "scifact": 74.10}, ABDALLAH + ", Table 2", ""),
@@ -53,6 +53,9 @@ E0_TOL = {"bm25": 0.5, "default": 1.0}
 
 PYSERINI_BM25_FLAT = {"trec-covid": 59.5, "nfcorpus": 32.2}  # 0,595 và 0,322 trên trang 2CR (làm tròn 3 chữ số)
 PYSERINI_BM25_FLAT_R100 = {"trec-covid": 0.109, "nfcorpus": 0.246}
+
+DECISIONRANK = "Wu et al. 2026, DecisionRank (preprint), BM25 top-100"
+DECISIONRANK_ROWS = {"DecisionRank-8B": {"trec-covid": 86.46, "nfcorpus": 40.79, "scifact": 80.14}}
 
 MEDCPT_ROWS = {"MedCPT (retriever + CE)": {"trec-covid": 70.9, "nfcorpus": 35.5, "scifact": 76.1}}
 

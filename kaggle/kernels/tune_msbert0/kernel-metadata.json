@@ -1,0 +1,19 @@
+{
+  "id": "hoangducchung/biorerank-tune-msbert0",
+  "title": "biorerank-tune-msbert0",
+  "code_file": "kernel.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "hoangducchung/biorerank-pack",
+    "hoangducchung/biorerank-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "hoangducchung/biorerank-prep-bio",
+    "hoangducchung/biorerank-prep-nq"
+  ]
+}

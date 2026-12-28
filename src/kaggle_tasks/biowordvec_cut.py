@@ -3,6 +3,7 @@
 Đọc tuần tự thẳng từ HTTP, không lưu file gốc xuống đĩa. Ra: out/emb.npy (float32), out/words.json, out/stats.json
 """
 import json
+import re
 import time
 
 import numpy as np
@@ -10,6 +11,7 @@ import requests
 
 from .common import SMOKE, Pack, out_dir
 
+TOKEN = re.compile(r"[a-z0-9]+(?:[-'][a-z0-9]+)*")
 URL = "https://ftp.ncbi.nlm.nih.gov/pub/lu/Suppl/BioSentVec/BioWordVec_PubMed_MIMICIII_d200.vec.bin"
 
 
@@ -46,6 +48,14 @@ class Stream:
 def main():
     pack, out = Pack(), out_dir("biowordvec_cut")
     vocab = (pack.root / "vocab.txt").read_text(encoding="utf-8").split("\n")
+    seen = set(vocab)
+    for r in pack.extra:                       # hợp nhất từ vựng của mọi gói mở rộng (tài liệu + truy vấn)
+        for f in sorted((r / "corpus").glob("*.jsonl")) + sorted((r / "queries").glob("*.jsonl")):
+            for line in open(f, encoding="utf-8"):
+                for w in TOKEN.findall(line.lower()):
+                    if w not in seen:
+                        seen.add(w)
+                        vocab.append(w)
     want = {w: i for i, w in enumerate(vocab)}
     s = Stream(URL)
     n_words, dim = map(int, s.read_until(b"\n").split())

@@ -8,6 +8,7 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
+from ..data.beir_loader import load_qrels
 from ..kaggle_tasks.common import Pack
 from ..utils.io import ranking, read_json, read_run
 from ..utils.paths import PACK, RESULTS, RUNS
@@ -20,7 +21,8 @@ def dataset_data(ds):
     if ds not in DATASETS:
         raise ValueError("Unknown dataset")
     pack = Pack(PACK)
-    return {"queries": pack.queries(ds, "test"), "corpus": pack.corpus(ds), "qrels": pack.qrels(ds, "test"),
+    return {"queries": pack.queries(ds, "test"), "corpus": pack.corpus(ds), "qrels": load_qrels(ds, "test"),   # gói Kaggle cố ý không chứa nhãn test
+           
             "before": read_run(RUNS / ds / "test/bm25.trec"), "after": read_run(RUNS / ds / "test/gpt_small.trec"),
             "scores": read_json(RESULTS / "e1/e1_per_query.json")[ds]}
 

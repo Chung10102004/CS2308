@@ -2,12 +2,12 @@
 SHELL := /bin/bash
 PY := .venv/bin/python
 export JAVA_HOME ?= /usr/lib/jvm/java-21-openjdk-amd64
-export PATH := $(CURDIR)/.venv/bin:$(PATH)
+export PATH := $(CURDIR)/.venv/bin:$(HOME)/.local/bin:$(PATH)
 CONFIRM ?= 0
 SKIP_LARGE ?= 0
 API_FLAGS := $(if $(filter 1,$(CONFIRM)),--confirm,) $(if $(filter 1,$(SKIP_LARGE)),--skip-large,)
 
-.PHONY: ensemble help setup data bm25 metadata pack local kaggle-upload kaggle-run kaggle-pull lambdamart eval tables figures \
+.PHONY: paper ensemble help setup data bm25 metadata pack local kaggle-upload kaggle-run kaggle-pull lambdamart eval tables figures \
         corpus errors report demo test check-api api-dry api-run all-after-api
 
 help:
@@ -86,3 +86,10 @@ api-run: ## Chạy thí nghiệm API: make api-run CONFIRM=1 [SKIP_LARGE=1]
 	$(MAKE) report
 
 all-after-api: report ## Sau khi chạy API: chấm lại và sinh bảng/hình
+
+paper: ## Báo cáo: phân tích → bảng → hình → PDF tiếng Việt và tiếng Anh
+	$(PY) scripts/paper_analysis.py & $(PY) scripts/paper_core.py; wait
+	$(PY) scripts/paper_build.py
+	$(PY) scripts/paper_plots.py
+	cd report/paper && tectonic -X compile main.tex
+	cd report/paper/en && tectonic -X compile main.tex
