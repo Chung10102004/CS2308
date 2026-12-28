@@ -126,7 +126,8 @@ Chạy xong một seed, chấm được tám trong chín bộ; SciDocs và hai b
 - Cả năm điều kiện ghi trước đều đạt, nên kết luận về bước 2 đứng vững.
 - Dự đoán "hai bản PubMedBERT lệch nhau dưới 1,5 điểm trên trung bình y sinh": đúng (0,7 [−0,3; 1,7]).
 - Quan sát thêm, không ghi trước: trên TREC-CT, bước 2 chỉ còn +2,1 thay vì +7,4. Vì vậy bài không còn quy lợi thế trên bộ này cho cách huấn luyện xếp hạng của MedCPT.
-- Bỏ TREC-COVID, hai bước thêm 3,3 và 1,8 điểm (hiệu 1,5 [−0,7; 3,7]), thay cho 2,6 và 2,6. Bài đổi câu "hai khâu góp ngang nhau" thành "không còn thấy khâu nào góp nhiều hơn".
+- Bỏ TREC-COVID, hai bước thêm 3,3 và 1,8 điểm, thay cho 2,6 và 2,6; ở cả hai mốc, cả hai bước đều có khoảng tin cậy không chứa 0.
+- Đọc lại theo quy tắc đã ghi ở mục 1 ("bước nào có KTC 95% không chứa 0 thì được coi là có đóng góp"): trên cả sáu bộ, chỉ bước 1 đạt. Bản thảo trước viết "cả hai khâu đều góp phần", trái với quy tắc này; đã sửa.
 - Vì chỉ có một seed, mọi khoảng tin cậy ở mục này cộng thêm dao động giữa ba seed của bản học tóm tắt (sửa lúc 00:26, theo góp ý phản biện; trước đó các khoảng hẹp hơn vì bỏ qua dao động này). Kết luận không đổi.
 
 ---
@@ -138,3 +139,9 @@ Chạy MedCPT-CE chỉ với abstract trên TREC-COVID, SciFact và NFCorpus (CP
 
 - Cách đọc: nếu khoảng cách với bge-reranker-v2-m3 và mxbai trên TREC-COVID vẫn âm và mxbai vẫn hơn có ý nghĩa, điểm yếu không phải do cách nhập. Nếu khoảng cách với bge-reranker-v2-m3 còn dưới một nửa (dưới 4,6 điểm), bài phải nói rằng cách nhập góp phần lớn vào khoảng cách đó.
 - Chúng tôi đoán: MedCPT-CE cũng giảm, khoảng 2 đến 4 điểm; khoảng cách hẹp lại một chút nhưng vẫn trên 4,6.
+
+## Kết quả trên TREC-COVID, ghi lúc 01:17 ngày 29/12/2026
+
+- MedCPT-CE giảm từ 69,4 xuống 67,3 (−2,1): đúng dự đoán (2 đến 4 điểm).
+- Kém bge-reranker-v2-m3 6,9 [0,9; 13,0] thay vì 9,2; kém mxbai 14,6 [8,6; 20,6], có ý nghĩa. Theo cách đọc đã ghi, điểm yếu không phải do cách nhập.
+- SciFact và NFCorpus còn đang chạy trên CPU lúc ghi.
