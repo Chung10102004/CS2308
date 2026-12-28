@@ -1,0 +1,394 @@
+[{"stream_name":"stdout","time":10.348758458,"data":"code: {\"stamp\": \"2026-12-28 10:09:49\"}\n"}
+,{"stream_name":"stdout","time":13.837040779,"data":"GPU 0: Tesla T4 (UUID: GPU-9a7e5c12-93cf-bbb7-6007-23fbf74a8276)\n"}
+,{"stream_name":"stdout","time":13.837074434,"data":"GPU 1: Tesla T4 (UUID: GPU-3f87db0f-5cfd-e43c-3a1c-2d29080de14e)\n"}
+,{"stream_name":"stderr","time":44.050949945,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":44.326164646,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":50.054717547,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 21637.88it/s]\n"}
+,{"stream_name":"stderr","time":50.085130791,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 6958.48it/s]\n"}
+,{"stream_name":"stdout","time":102.251920706,"data":"medcpt_finfar_s0 {'train_queries_all': 5500, 'dropped_shared_gold': 0, 'test_gold_docs': 784, 'cross_dataset_dups': 1, 'train_queries': 3791, 'groups': 5000, 'max_pos_per_query': 2, 'neg_ranks': (50, 100)} dev trước [0.8481174313349524] ['Walking away from an FHA loan', 'Financed medical expenses and tax deductions']\n"}
+,{"stream_name":"stdout","time":102.730194197,"data":"medcpt_finnear_s0 {'train_queries_all': 5500, 'dropped_shared_gold': 0, 'test_gold_docs': 784, 'cross_dataset_dups': 1, 'train_queries': 3791, 'groups': 5000, 'max_pos_per_query': 2, 'neg_ranks': (0, 50)} dev trước [0.8481174313349524] ['Walking away from an FHA loan', 'Financed medical expenses and tax deductions']\n"}
+,{"stream_name":"stderr","time":103.082404614,"data":"/kaggle/tmp/code_ds/code/src/kaggle_tasks/ce_tune.py:201: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":103.082468903,"data":"  sch.step()\n"}
+,{"stream_name":"stderr","time":103.393361719,"data":"/kaggle/tmp/code_ds/code/src/kaggle_tasks/ce_tune.py:201: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":103.393404437,"data":"  sch.step()\n"}
+,{"stream_name":"stdout","time":114.971422671,"data":"medcpt_finfar_s0 25/1250 {'step': 25, 'loss': 1.077434438587113, 'sec': 13}\n"}
+,{"stream_name":"stdout","time":115.501744027,"data":"medcpt_finnear_s0 25/1250 {'step': 25, 'loss': 1.8440907218513167, 'sec': 13}\n"}
+,{"stream_name":"stdout","time":127.503556019,"data":"medcpt_finfar_s0 50/1250 {'step': 50, 'loss': 0.8492721121332306, 'sec': 25}\n"}
+,{"stream_name":"stdout","time":128.354168743,"data":"medcpt_finnear_s0 50/1250 {'step': 50, 'loss': 1.5771093576209387, 'sec': 26}\n"}
+,{"stream_name":"stdout","time":140.199053635,"data":"medcpt_finfar_s0 75/1250 {'step': 75, 'loss': 0.8798440976081895, 'sec': 38}\n"}
+,{"stream_name":"stdout","time":141.505858782,"data":"medcpt_finnear_s0 75/1250 {'step': 75, 'loss': 1.435473706217017, 'sec': 39}\n"}
+,{"stream_name":"stdout","time":152.983651646,"data":"medcpt_finfar_s0 100/1250 {'step': 100, 'loss': 0.8334429217597153, 'sec': 51}\n"}
+,{"stream_name":"stdout","time":154.847497293,"data":"medcpt_finnear_s0 100/1250 {'step': 100, 'loss': 1.2908668341580778, 'sec': 52}\n"}
+,{"stream_name":"stdout","time":165.974653885,"data":"medcpt_finfar_s0 125/1250 {'step': 125, 'loss': 0.8210191459202543, 'sec': 64}\n"}
+,{"stream_name":"stdout","time":168.411036712,"data":"medcpt_finnear_s0 125/1250 {'step': 125, 'loss': 1.4080237001308706, 'sec': 66}\n"}
+,{"stream_name":"stdout","time":178.869379164,"data":"medcpt_finfar_s0 150/1250 {'step': 150, 'loss': 0.6545365040687665, 'sec': 77}\n"}
+,{"stream_name":"stdout","time":181.912350758,"data":"medcpt_finnear_s0 150/1250 {'step': 150, 'loss': 1.2659791810103342, 'sec': 79}\n"}
+,{"stream_name":"stdout","time":191.675939021,"data":"medcpt_finfar_s0 175/1250 {'step': 175, 'loss': 1.1457606940396408, 'sec': 89}\n"}
+,{"stream_name":"stdout","time":195.179562968,"data":"medcpt_finnear_s0 175/1250 {'step': 175, 'loss': 1.3889412222243847, 'sec': 92}\n"}
+,{"stream_name":"stdout","time":204.387006064,"data":"medcpt_finfar_s0 200/1250 {'step': 200, 'loss': 0.9774403597389835, 'sec': 102}\n"}
+,{"stream_name":"stdout","time":208.331453131,"data":"medcpt_finnear_s0 200/1250 {'step': 200, 'loss': 1.420451667268062, 'sec': 106}\n"}
+,{"stream_name":"stdout","time":217.107931883,"data":"medcpt_finfar_s0 225/1250 {'step': 225, 'loss': 0.5957645908523881, 'sec': 115}\n"}
+,{"stream_name":"stdout","time":221.506052685,"data":"medcpt_finnear_s0 225/1250 {'step': 225, 'loss': 1.1112835896440083, 'sec': 119}\n"}
+,{"stream_name":"stdout","time":229.714411446,"data":"medcpt_finfar_s0 250/1250 {'step': 250, 'loss': 0.9334853861771726, 'sec': 127}\n"}
+,{"stream_name":"stdout","time":234.645096036,"data":"medcpt_finnear_s0 250/1250 {'step': 250, 'loss': 1.2966638693708956, 'sec': 132}\n"}
+,{"stream_name":"stdout","time":242.386743226,"data":"medcpt_finfar_s0 275/1250 {'step': 275, 'loss': 0.5988041647241215, 'sec': 140}\n"}
+,{"stream_name":"stdout","time":247.869051533,"data":"medcpt_finnear_s0 275/1250 {'step': 275, 'loss': 1.1802282478225243, 'sec': 145}\n"}
+,{"stream_name":"stdout","time":255.121208396,"data":"medcpt_finfar_s0 300/1250 {'step': 300, 'loss': 0.5240896236217687, 'sec': 153}\n"}
+,{"stream_name":"stdout","time":261.108770685,"data":"medcpt_finnear_s0 300/1250 {'step': 300, 'loss': 1.0882235941448015, 'sec': 158}\n"}
+,{"stream_name":"stdout","time":267.821355494,"data":"medcpt_finfar_s0 325/1250 {'step': 325, 'loss': 0.7352910343678764, 'sec': 166}\n"}
+,{"stream_name":"stdout","time":274.32093684,"data":"medcpt_finnear_s0 325/1250 {'step': 325, 'loss': 1.2445345318850014, 'sec': 172}\n"}
+,{"stream_name":"stdout","time":280.585754839,"data":"medcpt_finfar_s0 350/1250 {'step': 350, 'loss': 0.7298844652227829, 'sec': 178}\n"}
+,{"stream_name":"stdout","time":287.507472226,"data":"medcpt_finnear_s0 350/1250 {'step': 350, 'loss': 1.1520257852214855, 'sec': 185}\n"}
+,{"stream_name":"stdout","time":293.306968184,"data":"medcpt_finfar_s0 375/1250 {'step': 375, 'loss': 0.5771174034736519, 'sec': 191}\n"}
+,{"stream_name":"stdout","time":300.683795531,"data":"medcpt_finnear_s0 375/1250 {'step': 375, 'loss': 1.0379889735499819, 'sec': 198}\n"}
+,{"stream_name":"stdout","time":305.952437272,"data":"medcpt_finfar_s0 400/1250 {'step': 400, 'loss': 0.8331813415705867, 'sec': 204}\n"}
+,{"stream_name":"stdout","time":313.826657658,"data":"medcpt_finnear_s0 400/1250 {'step': 400, 'loss': 1.1575207896672872, 'sec': 211}\n"}
+,{"stream_name":"stdout","time":318.666391886,"data":"medcpt_finfar_s0 425/1250 {'step': 425, 'loss': 0.5370458969691146, 'sec': 216}\n"}
+,{"stream_name":"stdout","time":327.008675397,"data":"medcpt_finnear_s0 425/1250 {'step': 425, 'loss': 1.0970490262797101, 'sec': 224}\n"}
+,{"stream_name":"stdout","time":331.307184131,"data":"medcpt_finfar_s0 450/1250 {'step': 450, 'loss': 0.7737072355434723, 'sec': 229}\n"}
+,{"stream_name":"stdout","time":340.111024119,"data":"medcpt_finnear_s0 450/1250 {'step': 450, 'loss': 1.0248441276088125, 'sec': 237}\n"}
+,{"stream_name":"stdout","time":343.999445118,"data":"medcpt_finfar_s0 475/1250 {'step': 475, 'loss': 0.5379378228274928, 'sec': 242}\n"}
+,{"stream_name":"stdout","time":353.261190606,"data":"medcpt_finnear_s0 475/1250 {'step': 475, 'loss': 1.0175350967916892, 'sec': 251}\n"}
+,{"stream_name":"stdout","time":356.693319268,"data":"medcpt_finfar_s0 500/1250 {'step': 500, 'loss': 0.9522242221877676, 'sec': 254}\n"}
+,{"stream_name":"stdout","time":366.427963588,"data":"medcpt_finnear_s0 500/1250 {'step': 500, 'loss': 1.016542844722244, 'sec': 264}\n"}
+,{"stream_name":"stdout","time":369.460544521,"data":"medcpt_finfar_s0 525/1250 {'step': 525, 'loss': 0.6107572611122581, 'sec': 267}\n"}
+,{"stream_name":"stdout","time":379.569394546,"data":"medcpt_finnear_s0 525/1250 {'step': 525, 'loss': 1.0964185978399472, 'sec': 277}\n"}
+,{"stream_name":"stdout","time":382.189304472,"data":"medcpt_finfar_s0 550/1250 {'step': 550, 'loss': 0.6150523834309882, 'sec': 280}\n"}
+,{"stream_name":"stdout","time":392.712097406,"data":"medcpt_finnear_s0 550/1250 {'step': 550, 'loss': 1.167622060183494, 'sec': 290}\n"}
+,{"stream_name":"stdout","time":394.902476496,"data":"medcpt_finfar_s0 575/1250 {'step': 575, 'loss': 0.881169369630556, 'sec': 293}\n"}
+,{"stream_name":"stdout","time":405.838429037,"data":"medcpt_finnear_s0 575/1250 {'step': 575, 'loss': 1.2663748424936057, 'sec': 303}\n"}
+,{"stream_name":"stdout","time":407.603691224,"data":"medcpt_finfar_s0 600/1250 {'step': 600, 'loss': 0.8439867389865566, 'sec': 305}\n"}
+,{"stream_name":"stdout","time":418.969368055,"data":"medcpt_finnear_s0 600/1250 {'step': 600, 'loss': 1.0746163536972744, 'sec': 316}\n"}
+,{"stream_name":"stdout","time":420.303155367,"data":"medcpt_finfar_s0 625/1250 {'step': 625, 'loss': 0.5067479972223478, 'sec': 318}\n"}
+,{"stream_name":"stdout","time":432.104872558,"data":"medcpt_finnear_s0 625/1250 {'step': 625, 'loss': 1.0860912283280049, 'sec': 329}\n"}
+,{"stream_name":"stdout","time":432.991341637,"data":"medcpt_finfar_s0 650/1250 {'step': 650, 'loss': 0.6586290713153846, 'sec': 331}\n"}
+,{"stream_name":"stdout","time":445.232663045,"data":"medcpt_finnear_s0 650/1250 {'step': 650, 'loss': 1.0151814597682096, 'sec': 343}\n"}
+,{"stream_name":"stdout","time":445.629312922,"data":"medcpt_finfar_s0 675/1250 {'step': 675, 'loss': 0.6046144549294551, 'sec': 343}\n"}
+,{"stream_name":"stdout","time":458.334457022,"data":"medcpt_finfar_s0 700/1250 {'step': 700, 'loss': 0.8478778784254013, 'sec': 356}\n"}
+,{"stream_name":"stdout","time":458.358161359,"data":"medcpt_finnear_s0 675/1250 {'step': 675, 'loss': 1.026913249667632, 'sec': 356}\n"}
+,{"stream_name":"stdout","time":471.062642882,"data":"medcpt_finfar_s0 725/1250 {'step': 725, 'loss': 0.6492129884782989, 'sec': 369}\n"}
+,{"stream_name":"stdout","time":471.492714608,"data":"medcpt_finnear_s0 700/1250 {'step': 700, 'loss': 1.2418387057509972, 'sec': 369}\n"}
+,{"stream_name":"stdout","time":483.808577565,"data":"medcpt_finfar_s0 750/1250 {'step': 750, 'loss': 0.8620496885685992, 'sec': 382}\n"}
+,{"stream_name":"stdout","time":484.660092224,"data":"medcpt_finnear_s0 725/1250 {'step': 725, 'loss': 1.0947170956945047, 'sec': 382}\n"}
+,{"stream_name":"stdout","time":496.468313532,"data":"medcpt_finfar_s0 775/1250 {'step': 775, 'loss': 0.5801245316759086, 'sec': 394}\n"}
+,{"stream_name":"stdout","time":497.815190155,"data":"medcpt_finnear_s0 750/1250 {'step': 750, 'loss': 1.1563284475496038, 'sec': 395}\n"}
+,{"stream_name":"stdout","time":509.170917516,"data":"medcpt_finfar_s0 800/1250 {'step': 800, 'loss': 0.9518735194835631, 'sec': 407}\n"}
+,{"stream_name":"stdout","time":510.90774796,"data":"medcpt_finnear_s0 775/1250 {'step': 775, 'loss': 1.0263804641424212, 'sec': 408}\n"}
+,{"stream_name":"stdout","time":521.868894749,"data":"medcpt_finfar_s0 825/1250 {'step': 825, 'loss': 0.6441861853668519, 'sec': 420}\n"}
+,{"stream_name":"stdout","time":524.071303005,"data":"medcpt_finnear_s0 800/1250 {'step': 800, 'loss': 1.211057044161471, 'sec': 421}\n"}
+,{"stream_name":"stdout","time":534.610790751,"data":"medcpt_finfar_s0 850/1250 {'step': 850, 'loss': 0.5226153192770425, 'sec': 432}\n"}
+,{"stream_name":"stdout","time":537.195564278,"data":"medcpt_finnear_s0 825/1250 {'step': 825, 'loss': 1.071145097099652, 'sec': 434}\n"}
+,{"stream_name":"stdout","time":547.268128383,"data":"medcpt_finfar_s0 875/1250 {'step': 875, 'loss': 0.6494585963928702, 'sec': 445}\n"}
+,{"stream_name":"stdout","time":550.363013648,"data":"medcpt_finnear_s0 850/1250 {'step': 850, 'loss': 1.2176932296098675, 'sec': 448}\n"}
+,{"stream_name":"stdout","time":559.91983239,"data":"medcpt_finfar_s0 900/1250 {'step': 900, 'loss': 0.7354329379857053, 'sec': 458}\n"}
+,{"stream_name":"stdout","time":563.51359597,"data":"medcpt_finnear_s0 875/1250 {'step': 875, 'loss': 1.007425259556112, 'sec': 461}\n"}
+,{"stream_name":"stdout","time":572.621842104,"data":"medcpt_finfar_s0 925/1250 {'step': 925, 'loss': 0.5639347516869543, 'sec': 470}\n"}
+,{"stream_name":"stdout","time":576.585843056,"data":"medcpt_finnear_s0 900/1250 {'step': 900, 'loss': 0.9848389400107771, 'sec': 474}\n"}
+,{"stream_name":"stdout","time":585.311310043,"data":"medcpt_finfar_s0 950/1250 {'step': 950, 'loss': 0.6509198604474778, 'sec': 483}\n"}
+,{"stream_name":"stdout","time":589.574720257,"data":"medcpt_finnear_s0 925/1250 {'step': 925, 'loss': 0.9867355033456988, 'sec': 487}\n"}
+,{"stream_name":"stdout","time":597.986120229,"data":"medcpt_finfar_s0 975/1250 {'step': 975, 'loss': 0.5375816014221535, 'sec': 496}\n"}
+,{"stream_name":"stdout","time":602.689415014,"data":"medcpt_finnear_s0 950/1250 {'step': 950, 'loss': 1.069799808513344, 'sec': 500}\n"}
+,{"stream_name":"stdout","time":610.647621468,"data":"medcpt_finfar_s0 1000/1250 {'step': 1000, 'loss': 0.6944262979681417, 'sec': 508}\n"}
+,{"stream_name":"stdout","time":615.777767747,"data":"medcpt_finnear_s0 975/1250 {'step': 975, 'loss': 1.0245248988069215, 'sec': 513}\n"}
+,{"stream_name":"stdout","time":623.317364641,"data":"medcpt_finfar_s0 1025/1250 {'step': 1025, 'loss': 0.7396097518974563, 'sec': 521}\n"}
+,{"stream_name":"stdout","time":628.903087924,"data":"medcpt_finnear_s0 1000/1250 {'step': 1000, 'loss': 1.0698181934472815, 'sec': 526}\n"}
+,{"stream_name":"stdout","time":635.982699406,"data":"medcpt_finfar_s0 1050/1250 {'step': 1050, 'loss': 0.897937413051921, 'sec': 534}\n"}
+,{"stream_name":"stdout","time":642.036837634,"data":"medcpt_finnear_s0 1025/1250 {'step': 1025, 'loss': 1.0066286379360827, 'sec': 539}\n"}
+,{"stream_name":"stdout","time":648.678891288,"data":"medcpt_finfar_s0 1075/1250 {'step': 1075, 'loss': 0.760542551278235, 'sec': 546}\n"}
+,{"stream_name":"stdout","time":655.16924385,"data":"medcpt_finnear_s0 1050/1250 {'step': 1050, 'loss': 1.2410248677880735, 'sec': 552}\n"}
+,{"stream_name":"stdout","time":661.400961534,"data":"medcpt_finfar_s0 1100/1250 {'step': 1100, 'loss': 0.5611113480334131, 'sec': 559}\n"}
+,{"stream_name":"stdout","time":668.319794427,"data":"medcpt_finnear_s0 1075/1250 {'step': 1075, 'loss': 0.99700721047353, 'sec': 566}\n"}
+,{"stream_name":"stdout","time":674.058398206,"data":"medcpt_finfar_s0 1125/1250 {'step': 1125, 'loss': 0.38122282235110105, 'sec': 572}\n"}
+,{"stream_name":"stdout","time":681.43500447,"data":"medcpt_finnear_s0 1100/1250 {'step': 1100, 'loss': 1.037355872097105, 'sec': 579}\n"}
+,{"stream_name":"stdout","time":686.772234205,"data":"medcpt_finfar_s0 1150/1250 {'step': 1150, 'loss': 0.7699944602005292, 'sec': 585}\n"}
+,{"stream_name":"stdout","time":694.566714411,"data":"medcpt_finnear_s0 1125/1250 {'step': 1125, 'loss': 1.0928721498581582, 'sec': 592}\n"}
+,{"stream_name":"stdout","time":699.423101669,"data":"medcpt_finfar_s0 1175/1250 {'step': 1175, 'loss': 0.5569048316505767, 'sec': 597}\n"}
+,{"stream_name":"stdout","time":707.703321488,"data":"medcpt_finnear_s0 1150/1250 {'step': 1150, 'loss': 1.1289949905633694, 'sec': 605}\n"}
+,{"stream_name":"stdout","time":712.147610275,"data":"medcpt_finfar_s0 1200/1250 {'step': 1200, 'loss': 0.6186851897625952, 'sec': 610}\n"}
+,{"stream_name":"stdout","time":720.864934487,"data":"medcpt_finnear_s0 1175/1250 {'step': 1175, 'loss': 1.0795326793505229, 'sec': 618}\n"}
+,{"stream_name":"stdout","time":724.786131919,"data":"medcpt_finfar_s0 1225/1250 {'step': 1225, 'loss': 0.6907983315673083, 'sec': 623}\n"}
+,{"stream_name":"stdout","time":734.013426567,"data":"medcpt_finnear_s0 1200/1250 {'step': 1200, 'loss': 0.8745204224791087, 'sec': 631}\n"}
+,{"stream_name":"stdout","time":737.486974513,"data":"medcpt_finfar_s0 1250/1250 {'step': 1250, 'loss': 0.597323796286672, 'sec': 635}\n"}
+,{"stream_name":"stdout","time":747.167796664,"data":"medcpt_finnear_s0 1225/1250 {'step': 1225, 'loss': 1.1303553108382038, 'sec': 644}\n"}
+,{"stream_name":"stdout","time":760.281912796,"data":"medcpt_finnear_s0 1250/1250 {'step': 1250, 'loss': 0.9608973180130124, 'sec': 658}\n"}
+,{"stream_name":"stdout","time":764.236226643,"data":"medcpt_finfar_s0 dev sau [0.8481174313349524, 0.8658485484574882] None\n"}
+,{"stream_name":"stdout","time":788.89336098,"data":"medcpt_finnear_s0 dev sau [0.8481174313349524, 0.8517658961210638] None\n"}
+,{"stream_name":"stdout","time":796.861559312,"data":"medcpt_finfar_s0         trec-covid      50 truy vấn     33s\n"}
+,{"stream_name":"stdout","time":823.290523331,"data":"medcpt_finnear_s0        trec-covid      50 truy vấn     34s\n"}
+,{"stream_name":"stdout","time":833.816791236,"data":"medcpt_finfar_s0         ohsumed         63 truy vấn     37s\n"}
+,{"stream_name":"stdout","time":862.917309308,"data":"medcpt_finnear_s0        ohsumed         63 truy vấn     40s\n"}
+,{"stream_name":"stdout","time":944.33855841,"data":"medcpt_finfar_s0         trec-ct        125 truy vấn    110s\n"}
+,{"stream_name":"stdout","time":977.921356413,"data":"medcpt_finnear_s0        trec-ct        125 truy vấn    115s\n"}
+,{"stream_name":"stdout","time":1143.798283489,"data":"medcpt_finfar_s0         scifact        300 truy vấn    199s\n"}
+,{"stream_name":"stdout","time":1187.953686222,"data":"medcpt_finnear_s0        scifact        300 truy vấn    210s\n"}
+,{"stream_name":"stdout","time":1294.709714189,"data":"medcpt_finfar_s0         nfcorpus       308 truy vấn    151s\n"}
+,{"stream_name":"stdout","time":1347.277213319,"data":"medcpt_finnear_s0        nfcorpus       308 truy vấn    159s\n"}
+,{"stream_name":"stdout","time":1552.314315082,"data":"medcpt_finfar_s0         bioasq         400 truy vấn    257s\n"}
+,{"stream_name":"stdout","time":1584.463945225,"data":"medcpt_finfar_s0.Q-kw    trec-covid      50 truy vấn     32s\n"}
+,{"stream_name":"stdout","time":1617.921703156,"data":"medcpt_finfar_s0.Q-qn    trec-covid      50 truy vấn     33s\n"}
+,{"stream_name":"stdout","time":1618.815909352,"data":"medcpt_finnear_s0        bioasq         400 truy vấn    271s\n"}
+,{"stream_name":"stderr","time":1630.15781188,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":1630.589625823,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 13031.23it/s]\n"}
+,{"stream_name":"stdout","time":1653.403213393,"data":"medcpt_finnear_s0.Q-kw   trec-covid      50 truy vấn     35s\n"}
+,{"stream_name":"stdout","time":1678.258861367,"data":"medcpt_finnear_s1 {'train_queries_all': 5500, 'dropped_shared_gold': 0, 'test_gold_docs': 784, 'cross_dataset_dups': 1, 'train_queries': 3791, 'groups': 5000, 'max_pos_per_query': 2, 'neg_ranks': (0, 50)} dev trước [0.8481174313349524] ['What does ES1 refer to in this picture?', 'What prevents interest rates from rising?']\n"}
+,{"stream_name":"stderr","time":1678.92592644,"data":"/kaggle/tmp/code_ds/code/src/kaggle_tasks/ce_tune.py:201: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":1678.925963193,"data":"  sch.step()\n"}
+,{"stream_name":"stdout","time":1690.579728933,"data":"medcpt_finnear_s0.Q-qn   trec-covid      50 truy vấn     37s\n"}
+,{"stream_name":"stdout","time":1691.042160154,"data":"medcpt_finnear_s1 25/1250 {'step': 25, 'loss': 1.7610121368795684, 'sec': 13}\n"}
+,{"stream_name":"stderr","time":1702.342777428,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":1702.745546797,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 9500.71it/s]\n"}
+,{"stream_name":"stdout","time":1703.811015052,"data":"medcpt_finnear_s1 50/1250 {'step': 50, 'loss': 1.5149038046936039, 'sec': 26}\n"}
+,{"stream_name":"stdout","time":1716.620388264,"data":"medcpt_finnear_s1 75/1250 {'step': 75, 'loss': 1.647899596960051, 'sec': 38}\n"}
+,{"stream_name":"stdout","time":1729.631282847,"data":"medcpt_finnear_s1 100/1250 {'step': 100, 'loss': 1.3903496930189432, 'sec': 51}\n"}
+,{"stream_name":"stdout","time":1742.684442301,"data":"medcpt_finnear_s1 125/1250 {'step': 125, 'loss': 1.215754381623119, 'sec': 64}\n"}
+,{"stream_name":"stdout","time":1751.365884209,"data":"medcpt_finfar_s1 {'train_queries_all': 5500, 'dropped_shared_gold': 0, 'test_gold_docs': 784, 'cross_dataset_dups': 1, 'train_queries': 3791, 'groups': 5000, 'max_pos_per_query': 2, 'neg_ranks': (50, 100)} dev trước [0.8481174313349524] ['What does ES1 refer to in this picture?', 'What prevents interest rates from rising?']\n"}
+,{"stream_name":"stderr","time":1752.032039725,"data":"/kaggle/tmp/code_ds/code/src/kaggle_tasks/ce_tune.py:201: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":1752.032079702,"data":"  sch.step()\n"}
+,{"stream_name":"stdout","time":1755.676611616,"data":"medcpt_finnear_s1 150/1250 {'step': 150, 'loss': 1.4476945992407855, 'sec': 77}\n"}
+,{"stream_name":"stdout","time":1764.165180333,"data":"medcpt_finfar_s1 25/1250 {'step': 25, 'loss': 0.9798443937240063, 'sec': 13}\n"}
+,{"stream_name":"stdout","time":1768.472820896,"data":"medcpt_finnear_s1 175/1250 {'step': 175, 'loss': 1.251700770962052, 'sec': 90}\n"}
+,{"stream_name":"stdout","time":1776.99201012,"data":"medcpt_finfar_s1 50/1250 {'step': 50, 'loss': 0.7309081592107242, 'sec': 26}\n"}
+,{"stream_name":"stdout","time":1781.269127092,"data":"medcpt_finnear_s1 200/1250 {'step': 200, 'loss': 1.44466311907614, 'sec': 103}\n"}
+,{"stream_name":"stdout","time":1789.842770738,"data":"medcpt_finfar_s1 75/1250 {'step': 75, 'loss': 1.1098602788902867, 'sec': 38}\n"}
+,{"stream_name":"stdout","time":1794.178854497,"data":"medcpt_finnear_s1 225/1250 {'step': 225, 'loss': 0.9614689428266138, 'sec': 116}\n"}
+,{"stream_name":"stdout","time":1802.719034552,"data":"medcpt_finfar_s1 100/1250 {'step': 100, 'loss': 0.8532865767648786, 'sec': 51}\n"}
+,{"stream_name":"stdout","time":1807.097281628,"data":"medcpt_finnear_s1 250/1250 {'step': 250, 'loss': 1.13081489680917, 'sec': 129}\n"}
+,{"stream_name":"stdout","time":1815.71922693,"data":"medcpt_finfar_s1 125/1250 {'step': 125, 'loss': 0.646523910679141, 'sec': 64}\n"}
+,{"stream_name":"stdout","time":1820.023447146,"data":"medcpt_finnear_s1 275/1250 {'step': 275, 'loss': 1.0158323753368563, 'sec': 142}\n"}
+,{"stream_name":"stdout","time":1828.673744904,"data":"medcpt_finfar_s1 150/1250 {'step': 150, 'loss': 0.8786281706943032, 'sec': 77}\n"}
+,{"stream_name":"stdout","time":1832.934970793,"data":"medcpt_finnear_s1 300/1250 {'step': 300, 'loss': 1.072194746818859, 'sec': 155}\n"}
+,{"stream_name":"stdout","time":1841.626468224,"data":"medcpt_finfar_s1 175/1250 {'step': 175, 'loss': 0.5877861485354733, 'sec': 90}\n"}
+,{"stream_name":"stdout","time":1845.784217677,"data":"medcpt_finnear_s1 325/1250 {'step': 325, 'loss': 1.1859403429288067, 'sec': 168}\n"}
+,{"stream_name":"stdout","time":1854.526972765,"data":"medcpt_finfar_s1 200/1250 {'step': 200, 'loss': 0.8244553364315584, 'sec': 103}\n"}
+,{"stream_name":"stdout","time":1858.699052912,"data":"medcpt_finnear_s1 350/1250 {'step': 350, 'loss': 1.2648778659579694, 'sec': 180}\n"}
+,{"stream_name":"stdout","time":1867.410142029,"data":"medcpt_finfar_s1 225/1250 {'step': 225, 'loss': 0.45482178879951524, 'sec': 116}\n"}
+,{"stream_name":"stdout","time":1871.594960677,"data":"medcpt_finnear_s1 375/1250 {'step': 375, 'loss': 0.9739967741735746, 'sec': 193}\n"}
+,{"stream_name":"stdout","time":1880.252961764,"data":"medcpt_finfar_s1 250/1250 {'step': 250, 'loss': 0.7363510900694424, 'sec': 129}\n"}
+,{"stream_name":"stdout","time":1884.540850541,"data":"medcpt_finnear_s1 400/1250 {'step': 400, 'loss': 1.3549088549318549, 'sec': 206}\n"}
+,{"stream_name":"stdout","time":1893.143516313,"data":"medcpt_finfar_s1 275/1250 {'step': 275, 'loss': 0.6262444778225162, 'sec': 142}\n"}
+,{"stream_name":"stdout","time":1897.46689851,"data":"medcpt_finnear_s1 425/1250 {'step': 425, 'loss': 1.01238092251122, 'sec': 219}\n"}
+,{"stream_name":"stdout","time":1906.002235068,"data":"medcpt_finfar_s1 300/1250 {'step': 300, 'loss': 0.7576464774686005, 'sec': 155}\n"}
+,{"stream_name":"stdout","time":1910.299665604,"data":"medcpt_finnear_s1 450/1250 {'step': 450, 'loss': 1.3325509605751358, 'sec': 232}\n"}
+,{"stream_name":"stdout","time":1918.940986177,"data":"medcpt_finfar_s1 325/1250 {'step': 325, 'loss': 0.5716959092527031, 'sec': 168}\n"}
+,{"stream_name":"stdout","time":1923.21373803,"data":"medcpt_finnear_s1 475/1250 {'step': 475, 'loss': 1.0894130689720622, 'sec': 245}\n"}
+,{"stream_name":"stdout","time":1931.924414742,"data":"medcpt_finfar_s1 350/1250 {'step': 350, 'loss': 0.924137820703389, 'sec': 181}\n"}
+,{"stream_name":"stdout","time":1936.052876266,"data":"medcpt_finnear_s1 500/1250 {'step': 500, 'loss': 1.227257723010698, 'sec': 258}\n"}
+,{"stream_name":"stdout","time":1944.87242314,"data":"medcpt_finfar_s1 375/1250 {'step': 375, 'loss': 0.4979519998484637, 'sec': 194}\n"}
+,{"stream_name":"stdout","time":1948.876246558,"data":"medcpt_finnear_s1 525/1250 {'step': 525, 'loss': 1.0088100498304267, 'sec': 271}\n"}
+,{"stream_name":"stdout","time":1957.726207009,"data":"medcpt_finfar_s1 400/1250 {'step': 400, 'loss': 0.9857116288913784, 'sec': 206}\n"}
+,{"stream_name":"stdout","time":1961.661393574,"data":"medcpt_finnear_s1 550/1250 {'step': 550, 'loss': 1.3960082416818478, 'sec': 283}\n"}
+,{"stream_name":"stdout","time":1970.67608112,"data":"medcpt_finfar_s1 425/1250 {'step': 425, 'loss': 0.5786677075329902, 'sec': 219}\n"}
+,{"stream_name":"stdout","time":1974.576751914,"data":"medcpt_finnear_s1 575/1250 {'step': 575, 'loss': 1.1407613881560974, 'sec': 296}\n"}
+,{"stream_name":"stdout","time":1983.515618668,"data":"medcpt_finfar_s1 450/1250 {'step': 450, 'loss': 0.8173062463004368, 'sec': 232}\n"}
+,{"stream_name":"stdout","time":1987.423173989,"data":"medcpt_finnear_s1 600/1250 {'step': 600, 'loss': 1.1261872762808343, 'sec': 309}\n"}
+,{"stream_name":"stdout","time":1996.48130533,"data":"medcpt_finfar_s1 475/1250 {'step': 475, 'loss': 0.5984977263683555, 'sec': 245}\n"}
+,{"stream_name":"stdout","time":2000.276237708,"data":"medcpt_finnear_s1 625/1250 {'step': 625, 'loss': 1.1235021956080162, 'sec': 322}\n"}
+,{"stream_name":"stdout","time":2009.377935986,"data":"medcpt_finfar_s1 500/1250 {'step': 500, 'loss': 0.7975711401380616, 'sec': 258}\n"}
+,{"stream_name":"stdout","time":2013.162828759,"data":"medcpt_finnear_s1 650/1250 {'step': 650, 'loss': 0.9328448488749563, 'sec': 335}\n"}
+,{"stream_name":"stdout","time":2022.2288957,"data":"medcpt_finfar_s1 525/1250 {'step': 525, 'loss': 0.6262219337459706, 'sec': 271}\n"}
+,{"stream_name":"stdout","time":2026.018182839,"data":"medcpt_finnear_s1 675/1250 {'step': 675, 'loss': 1.0253714894576478, 'sec': 348}\n"}
+,{"stream_name":"stdout","time":2035.116566716,"data":"medcpt_finfar_s1 550/1250 {'step': 550, 'loss': 0.8843721824184188, 'sec': 284}\n"}
+,{"stream_name":"stdout","time":2038.890391171,"data":"medcpt_finnear_s1 700/1250 {'step': 700, 'loss': 1.019905726050638, 'sec': 361}\n"}
+,{"stream_name":"stdout","time":2048.060873494,"data":"medcpt_finfar_s1 575/1250 {'step': 575, 'loss': 0.5434760034881753, 'sec': 297}\n"}
+,{"stream_name":"stdout","time":2051.801754011,"data":"medcpt_finnear_s1 725/1250 {'step': 725, 'loss': 1.0197823157167294, 'sec': 374}\n"}
+,{"stream_name":"stdout","time":2060.910816501,"data":"medcpt_finfar_s1 600/1250 {'step': 600, 'loss': 0.8826234837680551, 'sec': 310}\n"}
+,{"stream_name":"stdout","time":2064.658606638,"data":"medcpt_finnear_s1 750/1250 {'step': 750, 'loss': 1.0574640693701804, 'sec': 386}\n"}
+,{"stream_name":"stdout","time":2073.847044161,"data":"medcpt_finfar_s1 625/1250 {'step': 625, 'loss': 0.5687760822879142, 'sec': 322}\n"}
+,{"stream_name":"stdout","time":2077.531166342,"data":"medcpt_finnear_s1 775/1250 {'step': 775, 'loss': 1.2171702400039066, 'sec': 399}\n"}
+,{"stream_name":"stdout","time":2086.740721203,"data":"medcpt_finfar_s1 650/1250 {'step': 650, 'loss': 0.7150563327060467, 'sec': 335}\n"}
+,{"stream_name":"stdout","time":2090.416231372,"data":"medcpt_finnear_s1 800/1250 {'step': 800, 'loss': 0.9699830383816151, 'sec': 412}\n"}
+,{"stream_name":"stdout","time":2099.607077197,"data":"medcpt_finfar_s1 675/1250 {'step': 675, 'loss': 0.5143939901691659, 'sec': 348}\n"}
+,{"stream_name":"stdout","time":2103.289982485,"data":"medcpt_finnear_s1 825/1250 {'step': 825, 'loss': 1.0881783331355654, 'sec': 425}\n"}
+,{"stream_name":"stdout","time":2112.477906704,"data":"medcpt_finfar_s1 700/1250 {'step': 700, 'loss': 0.7995045603955855, 'sec': 361}\n"}
+,{"stream_name":"stdout","time":2116.132151956,"data":"medcpt_finnear_s1 850/1250 {'step': 850, 'loss': 1.246060391314677, 'sec': 438}\n"}
+,{"stream_name":"stdout","time":2125.472312706,"data":"medcpt_finfar_s1 725/1250 {'step': 725, 'loss': 0.8604985271852382, 'sec': 374}\n"}
+,{"stream_name":"stdout","time":2129.056195619,"data":"medcpt_finnear_s1 875/1250 {'step': 875, 'loss': 1.2335205666418187, 'sec': 451}\n"}
+,{"stream_name":"stdout","time":2138.490283609,"data":"medcpt_finfar_s1 750/1250 {'step': 750, 'loss': 0.8722005090244168, 'sec': 387}\n"}
+,{"stream_name":"stdout","time":2141.924329268,"data":"medcpt_finnear_s1 900/1250 {'step': 900, 'loss': 0.9847014231001958, 'sec': 464}\n"}
+,{"stream_name":"stdout","time":2151.524903335,"data":"medcpt_finfar_s1 775/1250 {'step': 775, 'loss': 0.7123081113158523, 'sec': 400}\n"}
+,{"stream_name":"stdout","time":2154.806993724,"data":"medcpt_finnear_s1 925/1250 {'step': 925, 'loss': 0.9862464334536344, 'sec': 477}\n"}
+,{"stream_name":"stdout","time":2164.431979403,"data":"medcpt_finfar_s1 800/1250 {'step': 800, 'loss': 0.4842070129407826, 'sec': 413}\n"}
+,{"stream_name":"stdout","time":2167.681807933,"data":"medcpt_finnear_s1 950/1250 {'step': 950, 'loss': 1.0390210392016161, 'sec': 489}\n"}
+,{"stream_name":"stdout","time":2177.34687404,"data":"medcpt_finfar_s1 825/1250 {'step': 825, 'loss': 0.6732575604414653, 'sec': 426}\n"}
+,{"stream_name":"stdout","time":2180.598895943,"data":"medcpt_finnear_s1 975/1250 {'step': 975, 'loss': 1.0553930177152506, 'sec': 502}\n"}
+,{"stream_name":"stdout","time":2190.351830152,"data":"medcpt_finfar_s1 850/1250 {'step': 850, 'loss': 0.6960527028629185, 'sec': 439}\n"}
+,{"stream_name":"stdout","time":2193.579910155,"data":"medcpt_finnear_s1 1000/1250 {'step': 1000, 'loss': 0.94486775171099, 'sec': 515}\n"}
+,{"stream_name":"stdout","time":2203.326924598,"data":"medcpt_finfar_s1 875/1250 {'step': 875, 'loss': 0.8771733024348838, 'sec': 452}\n"}
+,{"stream_name":"stdout","time":2206.5094638,"data":"medcpt_finnear_s1 1025/1250 {'step': 1025, 'loss': 1.0601259607658722, 'sec': 528}\n"}
+,{"stream_name":"stdout","time":2216.287588624,"data":"medcpt_finfar_s1 900/1250 {'step': 900, 'loss': 0.5568562406336913, 'sec': 465}\n"}
+,{"stream_name":"stdout","time":2219.441580479,"data":"medcpt_finnear_s1 1050/1250 {'step': 1050, 'loss': 0.7969818196068446, 'sec': 541}\n"}
+,{"stream_name":"stdout","time":2229.196685505,"data":"medcpt_finfar_s1 925/1250 {'step': 925, 'loss': 0.5177799280473047, 'sec': 478}\n"}
+,{"stream_name":"stdout","time":2232.316910854,"data":"medcpt_finnear_s1 1075/1250 {'step': 1075, 'loss': 1.1326038010621415, 'sec': 554}\n"}
+,{"stream_name":"stdout","time":2242.090584772,"data":"medcpt_finfar_s1 950/1250 {'step': 950, 'loss': 0.7918322183217436, 'sec': 491}\n"}
+,{"stream_name":"stdout","time":2245.158414768,"data":"medcpt_finnear_s1 1100/1250 {'step': 1100, 'loss': 0.774221144838375, 'sec': 567}\n"}
+,{"stream_name":"stdout","time":2255.067913585,"data":"medcpt_finfar_s1 975/1250 {'step': 975, 'loss': 0.6962701019432967, 'sec': 504}\n"}
+,{"stream_name":"stdout","time":2258.048984317,"data":"medcpt_finnear_s1 1125/1250 {'step': 1125, 'loss': 0.9424128064556863, 'sec': 580}\n"}
+,{"stream_name":"stdout","time":2268.028589181,"data":"medcpt_finfar_s1 1000/1250 {'step': 1000, 'loss': 0.7101519633384413, 'sec': 517}\n"}
+,{"stream_name":"stdout","time":2270.982299212,"data":"medcpt_finnear_s1 1150/1250 {'step': 1150, 'loss': 0.974332932208199, 'sec': 593}\n"}
+,{"stream_name":"stdout","time":2280.985315407,"data":"medcpt_finfar_s1 1025/1250 {'step': 1025, 'loss': 0.5786956780126303, 'sec': 530}\n"}
+,{"stream_name":"stdout","time":2283.930768061,"data":"medcpt_finnear_s1 1175/1250 {'step': 1175, 'loss': 0.9264635104386707, 'sec': 606}\n"}
+,{"stream_name":"stdout","time":2293.872339658,"data":"medcpt_finfar_s1 1050/1250 {'step': 1050, 'loss': 0.5329881540842559, 'sec': 543}\n"}
+,{"stream_name":"stdout","time":2296.854776467,"data":"medcpt_finnear_s1 1200/1250 {'step': 1200, 'loss': 0.9952668339731281, 'sec': 619}\n"}
+,{"stream_name":"stdout","time":2306.8289965,"data":"medcpt_finfar_s1 1075/1250 {'step': 1075, 'loss': 0.5833726435617755, 'sec': 555}\n"}
+,{"stream_name":"stdout","time":2309.790529285,"data":"medcpt_finnear_s1 1225/1250 {'step': 1225, 'loss': 0.8839005688070756, 'sec': 632}\n"}
+,{"stream_name":"stdout","time":2319.777680989,"data":"medcpt_finfar_s1 1100/1250 {'step': 1100, 'loss': 0.4602353713379085, 'sec': 568}\n"}
+,{"stream_name":"stdout","time":2322.687053866,"data":"medcpt_finnear_s1 1250/1250 {'step': 1250, 'loss': 0.9521881035086699, 'sec': 644}\n"}
+,{"stream_name":"stdout","time":2332.715620087,"data":"medcpt_finfar_s1 1125/1250 {'step': 1125, 'loss': 0.7362456556180463, 'sec': 581}\n"}
+,{"stream_name":"stdout","time":2345.682227436,"data":"medcpt_finfar_s1 1150/1250 {'step': 1150, 'loss': 0.7652918960524504, 'sec': 594}\n"}
+,{"stream_name":"stdout","time":2349.399610016,"data":"medcpt_finnear_s1 dev sau [0.8481174313349524, 0.853511683220232] None\n"}
+,{"stream_name":"stdout","time":2358.705130565,"data":"medcpt_finfar_s1 1175/1250 {'step': 1175, 'loss': 0.7862370604602091, 'sec': 607}\n"}
+,{"stream_name":"stdout","time":2371.635155624,"data":"medcpt_finfar_s1 1200/1250 {'step': 1200, 'loss': 0.7313735703684513, 'sec': 620}\n"}
+,{"stream_name":"stdout","time":2381.779241687,"data":"medcpt_finnear_s1        trec-covid      50 truy vấn     32s\n"}
+,{"stream_name":"stdout","time":2384.539056156,"data":"medcpt_finfar_s1 1225/1250 {'step': 1225, 'loss': 0.5671536066008908, 'sec': 633}\n"}
+,{"stream_name":"stdout","time":2397.483450363,"data":"medcpt_finfar_s1 1250/1250 {'step': 1250, 'loss': 0.6242515037781864, 'sec': 646}\n"}
+,{"stream_name":"stdout","time":2418.49343561,"data":"medcpt_finnear_s1        ohsumed         63 truy vấn     37s\n"}
+,{"stream_name":"stdout","time":2426.168739271,"data":"medcpt_finfar_s1 dev sau [0.8481174313349524, 0.8638738770896104] None\n"}
+,{"stream_name":"stdout","time":2461.595383916,"data":"medcpt_finfar_s1         trec-covid      50 truy vấn     35s\n"}
+,{"stream_name":"stdout","time":2501.657042289,"data":"medcpt_finfar_s1         ohsumed         63 truy vấn     40s\n"}
+,{"stream_name":"stdout","time":2526.595105479,"data":"medcpt_finnear_s1        trec-ct        125 truy vấn    108s\n"}
+,{"stream_name":"stdout","time":2614.938826493,"data":"medcpt_finfar_s1         trec-ct        125 truy vấn    113s\n"}
+,{"stream_name":"stdout","time":2727.215810675,"data":"medcpt_finnear_s1        scifact        300 truy vấn    201s\n"}
+,{"stream_name":"stdout","time":2824.882351544,"data":"medcpt_finfar_s1         scifact        300 truy vấn    210s\n"}
+,{"stream_name":"stdout","time":2878.49302774,"data":"medcpt_finnear_s1        nfcorpus       308 truy vấn    151s\n"}
+,{"stream_name":"stdout","time":2984.559547211,"data":"medcpt_finfar_s1         nfcorpus       308 truy vấn    160s\n"}
+,{"stream_name":"stdout","time":3135.512239617,"data":"medcpt_finnear_s1        bioasq         400 truy vấn    257s\n"}
+,{"stream_name":"stdout","time":3167.605907341,"data":"medcpt_finnear_s1.Q-kw   trec-covid      50 truy vấn     32s\n"}
+,{"stream_name":"stdout","time":3201.080879464,"data":"medcpt_finnear_s1.Q-qn   trec-covid      50 truy vấn     33s\n"}
+,{"stream_name":"stderr","time":3211.676558417,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":3212.094998,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 8678.23it/s]\n"}
+,{"stream_name":"stdout","time":3258.593770902,"data":"medcpt_finfar_s1         bioasq         400 truy vấn    274s\n"}
+,{"stream_name":"stdout","time":3259.545243318,"data":"medcpt_finnear_s2 {'train_queries_all': 5500, 'dropped_shared_gold': 0, 'test_gold_docs': 784, 'cross_dataset_dups': 1, 'train_queries': 3791, 'groups': 5000, 'max_pos_per_query': 2, 'neg_ranks': (0, 50)} dev trước [0.8481174313349524] ['Where do I invest my Roth IRA besides stock market and mutual funds?', 'Why invest for the long-term rather than buy and sell for quick, big gains?']\n"}
+,{"stream_name":"stderr","time":3260.199577649,"data":"/kaggle/tmp/code_ds/code/src/kaggle_tasks/ce_tune.py:201: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":3260.199615861,"data":"  sch.step()\n"}
+,{"stream_name":"stdout","time":3272.372771324,"data":"medcpt_finnear_s2 25/1250 {'step': 25, 'loss': 2.073781551746797, 'sec': 13}\n"}
+,{"stream_name":"stdout","time":3285.155910109,"data":"medcpt_finnear_s2 50/1250 {'step': 50, 'loss': 1.7377067657150223, 'sec': 26}\n"}
+,{"stream_name":"stdout","time":3293.488448745,"data":"medcpt_finfar_s1.Q-kw    trec-covid      50 truy vấn     35s\n"}
+,{"stream_name":"stdout","time":3298.039238733,"data":"medcpt_finnear_s2 75/1250 {'step': 75, 'loss': 1.2579563771095126, 'sec': 38}\n"}
+,{"stream_name":"stdout","time":3310.955723447,"data":"medcpt_finnear_s2 100/1250 {'step': 100, 'loss': 1.2756959413690492, 'sec': 51}\n"}
+,{"stream_name":"stdout","time":3323.936648198,"data":"medcpt_finnear_s2 125/1250 {'step': 125, 'loss': 1.1686215484997957, 'sec': 64}\n"}
+,{"stream_name":"stdout","time":3330.162237165,"data":"medcpt_finfar_s1.Q-qn    trec-covid      50 truy vấn     37s\n"}
+,{"stream_name":"stdout","time":3336.866192562,"data":"medcpt_finnear_s2 150/1250 {'step': 150, 'loss': 1.429535715697566, 'sec': 77}\n"}
+,{"stream_name":"stderr","time":3340.917369079,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 8799.88it/s]\n"}
+,{"stream_name":"stderr","time":3340.943324532,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":3349.845385011,"data":"medcpt_finnear_s2 175/1250 {'step': 175, 'loss': 1.111351878065616, 'sec': 90}\n"}
+,{"stream_name":"stdout","time":3362.719166988,"data":"medcpt_finnear_s2 200/1250 {'step': 200, 'loss': 1.3698453080677426, 'sec': 103}\n"}
+,{"stream_name":"stdout","time":3375.634998314,"data":"medcpt_finnear_s2 225/1250 {'step': 225, 'loss': 1.2009381920285522, 'sec': 116}\n"}
+,{"stream_name":"stdout","time":3388.573363903,"data":"medcpt_finnear_s2 250/1250 {'step': 250, 'loss': 1.3018936627759832, 'sec': 129}\n"}
+,{"stream_name":"stdout","time":3389.945923389,"data":"medcpt_finfar_s2 {'train_queries_all': 5500, 'dropped_shared_gold': 0, 'test_gold_docs': 784, 'cross_dataset_dups': 1, 'train_queries': 3791, 'groups': 5000, 'max_pos_per_query': 2, 'neg_ranks': (50, 100)} dev trước [0.8481174313349524] ['Where do I invest my Roth IRA besides stock market and mutual funds?', 'Why invest for the long-term rather than buy and sell for quick, big gains?']\n"}
+,{"stream_name":"stderr","time":3390.619296606,"data":"/kaggle/tmp/code_ds/code/src/kaggle_tasks/ce_tune.py:201: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":3390.619352111,"data":"  sch.step()\n"}
+,{"stream_name":"stdout","time":3401.490614029,"data":"medcpt_finnear_s2 275/1250 {'step': 275, 'loss': 1.1377098758285866, 'sec': 142}\n"}
+,{"stream_name":"stdout","time":3402.818549875,"data":"medcpt_finfar_s2 25/1250 {'step': 25, 'loss': 1.5001721951704194, 'sec': 13}\n"}
+,{"stream_name":"stdout","time":3414.348039884,"data":"medcpt_finnear_s2 300/1250 {'step': 300, 'loss': 1.1828138616704382, 'sec': 155}\n"}
+,{"stream_name":"stdout","time":3415.673048924,"data":"medcpt_finfar_s2 50/1250 {'step': 50, 'loss': 0.9948936075548034, 'sec': 26}\n"}
+,{"stream_name":"stdout","time":3427.273530664,"data":"medcpt_finnear_s2 325/1250 {'step': 325, 'loss': 1.1868273036854953, 'sec': 168}\n"}
+,{"stream_name":"stdout","time":3428.595370055,"data":"medcpt_finfar_s2 75/1250 {'step': 75, 'loss': 0.756621453637058, 'sec': 39}\n"}
+,{"stream_name":"stdout","time":3440.172529855,"data":"medcpt_finnear_s2 350/1250 {'step': 350, 'loss': 1.0714340503624045, 'sec': 181}\n"}
+,{"stream_name":"stdout","time":3441.499322463,"data":"medcpt_finfar_s2 100/1250 {'step': 100, 'loss': 0.8096150076545792, 'sec': 52}\n"}
+,{"stream_name":"stdout","time":3453.008597109,"data":"medcpt_finnear_s2 375/1250 {'step': 375, 'loss': 1.116300347459619, 'sec': 193}\n"}
+,{"stream_name":"stdout","time":3454.396319384,"data":"medcpt_finfar_s2 125/1250 {'step': 125, 'loss': 0.8127104519899743, 'sec': 64}\n"}
+,{"stream_name":"stdout","time":3465.936127417,"data":"medcpt_finnear_s2 400/1250 {'step': 400, 'loss': 1.0497615696378488, 'sec': 206}\n"}
+,{"stream_name":"stdout","time":3467.288196095,"data":"medcpt_finfar_s2 150/1250 {'step': 150, 'loss': 0.8124617629708646, 'sec': 77}\n"}
+,{"stream_name":"stdout","time":3478.842896846,"data":"medcpt_finnear_s2 425/1250 {'step': 425, 'loss': 0.8721764669090044, 'sec': 219}\n"}
+,{"stream_name":"stdout","time":3480.139035145,"data":"medcpt_finfar_s2 175/1250 {'step': 175, 'loss': 0.7872715331638952, 'sec': 90}\n"}
+,{"stream_name":"stdout","time":3491.731845902,"data":"medcpt_finnear_s2 450/1250 {'step': 450, 'loss': 1.319407248632051, 'sec': 232}\n"}
+,{"stream_name":"stdout","time":3492.934592736,"data":"medcpt_finfar_s2 200/1250 {'step': 200, 'loss': 0.924250320418523, 'sec': 103}\n"}
+,{"stream_name":"stdout","time":3504.645047957,"data":"medcpt_finnear_s2 475/1250 {'step': 475, 'loss': 1.1063066861964763, 'sec': 245}\n"}
+,{"stream_name":"stdout","time":3505.801650929,"data":"medcpt_finfar_s2 225/1250 {'step': 225, 'loss': 0.7841436244639908, 'sec': 116}\n"}
+,{"stream_name":"stdout","time":3517.610555872,"data":"medcpt_finnear_s2 500/1250 {'step': 500, 'loss': 1.4139354872563854, 'sec': 258}\n"}
+,{"stream_name":"stdout","time":3518.706445299,"data":"medcpt_finfar_s2 250/1250 {'step': 250, 'loss': 0.8395480672387998, 'sec': 129}\n"}
+,{"stream_name":"stdout","time":3530.502878768,"data":"medcpt_finnear_s2 525/1250 {'step': 525, 'loss': 1.095572792654857, 'sec': 271}\n"}
+,{"stream_name":"stdout","time":3531.647219593,"data":"medcpt_finfar_s2 275/1250 {'step': 275, 'loss': 0.6344251794042517, 'sec': 142}\n"}
+,{"stream_name":"stdout","time":3543.409577703,"data":"medcpt_finnear_s2 550/1250 {'step': 550, 'loss': 0.9970967850321903, 'sec': 284}\n"}
+,{"stream_name":"stdout","time":3544.578735965,"data":"medcpt_finfar_s2 300/1250 {'step': 300, 'loss': 0.9499765129304456, 'sec': 155}\n"}
+,{"stream_name":"stdout","time":3556.282891624,"data":"medcpt_finnear_s2 575/1250 {'step': 575, 'loss': 1.1298990351308567, 'sec': 297}\n"}
+,{"stream_name":"stdout","time":3557.532635287,"data":"medcpt_finfar_s2 325/1250 {'step': 325, 'loss': 0.579246094062646, 'sec': 168}\n"}
+,{"stream_name":"stdout","time":3569.169366199,"data":"medcpt_finnear_s2 600/1250 {'step': 600, 'loss': 1.0166659738730233, 'sec': 310}\n"}
+,{"stream_name":"stdout","time":3570.452294557,"data":"medcpt_finfar_s2 350/1250 {'step': 350, 'loss': 0.6162452248931237, 'sec': 181}\n"}
+,{"stream_name":"stdout","time":3582.094754762,"data":"medcpt_finnear_s2 625/1250 {'step': 625, 'loss': 1.336346360933967, 'sec': 323}\n"}
+,{"stream_name":"stdout","time":3583.388452872,"data":"medcpt_finfar_s2 375/1250 {'step': 375, 'loss': 0.6464302170067288, 'sec': 193}\n"}
+,{"stream_name":"stdout","time":3594.954069702,"data":"medcpt_finnear_s2 650/1250 {'step': 650, 'loss': 0.9814905793936487, 'sec': 335}\n"}
+,{"stream_name":"stdout","time":3596.264881501,"data":"medcpt_finfar_s2 400/1250 {'step': 400, 'loss': 0.8938155236323317, 'sec': 206}\n"}
+,{"stream_name":"stdout","time":3607.83473926,"data":"medcpt_finnear_s2 675/1250 {'step': 675, 'loss': 1.1706165552481251, 'sec': 348}\n"}
+,{"stream_name":"stdout","time":3609.165327834,"data":"medcpt_finfar_s2 425/1250 {'step': 425, 'loss': 0.371814546801386, 'sec': 219}\n"}
+,{"stream_name":"stdout","time":3620.733606518,"data":"medcpt_finnear_s2 700/1250 {'step': 700, 'loss': 1.1649036737484857, 'sec': 361}\n"}
+,{"stream_name":"stdout","time":3622.064146197,"data":"medcpt_finfar_s2 450/1250 {'step': 450, 'loss': 0.9243953549880785, 'sec': 232}\n"}
+,{"stream_name":"stdout","time":3633.658348018,"data":"medcpt_finnear_s2 725/1250 {'step': 725, 'loss': 1.0751234794371702, 'sec': 374}\n"}
+,{"stream_name":"stdout","time":3635.001989906,"data":"medcpt_finfar_s2 475/1250 {'step': 475, 'loss': 0.5922013511617417, 'sec': 245}\n"}
+,{"stream_name":"stdout","time":3646.578753071,"data":"medcpt_finnear_s2 750/1250 {'step': 750, 'loss': 1.0612040730961598, 'sec': 387}\n"}
+,{"stream_name":"stdout","time":3648.044359788,"data":"medcpt_finfar_s2 500/1250 {'step': 500, 'loss': 1.0905784655734134, 'sec': 258}\n"}
+,{"stream_name":"stdout","time":3659.365896018,"data":"medcpt_finnear_s2 775/1250 {'step': 775, 'loss': 1.0632227766694269, 'sec': 400}\n"}
+,{"stream_name":"stdout","time":3660.970500451,"data":"medcpt_finfar_s2 525/1250 {'step': 525, 'loss': 0.6238375784064146, 'sec': 271}\n"}
+,{"stream_name":"stdout","time":3672.311049327,"data":"medcpt_finnear_s2 800/1250 {'step': 800, 'loss': 1.03822927113506, 'sec': 413}\n"}
+,{"stream_name":"stdout","time":3673.986982355,"data":"medcpt_finfar_s2 550/1250 {'step': 550, 'loss': 0.6413219631835131, 'sec': 284}\n"}
+,{"stream_name":"stdout","time":3685.238522581,"data":"medcpt_finnear_s2 825/1250 {'step': 825, 'loss': 0.8272171455161879, 'sec': 426}\n"}
+,{"stream_name":"stdout","time":3686.933667445,"data":"medcpt_finfar_s2 575/1250 {'step': 575, 'loss': 0.8240478950617194, 'sec': 297}\n"}
+,{"stream_name":"stdout","time":3698.072795776,"data":"medcpt_finnear_s2 850/1250 {'step': 850, 'loss': 1.205609294406022, 'sec': 439}\n"}
+,{"stream_name":"stdout","time":3699.868795284,"data":"medcpt_finfar_s2 600/1250 {'step': 600, 'loss': 0.8704880044801965, 'sec': 310}\n"}
+,{"stream_name":"stdout","time":3711.047849655,"data":"medcpt_finnear_s2 875/1250 {'step': 875, 'loss': 1.0907173976441846, 'sec': 452}\n"}
+,{"stream_name":"stdout","time":3712.917867072,"data":"medcpt_finfar_s2 625/1250 {'step': 625, 'loss': 0.9650392180696622, 'sec': 323}\n"}
+,{"stream_name":"stdout","time":3723.96826413,"data":"medcpt_finnear_s2 900/1250 {'step': 900, 'loss': 0.8875676128570922, 'sec': 464}\n"}
+,{"stream_name":"stdout","time":3725.915874635,"data":"medcpt_finfar_s2 650/1250 {'step': 650, 'loss': 0.4001799190437052, 'sec': 336}\n"}
+,{"stream_name":"stdout","time":3736.877592326,"data":"medcpt_finnear_s2 925/1250 {'step': 925, 'loss': 1.0912523380665515, 'sec': 477}\n"}
+,{"stream_name":"stdout","time":3738.919190438,"data":"medcpt_finfar_s2 675/1250 {'step': 675, 'loss': 0.8958106346884308, 'sec': 349}\n"}
+,{"stream_name":"stdout","time":3749.736129054,"data":"medcpt_finnear_s2 950/1250 {'step': 950, 'loss': 0.9013741722462146, 'sec': 490}\n"}
+,{"stream_name":"stdout","time":3751.929281561,"data":"medcpt_finfar_s2 700/1250 {'step': 700, 'loss': 0.549875527985374, 'sec': 362}\n"}
+,{"stream_name":"stdout","time":3762.628547858,"data":"medcpt_finnear_s2 975/1250 {'step': 975, 'loss': 0.9780476361315231, 'sec': 503}\n"}
+,{"stream_name":"stdout","time":3764.947577165,"data":"medcpt_finfar_s2 725/1250 {'step': 725, 'loss': 0.6299316949016215, 'sec': 375}\n"}
+,{"stream_name":"stdout","time":3775.411756584,"data":"medcpt_finnear_s2 1000/1250 {'step': 1000, 'loss': 0.9455401676915062, 'sec': 516}\n"}
+,{"stream_name":"stdout","time":3777.827320196,"data":"medcpt_finfar_s2 750/1250 {'step': 750, 'loss': 0.5292957904712408, 'sec': 388}\n"}
+,{"stream_name":"stdout","time":3788.26121878,"data":"medcpt_finnear_s2 1025/1250 {'step': 1025, 'loss': 1.0417405081377364, 'sec': 529}\n"}
+,{"stream_name":"stdout","time":3790.727853171,"data":"medcpt_finfar_s2 775/1250 {'step': 775, 'loss': 0.7883821137103407, 'sec': 401}\n"}
+,{"stream_name":"stdout","time":3801.122146152,"data":"medcpt_finnear_s2 1050/1250 {'step': 1050, 'loss': 0.8137635484042403, 'sec': 542}\n"}
+,{"stream_name":"stdout","time":3803.68637,"data":"medcpt_finfar_s2 800/1250 {'step': 800, 'loss': 0.6123062236516725, 'sec': 414}\n"}
+,{"stream_name":"stdout","time":3814.014635365,"data":"medcpt_finnear_s2 1075/1250 {'step': 1075, 'loss': 1.0686755388439633, 'sec': 554}\n"}
+,{"stream_name":"stdout","time":3816.608683552,"data":"medcpt_finfar_s2 825/1250 {'step': 825, 'loss': 0.48073487138672233, 'sec': 427}\n"}
+,{"stream_name":"stdout","time":3826.870295088,"data":"medcpt_finnear_s2 1100/1250 {'step': 1100, 'loss': 1.0971537953639927, 'sec': 567}\n"}
+,{"stream_name":"stdout","time":3829.502642152,"data":"medcpt_finfar_s2 850/1250 {'step': 850, 'loss': 0.8427207472897402, 'sec': 440}\n"}
+,{"stream_name":"stdout","time":3839.78751058,"data":"medcpt_finnear_s2 1125/1250 {'step': 1125, 'loss': 0.8377646886577713, 'sec': 580}\n"}
+,{"stream_name":"stdout","time":3842.454113364,"data":"medcpt_finfar_s2 875/1250 {'step': 875, 'loss': 0.9805807263220783, 'sec': 453}\n"}
+,{"stream_name":"stdout","time":3852.715417778,"data":"medcpt_finnear_s2 1150/1250 {'step': 1150, 'loss': 1.1563053592856158, 'sec': 593}\n"}
+,{"stream_name":"stdout","time":3855.338981336,"data":"medcpt_finfar_s2 900/1250 {'step': 900, 'loss': 0.6910840700832415, 'sec': 465}\n"}
+,{"stream_name":"stdout","time":3865.60898376,"data":"medcpt_finnear_s2 1175/1250 {'step': 1175, 'loss': 1.0707575667311904, 'sec': 606}\n"}
+,{"stream_name":"stdout","time":3868.269955068,"data":"medcpt_finfar_s2 925/1250 {'step': 925, 'loss': 1.0212268656556562, 'sec': 478}\n"}
+,{"stream_name":"stdout","time":3878.506513786,"data":"medcpt_finnear_s2 1200/1250 {'step': 1200, 'loss': 1.1472382972438937, 'sec': 619}\n"}
+,{"stream_name":"stdout","time":3881.212520596,"data":"medcpt_finfar_s2 950/1250 {'step': 950, 'loss': 0.44250551021677154, 'sec': 491}\n"}
+,{"stream_name":"stdout","time":3891.346026819,"data":"medcpt_finnear_s2 1225/1250 {'step': 1225, 'loss': 0.8701158524327911, 'sec': 632}\n"}
+,{"stream_name":"stdout","time":3894.117140311,"data":"medcpt_finfar_s2 975/1250 {'step': 975, 'loss': 0.6292269312536901, 'sec': 504}\n"}
+,{"stream_name":"stdout","time":3904.206203342,"data":"medcpt_finnear_s2 1250/1250 {'step': 1250, 'loss': 0.916393045641405, 'sec': 645}\n"}
+,{"stream_name":"stdout","time":3907.02279924,"data":"medcpt_finfar_s2 1000/1250 {'step': 1000, 'loss': 0.44165587786473814, 'sec': 517}\n"}
+,{"stream_name":"stdout","time":3920.077875632,"data":"medcpt_finfar_s2 1025/1250 {'step': 1025, 'loss': 0.596423597834393, 'sec': 530}\n"}
+,{"stream_name":"stdout","time":3930.952013998,"data":"medcpt_finnear_s2 dev sau [0.8481174313349524, 0.8541525609345503] None\n"}
+,{"stream_name":"stdout","time":3932.988366891,"data":"medcpt_finfar_s2 1050/1250 {'step': 1050, 'loss': 0.4832619646974218, 'sec': 543}\n"}
+,{"stream_name":"stdout","time":3945.918194929,"data":"medcpt_finfar_s2 1075/1250 {'step': 1075, 'loss': 0.676551195357259, 'sec': 556}\n"}
+,{"stream_name":"stdout","time":3958.837770646,"data":"medcpt_finfar_s2 1100/1250 {'step': 1100, 'loss': 0.6705068722298639, 'sec': 569}\n"}
+,{"stream_name":"stdout","time":3963.432548808,"data":"medcpt_finnear_s2        trec-covid      50 truy vấn     32s\n"}
+,{"stream_name":"stdout","time":3971.744780794,"data":"medcpt_finfar_s2 1125/1250 {'step': 1125, 'loss': 0.26177152688680627, 'sec': 582}\n"}
+,{"stream_name":"stdout","time":3984.657553706,"data":"medcpt_finfar_s2 1150/1250 {'step': 1150, 'loss': 0.7018604071107455, 'sec': 595}\n"}
+,{"stream_name":"stdout","time":3997.555949007,"data":"medcpt_finfar_s2 1175/1250 {'step': 1175, 'loss': 0.44332117200522836, 'sec': 608}\n"}
+,{"stream_name":"stdout","time":4000.096698282,"data":"medcpt_finnear_s2        ohsumed         63 truy vấn     37s\n"}
+,{"stream_name":"stdout","time":4010.663415284,"data":"medcpt_finfar_s2 1200/1250 {'step': 1200, 'loss': 0.9769027706557281, 'sec': 621}\n"}
+,{"stream_name":"stdout","time":4023.712079434,"data":"medcpt_finfar_s2 1225/1250 {'step': 1225, 'loss': 0.44811584014182904, 'sec': 634}\n"}
+,{"stream_name":"stdout","time":4036.789590029,"data":"medcpt_finfar_s2 1250/1250 {'step': 1250, 'loss': 0.7030728436828962, 'sec': 647}\n"}
+,{"stream_name":"stdout","time":4066.528333751,"data":"medcpt_finfar_s2 dev sau [0.8481174313349524, 0.86504318992988] None\n"}
+,{"stream_name":"stdout","time":4101.923437018,"data":"medcpt_finfar_s2         trec-covid      50 truy vấn     35s\n"}
+,{"stream_name":"stdout","time":4106.835185734,"data":"medcpt_finnear_s2        trec-ct        125 truy vấn    107s\n"}
+,{"stream_name":"stdout","time":4141.345719498,"data":"medcpt_finfar_s2         ohsumed         63 truy vấn     39s\n"}
+,{"stream_name":"stdout","time":4254.35667044,"data":"medcpt_finfar_s2         trec-ct        125 truy vấn    113s\n"}
+,{"stream_name":"stdout","time":4307.990002196,"data":"medcpt_finnear_s2        scifact        300 truy vấn    201s\n"}
+,{"stream_name":"stdout","time":4458.966749875,"data":"medcpt_finnear_s2        nfcorpus       308 truy vấn    151s\n"}
+,{"stream_name":"stdout","time":4464.011897249,"data":"medcpt_finfar_s2         scifact        300 truy vấn    210s\n"}
+,{"stream_name":"stdout","time":4623.423590917,"data":"medcpt_finfar_s2         nfcorpus       308 truy vấn    159s\n"}
+,{"stream_name":"stdout","time":4716.464300198,"data":"medcpt_finnear_s2        bioasq         400 truy vấn    257s\n"}
+,{"stream_name":"stdout","time":4748.700949454,"data":"medcpt_finnear_s2.Q-kw   trec-covid      50 truy vấn     32s\n"}
+,{"stream_name":"stdout","time":4782.513717341,"data":"medcpt_finnear_s2.Q-qn   trec-covid      50 truy vấn     34s\n"}
+,{"stream_name":"stdout","time":4896.747336698,"data":"medcpt_finfar_s2         bioasq         400 truy vấn    273s\n"}
+,{"stream_name":"stdout","time":4931.276423084,"data":"medcpt_finfar_s2.Q-kw    trec-covid      50 truy vấn     35s\n"}
+,{"stream_name":"stdout","time":4966.810541908,"data":"medcpt_finfar_s2.Q-qn    trec-covid      50 truy vấn     36s\n"}
+,{"stream_name":"stderr","time":4972.585738486,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4972.585769731,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4972.795375017,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4972.795401793,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4973.599280156,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4974.516480604,"data":"[NbConvertApp] Writing 282532 bytes to __results__.html\n"}
+]

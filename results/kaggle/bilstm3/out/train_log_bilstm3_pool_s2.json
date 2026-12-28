@@ -1,0 +1,109 @@
+{
+ "seed": 2,
+ "tag": "bilstm3_pool",
+ "epochs": [
+  {
+   "epoch": 0,
+   "loss": 1.911822797680989,
+   "dev_ndcg10": 0.4675542714502652,
+   "dev_parts": {
+    "nfcorpus__dev": 0.28511654311416784,
+    "scifact__dev": 0.6499919997863625
+   },
+   "n_groups": 4200,
+   "seconds": 109
+  },
+  {
+   "epoch": 1,
+   "loss": 1.3007558645404338,
+   "dev_ndcg10": 0.5187542018684663,
+   "dev_parts": {
+    "nfcorpus__dev": 0.31276494331669646,
+    "scifact__dev": 0.7247434604202363
+   },
+   "n_groups": 4200,
+   "seconds": 106
+  },
+  {
+   "epoch": 2,
+   "loss": 1.1720315730163806,
+   "dev_ndcg10": 0.5192429165769875,
+   "dev_parts": {
+    "nfcorpus__dev": 0.3195333894015504,
+    "scifact__dev": 0.7189524437524246
+   },
+   "n_groups": 4200,
+   "seconds": 109
+  },
+  {
+   "epoch": 3,
+   "loss": 1.0623977335007018,
+   "dev_ndcg10": 0.5202308010704255,
+   "dev_parts": {
+    "nfcorpus__dev": 0.3195009776919649,
+    "scifact__dev": 0.7209606244488861
+   },
+   "n_groups": 4200,
+   "seconds": 111
+  },
+  {
+   "epoch": 4,
+   "loss": 0.9864320044508452,
+   "dev_ndcg10": 0.5205304487877405,
+   "dev_parts": {
+    "nfcorpus__dev": 0.31924771753681336,
+    "scifact__dev": 0.7218131800386677
+   },
+   "n_groups": 4200,
+   "seconds": 108
+  },
+  {
+   "epoch": 5,
+   "loss": 0.8960069969806381,
+   "dev_ndcg10": 0.5310038063968175,
+   "dev_parts": {
+    "nfcorpus__dev": 0.32498439954607156,
+    "scifact__dev": 0.7370232132475636
+   },
+   "n_groups": 4200,
+   "seconds": 109
+  },
+  {
+   "epoch": 6,
+   "loss": 0.8443558333944459,
+   "dev_ndcg10": 0.5296154660061573,
+   "dev_parts": {
+    "nfcorpus__dev": 0.3178964256005275,
+    "scifact__dev": 0.741334506411787
+   },
+   "n_groups": 4200,
+   "seconds": 109
+  },
+  {
+   "epoch": 7,
+   "loss": 0.7775599357066499,
+   "dev_ndcg10": 0.5301111576062728,
+   "dev_parts": {
+    "nfcorpus__dev": 0.3196727723422626,
+    "scifact__dev": 0.7405495428702831
+   },
+   "n_groups": 4200,
+   "seconds": 110
+  }
+ ],
+ "config": {
+  "QLEN": 64,
+  "DLEN": 256,
+  "GROUP": 8,
+  "BATCH": 16,
+  "LR": 0.0004,
+  "HIDDEN": 200,
+  "DROPOUT": 0.3,
+  "EPOCHS": 8,
+  "PATIENCE": 2,
+  "EM": false,
+  "OOV": "random",
+  "OOV_TRAIN": false
+ },
+ "best_dev_ndcg10": 0.5310038063968175
+}

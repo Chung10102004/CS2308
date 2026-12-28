@@ -1,0 +1,231 @@
+{
+ "density": {
+  "bioasq": {
+   "query": 16.095666062094082,
+   "query_any": 66.0,
+   "doc": 11.09290000076477
+  },
+  "trec-covid": {
+   "query": 15.868240093240093,
+   "query_any": 94.0,
+   "doc": 9.831516959694875
+  },
+  "ohsumed": {
+   "query": 33.4865058444307,
+   "query_any": 96.82539682539682,
+   "doc": 15.94460028774185
+  },
+  "trec-ct": {
+   "query": 13.758082526460125,
+   "query_any": 99.2,
+   "doc": 13.893895444802219
+  },
+  "scifact": {
+   "query": 19.72919108853458,
+   "query_any": 82.0,
+   "doc": 11.71313777988892
+  },
+  "nfcorpus": {
+   "query": 42.84401958550566,
+   "query_any": 66.56346749226006,
+   "doc": 10.670129818541591
+  },
+  "scidocs": {
+   "query": 1.749419332256861,
+   "query_any": 11.333333333333332,
+   "doc": 0.969109351875064
+  },
+  "nq": {
+   "query": 2.1031857031857033,
+   "query_any": 13.666666666666666,
+   "doc": 2.0551056726626404
+  },
+  "fiqa": {
+   "query": 0.25497772208298525,
+   "query_any": 2.666666666666667,
+   "doc": 0.3216331618271219
+  }
+ },
+ "swap": {
+  "bioasq": {
+   "changed": 116,
+   "total": 400,
+   "examples": [
+    [
+     "What is the mechanism of action of APOBEC3G cytidine deaminase to inhibit HIV-1 replication?",
+     "What is the mechanism of action of APOBEC3G cytidine deaminase to inhibit Human immunodeficiency virus 1 replication?"
+    ],
+    [
+     "Where does TDP43 localize in ALS neurons?",
+     "Where does TDP43 localize in ALS nerve cells?"
+    ],
+    [
+     "Which gene is responsible for the development of Sotos syndrome?",
+     "Which gene is responsible for the development of cerebral gigantism?"
+    ],
+    [
+     "Does TGF-beta play a role in cardiac regeneration after myocardial infarction?",
+     "Does milk growth factor play a role in cardiac regeneration after heart attack?"
+    ],
+    [
+     "Is cocaine use associated with increased risk for intracerebral hemorrhage?",
+     "Is cocaine use associated with increased risk for cerebral parenchymal hemorrhage?"
+    ],
+    [
+     "Is there evidence for somatic mosaicism in Tuberous Sclerosis?",
+     "Is there evidence for somatic mosaicism in epiloia?"
+    ]
+   ]
+  },
+  "trec-covid": {
+   "changed": 39,
+   "total": 50,
+   "examples": [
+    [
+     "what is the origin of COVID-19",
+     "what is the origin of 2019-nCoV Disease"
+    ],
+    [
+     "what causes death from Covid-19?",
+     "what causes death from 2019-nCoV Disease?"
+    ],
+    [
+     "what drugs have been active against SARS-CoV or SARS-CoV-2 in animal studies?",
+     "what drugs have been active against SARS-CoV or COVID19 Virus in animal studies?"
+    ],
+    [
+     "what types of rapid testing for Covid-19 have been developed?",
+     "what types of rapid testing for 2019-nCoV Disease have been developed?"
+    ],
+    [
+     "how has lack of testing availability led to underreporting of true incidence of Covid-19?",
+     "how has lack of testing availability led to underreporting of true incidence of 2019-nCoV Disease?"
+    ],
+    [
+     "how has COVID-19 affected Canada",
+     "how has 2019-nCoV Disease affected Canada"
+    ]
+   ]
+  },
+  "ohsumed": {
+   "changed": 41,
+   "total": 63,
+   "examples": [
+    [
+     "60 year old menopausal woman without hormone replacement therapy. Are there adverse effects on lipids when progesterone is given with estrogen replacement therapy",
+     "60 year old menopausal woman without hormone replacement therapy. Are there adverse effects on lipids when pregnenedione is given with estrogen replacement therapy"
+    ],
+    [
+     "60 yo male with disseminated intravascular coagulation. pathophysiology and treatment of disseminated intravascular coagulation",
+     "60 yo male with consumption coagulopathy. pathophysiology and treatment of consumption coagulopathy"
+    ],
+    [
+     "prolonged prothrombin time. anticardiolipin and lupus anticoagulants, pathophysiology, epidemiology, complications",
+     "prolonged prothrombin time. anticardiolipin and lupus coagulation inhibitor, pathophysiology, epidemiology, complications"
+    ],
+    [
+     "30 year old with fever, lymphadenopathy, neurologic changes and rash. t-cell lymphoma associated with autoimmune symptoms",
+     "30 year old with pyrexia, lymphadenopathy, neurologic changes and exanthem. t-cell lymphoma associated with autoimmune symptoms"
+    ],
+    [
+     "young wf with lactase deficiency. lactase deficiency therapy options",
+     "young wf with lac z protein deficiency. lac z protein deficiency therapy options"
+    ],
+    [
+     "35 y o male with aids and pancytopenia. pancytopenia in aids, workup and etiology",
+     "35 y o male with acquired immunodeficiency syndrome and pancytopenia. pancytopenia in acquired immunodeficiency syndrome, workup and etiology"
+    ]
+   ]
+  },
+  "trec-ct": {
+   "changed": 122,
+   "total": 125,
+   "examples": [
+    [
+     "Patient is a 45-year-old man with a history of anaplastic astrocytoma of the spine complicated by severe lower extremity weakness and urinary retention s/p Foley catheter, high-dose steroids, hypertension, and chronic pain. The tumor is located in the T-L spine, unresectable anaplastic astrocytoma s/p radiation. Complicated by progressive lower extremity weakness and urinary retention. Patient initially presented with RLE weakness where his right knee gave out with difficulty walking and right anterior thigh numbness. MRI showed a spinal cord conus mass which was biopsied and found to be anaplastic astrocytoma. Therapy included field radiation t10-l1 followed by 11 cycles of temozolomide 7 days on and 7 days off. This was followed by CPT-11 Weekly x4 with Avastin Q2 weeks/ 2 weeks rest and repeat cycle.",
+     "Patient is a 45-year-old man with a history of anaplastic astroglioma of the spinal column complicated by severe membrum inferius weakness and urinary retention s/p Foley catheter, high-dose steroids, hypertension, and chronic pain. The neoplasm is located in the T-L spinal column, unresectable anaplastic astroglioma s/p radiation. Complicated by progressive membrum inferius weakness and urinary retention. Patient initially presented with RLE weakness where his right knee gave out with difficulty walking and right anterior thigh hypesthesia. MRI showed a myelon conus mass which was biopsied and found to be anaplastic astroglioma. Therapy included field radiation t10-l1 followed by 11 cycles of methazolastone 7 days on and 7 days off. This was followed by CPT-11 Weekly x4 with Avastin Q2 weeks/ 2 weeks rest and repeat cycle."
+    ],
+    [
+     "48 M with a h/o HTN hyperlipidemia, bicuspid aortic valve, and tobacco abuse who presented to his cardiologist on [**2148-10-1**] with progressive SOB and LE edema. TTE revealed severe aortic stenosis with worsening LV function. EF was 25%. RV pressure was 41 and had biatrial enlargement. Noted to have 2+ aortic insufficiency with mild MR. He was sent home from cardiology clinic with Lasix and BB (which he did not tolerate), continued to have worsening SOB and LE edema and finally presented here for evaluation. During this admission repeat echo confirmed critical aortic stenosis showing left ventricular hypertrophy with cavity dilation and severe global hypokinesis, severe aortic valve stenosis with underlying bicuspid aortic valve, dilated ascending aorta, mild pulmonary artery systolic hypertension. The patient underwent a preop workup for valvular replacement with preop chest CT scan and carotid US (showing moderate heterogeneous plaque with bilateral 1-39% ICA stenosis). He also underwent a cardiac cath with right heart cath to evaluate his pulm art pressures which showed no angiographically apparent flow-limiting coronary artery disease.",
+     "48 M with a h/o HTN hyperlipidemia, bicuspid aortic valve, and tobacco abuse who presented to his cardiologist on [**2148-10-1**] with progressive SOB and LE dropsy. TTE revealed severe aortic stenosis with worsening LV function. EF was 25%. RV pressure was 41 and had biatrial enlargement. Noted to have 2+ aortic insufficiency with mild MR. He was sent home from cardiology clinic with Lasix and BB (which he did not tolerate), continued to have worsening SOB and LE dropsy and finally presented here for evaluation. During this admission repeat echo confirmed critical aortic stenosis showing left ventricular hypertrophy with cavity dilation and severe global hypokinesis, severe aortic valve stenosis with underlying bicuspid aortic valve, dilated ascending aorta, mild pulmonary artery systolic hypertension. The patient underwent a preop workup for valvular replacement with preop thorax CT scan and carotid US (showing moderate heterogeneous plaque with bilateral 1-39% ICA stricture). He also underwent a cardiac cath with right heart cath to evaluate his pulm art pressures which showed no angiographically apparent flow-limiting coronary artery disease."
+    ],
+    [
+     "A 32 yo woman who presents following a severe 'exploding' headache. She and her husband report that yesterday she was in the kitchen and stood up and hit her head on the corner of a cabinet. The next morning she developed a sudden 'exploding' headache. She came to the hospital where head CT showed a significant amount of blood in her right ventricle. NSGY evaluated her for spontaneous intraventricular hemorrhage with a concern for an underlying vascular malformation. Cerebral angiogram was done which showed abnormal vasculature with a draining vein from L temporal lobe penetrating deep white matter consistent with AVM. The patient did continue to have a headaches but they were improving with pain medication. The patient refused PT evaluation but was ambulating independently without difficulty. She was discharged to home with her husband on [**2155-12-6**].",
+     "A 32 yo woman who presents following a severe 'exploding' cephalgia. She and her husband report that yesterday she was in the kitchen and stood up and hit her head on the corner of a cabinet. The next morning she developed a sudden 'exploding' cephalgia. She came to the hospital where head CT showed a significant amount of blood in her right ventricle. NSGY evaluated her for spontaneous intraventricular bleeding with a concern for an underlying vascular malformation. Cerebral angiogram was done which showed abnormal vasculature with a draining vein from L temporal region penetrating deep white matter consistent with AVM. The patient did continue to have a cephalgia but they were improving with pain medication. The patient refused PT evaluation but was ambulating independently without difficulty. She was discharged to home with her husband on [**2155-12-6**]."
+    ],
+    [
+     "This is a 44 year old female with PMH of PCOS, Obesity, HTN who presented with symptoms of cholecystitis and was found incidentally to have a large pericardial effusion. A pericardiocentesis was performed and the fluid analysis was consistent with Burkitt's lymphoma. Pericardial fluid was kappa light chain restricted CD10 positive monotypic B cells expressing FMC-7, CD19, CD20, and myc rearrangement consistent with Burkitt's Lymphoma. A subsequent lumbar puncture and bone marrow biopsy were negative for any involvement which made this a primary cardiac lymphoma. A cardiac MRI showed a mass that was 3cm x 1cm on the lateral wall of the right atrium adjacent to the AV junction. Past Medical History: 1. Rare migraines 2. HTN 3. Obesity 4. PCOS/infertility 5. Viral encephalitis/meningitis-->ICH-->seizure/stroke ([**2137**]) =- from severe sinus infxn, caused mild non-focal residual deficits 6. CSF leak w/ meningitis s/p lumbar drain placement 7. R LE DVT s/p IVC filter placement 8. Knee surgery",
+     "This is a 44 year old female with PMH of PCOS, Obesity, HTN who presented with symptoms of gallbladder inflammation and was found incidentally to have a large pericardial effusion. A pericardiocentesis was performed and the fluid analysis was consistent with burkitt tumor. Pericardial fluid was kappa light chain restricted CD10 positive monotypic B cells expressing FMC-7, CD19, CD20, and myc rearrangement consistent with burkitt tumor. A subsequent spinal tap and bone marrow biopsy were negative for any involvement which made this a primary cardiac germinoblastoma. A cardiac MRI showed a mass that was 3cm x 1cm on the lateral wall of the right atrium adjacent to the AV junction. Past Medical History: 1. Rare migraines 2. HTN 3. Obesity 4. PCOS/infertility 5. Viral encephalitis/meningitis-->ICH-->seizure/apoplexy ([**2137**]) =- from severe sinus infxn, caused mild non-focal residual deficits 6. CSF leak w/ meningitis s/p lumbar drain placement 7. R LE DVT s/p IVC filter placement 8. Knee surgery"
+    ],
+    [
+     "74M hx of CAD s/p CABG, EF 60% prior CVA (no residual deficits), HTN, HL, DMII, Moderate to Severe PVD was referred to cardiology for evaluation of PVD, and on examination patient was found to have carotid bruits. Upon further review of symptoms the pt reports + Occasional dizziness, no prior syncope occasional HA, Denies CP/SOB. No sensory or motor defects. He recalls that he might have had a stroke 10-15 years ago without any residual deficit. Prior to CABG he only had diaphoresis. Further review of systems is notable for absence of chest pain, dyspnea on exertion, paroxysmal nocturnal dyspnea, orthopnea, palpitations, syncope or presyncope. He underwent Carotid U/S that showed significant bilateral carotid stenosis, L>R. Angiography revealed an 80% stenosis of the R ICA and a 90% L ICA stenosis. Cerebral angiography further revealed patent right ACA and MCA and patent left ACA and left MCA. Past Medical History: CAD s/p CABG in [**2154**] ([**Hospital1 112**]) Prior CVA Bilateral carotid artery disease Anemia PVD Hypertension Diabetes c/b retinopathy and peripheral neuropathy Cataracts s/p surgery Thyroid nodule Colon polyps s/p resection Intermittent Lower back pain Proteinuria s/p right elbow fracture as a child Arthritis",
+     "74M hx of CAD s/p CABG, EF 60% prior CVA (no residual deficits), HTN, HL, DMII, Moderate to Severe PVD was referred to cardiology for evaluation of PVD, and on examination patient was found to have carotid bruits. Upon further review of symptoms the pt reports + Occasional dizziness, no prior fainting occasional HA, Denies CP/SOB. No sensory or motor defects. He recalls that he might have had a apoplexy 10-15 years ago without any residual deficit. Prior to CABG he only had diaphoresis. Further review of systems is notable for absence of chest pain, breathlessness on exertion, paroxysmal nocturnal breathlessness, orthopnea, palpitations, fainting or presyncope. He underwent Carotid U/S that showed significant bilateral carotid artery narrowing, L>R. Angiography revealed an 80% stricture of the R ICA and a 90% L ICA stricture. Cerebral angiography further revealed patent right ACA and MCA and patent left ACA and left MCA. Past Medical History: CAD s/p CABG in [**2154**] ([**Hospital1 112**]) Prior CVA Bilateral carotid artery disease Anemia PVD Hypertension Diabetes c/b retinopathy and pns diseases Cataracts s/p surgery Thyroid nodule Colon polyps s/p resection Intermittent lumbago Proteinuria s/p right elbow fracture as a child Arthritis"
+    ],
+    [
+     "Patient is a 55yo woman with h/o ESRD on HD and peritoneal dialysis who presented with watery, non bloody diarrhea and weakness. She has a history of 2 prior C diff infections, the most recent just 1 month ago. Recent antibx use in the last month on prior admission. Was also txd for Cdiff at that time for 14 d. course with po vanco. Pt was initially admitted to the ICU and was septic on pressors (levophed) until the morning of [**8-26**] with leukocytosis but no fever. C diff assay positive on admission, and pt had leukocytosis consistent with C diff. Patient was placed on Vanco po, Flagyl IV and Flagyl po initially, and when patient improved she was transitioned to Vanco oral and Flagyl oral on [**8-29**]. Patient was treated with Vanco for an extended course of 6 weeks given her recurrent C diff. Pt was also encouraged to take probiotics and to bleach her home when she was discharged.",
+     "Patient is a 55yo woman with h/o chronic kidney failure on HD and peritoneal dialysis who presented with watery, non bloody diarrhea and weakness. She has a history of 2 prior C diff infection and infestation, the most recent just 1 month ago. Recent antibx use in the last month on prior admission. Was also txd for Cdiff at that time for 14 d. course with po vanco. Pt was initially admitted to the ICU and was septic on pressors (levophed) until the morning of [**8-26**] with leukocytosis but no pyrexia. C diff assay positive on admission, and pt had leukocytosis consistent with C diff. Patient was placed on Vanco po, Flagyl IV and Flagyl po initially, and when patient improved she was transitioned to Vanco oral and Flagyl oral on [**8-29**]. Patient was treated with Vanco for an extended course of 6 weeks given her recurrent C diff. Pt was also encouraged to take probiotics and to bleach her home when she was discharged."
+    ]
+   ]
+  },
+  "scifact": {
+   "changed": 143,
+   "total": 300,
+   "examples": [
+    [
+     "0-dimensional biomaterials show inductive properties.",
+     "0-dimensional biocompatible materials show inductive properties."
+    ],
+    [
+     "A deficiency of vitamin B12 increases blood levels of homocysteine.",
+     "A deficiency of cyanocobalamin increases blood levels of 2-amino-4-mercaptobutyric acid."
+    ],
+    [
+     "A high microerythrocyte count raises vulnerability to severe anemia in homozygous alpha (+)- thalassemia trait subjects.",
+     "A high microerythrocyte count raises vulnerability to severe anemia in homozygous thalassemia-alpha trait subjects."
+    ],
+    [
+     "A total of 1,000 people in the UK are asymptomatic carriers of vCJD infection.",
+     "A total of 1,000 people in the UK are asymptomatic carriers of vCJD infection and infestation."
+    ],
+    [
+     "AIRE is expressed in some skin tumors.",
+     "AIRE is expressed in some skin neoplasm."
+    ],
+    [
+     "APOE4 expression in iPSC-derived neurons increases AlphaBeta production and tau phosphorylation causing GABA neuron degeneration.",
+     "Apo E epsilon 4 expression in iPSC-derived nerve cells increases AlphaBeta production and tau phosphorylation causing gaba cells degeneration."
+    ]
+   ]
+  },
+  "nfcorpus": {
+   "changed": 82,
+   "total": 323,
+   "examples": [
+    [
+     "Stopping Heart Disease in Childhood",
+     "Stopping cardiac disorders in Childhood"
+    ],
+    [
+     "endocrine disruptors",
+     "endocrine disrupting chemical"
+    ],
+    [
+     "Food Dyes and ADHD",
+     "Food Dyes and ADDH"
+    ],
+    [
+     "ergothioneine",
+     "2-Thiol-L-histidine-betaine"
+    ],
+    [
+     "fava beans",
+     "horsebean"
+    ],
+    [
+     "flax oil",
+     "linum oil"
+    ]
+   ]
+  }
+ }
+}

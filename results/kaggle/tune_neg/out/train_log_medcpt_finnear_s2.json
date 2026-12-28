@@ -1,0 +1,290 @@
+{
+ "name": "medcpt_finnear_s2",
+ "config": {
+  "base": "ncbi/MedCPT-Cross-Encoder",
+  "arm": "finnear",
+  "groups": 5000,
+  "acc": 4,
+  "lr": 2e-05,
+  "warmup": 0.1,
+  "train_len": 320,
+  "device": "Tesla T4"
+ },
+ "data": {
+  "train_queries_all": 5500,
+  "dropped_shared_gold": 0,
+  "test_gold_docs": 784,
+  "cross_dataset_dups": 1,
+  "train_queries": 3791,
+  "groups": 5000,
+  "max_pos_per_query": 2,
+  "neg_ranks": [
+   0,
+   50
+  ]
+ },
+ "examples": [
+  "Where do I invest my Roth IRA besides stock market and mutual funds?",
+  "Why invest for the long-term rather than buy and sell for quick, big gains?",
+  "Is the Swiss stock market inversely correlated with the Swiss Franc like Japan today?",
+  "Why do only motor insurers employ “No Claims Discounts”?",
+  "how late can i put money into an IRA and still have it count for 2015?"
+ ],
+ "loss": [
+  {
+   "step": 25,
+   "loss": 2.073781551746797,
+   "sec": 13
+  },
+  {
+   "step": 50,
+   "loss": 1.7377067657150223,
+   "sec": 26
+  },
+  {
+   "step": 75,
+   "loss": 1.2579563771095126,
+   "sec": 38
+  },
+  {
+   "step": 100,
+   "loss": 1.2756959413690492,
+   "sec": 51
+  },
+  {
+   "step": 125,
+   "loss": 1.1686215484997957,
+   "sec": 64
+  },
+  {
+   "step": 150,
+   "loss": 1.429535715697566,
+   "sec": 77
+  },
+  {
+   "step": 175,
+   "loss": 1.111351878065616,
+   "sec": 90
+  },
+  {
+   "step": 200,
+   "loss": 1.3698453080677426,
+   "sec": 103
+  },
+  {
+   "step": 225,
+   "loss": 1.2009381920285522,
+   "sec": 116
+  },
+  {
+   "step": 250,
+   "loss": 1.3018936627759832,
+   "sec": 129
+  },
+  {
+   "step": 275,
+   "loss": 1.1377098758285866,
+   "sec": 142
+  },
+  {
+   "step": 300,
+   "loss": 1.1828138616704382,
+   "sec": 155
+  },
+  {
+   "step": 325,
+   "loss": 1.1868273036854953,
+   "sec": 168
+  },
+  {
+   "step": 350,
+   "loss": 1.0714340503624045,
+   "sec": 181
+  },
+  {
+   "step": 375,
+   "loss": 1.116300347459619,
+   "sec": 193
+  },
+  {
+   "step": 400,
+   "loss": 1.0497615696378488,
+   "sec": 206
+  },
+  {
+   "step": 425,
+   "loss": 0.8721764669090044,
+   "sec": 219
+  },
+  {
+   "step": 450,
+   "loss": 1.319407248632051,
+   "sec": 232
+  },
+  {
+   "step": 475,
+   "loss": 1.1063066861964763,
+   "sec": 245
+  },
+  {
+   "step": 500,
+   "loss": 1.4139354872563854,
+   "sec": 258
+  },
+  {
+   "step": 525,
+   "loss": 1.095572792654857,
+   "sec": 271
+  },
+  {
+   "step": 550,
+   "loss": 0.9970967850321903,
+   "sec": 284
+  },
+  {
+   "step": 575,
+   "loss": 1.1298990351308567,
+   "sec": 297
+  },
+  {
+   "step": 600,
+   "loss": 1.0166659738730233,
+   "sec": 310
+  },
+  {
+   "step": 625,
+   "loss": 1.336346360933967,
+   "sec": 323
+  },
+  {
+   "step": 650,
+   "loss": 0.9814905793936487,
+   "sec": 335
+  },
+  {
+   "step": 675,
+   "loss": 1.1706165552481251,
+   "sec": 348
+  },
+  {
+   "step": 700,
+   "loss": 1.1649036737484857,
+   "sec": 361
+  },
+  {
+   "step": 725,
+   "loss": 1.0751234794371702,
+   "sec": 374
+  },
+  {
+   "step": 750,
+   "loss": 1.0612040730961598,
+   "sec": 387
+  },
+  {
+   "step": 775,
+   "loss": 1.0632227766694269,
+   "sec": 400
+  },
+  {
+   "step": 800,
+   "loss": 1.03822927113506,
+   "sec": 413
+  },
+  {
+   "step": 825,
+   "loss": 0.8272171455161879,
+   "sec": 426
+  },
+  {
+   "step": 850,
+   "loss": 1.205609294406022,
+   "sec": 439
+  },
+  {
+   "step": 875,
+   "loss": 1.0907173976441846,
+   "sec": 452
+  },
+  {
+   "step": 900,
+   "loss": 0.8875676128570922,
+   "sec": 464
+  },
+  {
+   "step": 925,
+   "loss": 1.0912523380665515,
+   "sec": 477
+  },
+  {
+   "step": 950,
+   "loss": 0.9013741722462146,
+   "sec": 490
+  },
+  {
+   "step": 975,
+   "loss": 0.9780476361315231,
+   "sec": 503
+  },
+  {
+   "step": 1000,
+   "loss": 0.9455401676915062,
+   "sec": 516
+  },
+  {
+   "step": 1025,
+   "loss": 1.0417405081377364,
+   "sec": 529
+  },
+  {
+   "step": 1050,
+   "loss": 0.8137635484042403,
+   "sec": 542
+  },
+  {
+   "step": 1075,
+   "loss": 1.0686755388439633,
+   "sec": 554
+  },
+  {
+   "step": 1100,
+   "loss": 1.0971537953639927,
+   "sec": 567
+  },
+  {
+   "step": 1125,
+   "loss": 0.8377646886577713,
+   "sec": 580
+  },
+  {
+   "step": 1150,
+   "loss": 1.1563053592856158,
+   "sec": 593
+  },
+  {
+   "step": 1175,
+   "loss": 1.0707575667311904,
+   "sec": 606
+  },
+  {
+   "step": 1200,
+   "loss": 1.1472382972438937,
+   "sec": 619
+  },
+  {
+   "step": 1225,
+   "loss": 0.8701158524327911,
+   "sec": 632
+  },
+  {
+   "step": 1250,
+   "loss": 0.916393045641405,
+   "sec": 645
+  }
+ ],
+ "bioasq_dev": [
+  0.8481174313349524,
+  0.8541525609345503
+ ],
+ "seconds": 671
+}

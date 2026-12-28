@@ -1,0 +1,27 @@
+[{"stream_name":"stdout","time":15.926702358,"data":"code: {\"stamp\": \"2026-12-28 15:15:26\"}\n"}
+,{"stream_name":"stdout","time":22.299996124,"data":"GPU 0: Tesla T4 (UUID: GPU-701ddc35-fea2-f505-c265-98b810924a58)\n"}
+,{"stream_name":"stdout","time":22.300037917,"data":"GPU 1: Tesla T4 (UUID: GPU-a3ff7ff1-39fd-929f-4720-418fd5b58635)\n"}
+,{"stream_name":"stderr","time":84.43976865,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":84.446313548,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":90.848591698,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 8041.96it/s]\n"}
+,{"stream_name":"stderr","time":105.881680358,"data":"\rLoading weights:   0%|          | 0/393 [00:00\u003c?, ?it/s]\rLoading weights:  61%|██████    | 240/393 [00:00\u003c00:00, 2397.23it/s]\rLoading weights: 100%|██████████| 393/393 [00:00\u003c00:00, 2394.72it/s]\n"}
+,{"stream_name":"stdout","time":133.876871937,"data":"medcpt_ce    ohsumed       medcpt_ce.Q-term       61 truy vấn\n"}
+,{"stream_name":"stdout","time":188.30833602,"data":"bge_v2_m3    ohsumed       bge_v2_m3.Q-term       61 truy vấn\n"}
+,{"stream_name":"stdout","time":230.263238307,"data":"medcpt_ce    trec-ct       medcpt_ce.Q-term       124 truy vấn\n"}
+,{"stream_name":"stderr","time":235.762321293,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 10668.88it/s]\n"}
+,{"stream_name":"stdout","time":267.992813686,"data":"bert_msmarco ohsumed       bert_msmarco.Q-term    61 truy vấn\n"}
+,{"stream_name":"stdout","time":367.811887517,"data":"bert_msmarco trec-ct       bert_msmarco.Q-term    124 truy vấn\n"}
+,{"stream_name":"stderr","time":379.561801828,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 2708.68it/s]\n"}
+,{"stream_name":"stdout","time":411.877167599,"data":"bge_base     ohsumed       bge_base.Q-term        61 truy vấn\n"}
+,{"stream_name":"stdout","time":436.810449444,"data":"bge_v2_m3    trec-ct       bge_v2_m3.Q-term       124 truy vấn\n"}
+,{"stream_name":"stderr","time":443.099881635,"data":"\rLoading weights:   0%|          | 0/202 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 202/202 [00:00\u003c00:00, 2679.99it/s]\n"}
+,{"stream_name":"stdout","time":512.369516716,"data":"mxbai_base   ohsumed       mxbai_base.Q-term      61 truy vấn\n"}
+,{"stream_name":"stdout","time":514.68684003,"data":"bge_base     trec-ct       bge_base.Q-term        124 truy vấn\n"}
+,{"stream_name":"stdout","time":737.090101001,"data":"mxbai_base   trec-ct       mxbai_base.Q-term      124 truy vấn\n"}
+,{"stream_name":"stderr","time":742.053183953,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":742.053220834,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":742.452824181,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":742.452864082,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":743.423590502,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":744.845322988,"data":"[NbConvertApp] Writing 282727 bytes to __results__.html\n"}
+]

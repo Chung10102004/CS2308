@@ -1,0 +1,109 @@
+{
+ "seed": 1,
+ "tag": "bilstm3_pool",
+ "epochs": [
+  {
+   "epoch": 0,
+   "loss": 1.8476550409095822,
+   "dev_ndcg10": 0.44577619273074004,
+   "dev_parts": {
+    "nfcorpus__dev": 0.2850565985366329,
+    "scifact__dev": 0.6064957869248472
+   },
+   "n_groups": 4200,
+   "seconds": 108
+  },
+  {
+   "epoch": 1,
+   "loss": 1.3039285919058912,
+   "dev_ndcg10": 0.517224657619513,
+   "dev_parts": {
+    "nfcorpus__dev": 0.31854018810595,
+    "scifact__dev": 0.715909127133076
+   },
+   "n_groups": 4200,
+   "seconds": 109
+  },
+  {
+   "epoch": 2,
+   "loss": 1.1667997884659713,
+   "dev_ndcg10": 0.5193374915883547,
+   "dev_parts": {
+    "nfcorpus__dev": 0.32314104890058715,
+    "scifact__dev": 0.7155339342761223
+   },
+   "n_groups": 4200,
+   "seconds": 109
+  },
+  {
+   "epoch": 3,
+   "loss": 1.0665468612097968,
+   "dev_ndcg10": 0.5210788544080894,
+   "dev_parts": {
+    "nfcorpus__dev": 0.3254753118799917,
+    "scifact__dev": 0.7166823969361872
+   },
+   "n_groups": 4200,
+   "seconds": 109
+  },
+  {
+   "epoch": 4,
+   "loss": 0.9828182772765142,
+   "dev_ndcg10": 0.5294853530256849,
+   "dev_parts": {
+    "nfcorpus__dev": 0.32409752379581364,
+    "scifact__dev": 0.7348731822555561
+   },
+   "n_groups": 4200,
+   "seconds": 108
+  },
+  {
+   "epoch": 5,
+   "loss": 0.9476905087781043,
+   "dev_ndcg10": 0.540332035963912,
+   "dev_parts": {
+    "nfcorpus__dev": 0.3254427933659604,
+    "scifact__dev": 0.7552212785618636
+   },
+   "n_groups": 4200,
+   "seconds": 107
+  },
+  {
+   "epoch": 6,
+   "loss": 0.8404990896979212,
+   "dev_ndcg10": 0.5360710373459099,
+   "dev_parts": {
+    "nfcorpus__dev": 0.3336660320090712,
+    "scifact__dev": 0.7384760426827485
+   },
+   "n_groups": 4200,
+   "seconds": 107
+  },
+  {
+   "epoch": 7,
+   "loss": 0.7942892022912493,
+   "dev_ndcg10": 0.5346052016974306,
+   "dev_parts": {
+    "nfcorpus__dev": 0.3323240947902705,
+    "scifact__dev": 0.7368863086045908
+   },
+   "n_groups": 4200,
+   "seconds": 108
+  }
+ ],
+ "config": {
+  "QLEN": 64,
+  "DLEN": 256,
+  "GROUP": 8,
+  "BATCH": 16,
+  "LR": 0.0004,
+  "HIDDEN": 200,
+  "DROPOUT": 0.3,
+  "EPOCHS": 8,
+  "PATIENCE": 2,
+  "EM": false,
+  "OOV": "random",
+  "OOV_TRAIN": false
+ },
+ "best_dev_ndcg10": 0.540332035963912
+}

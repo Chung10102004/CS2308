@@ -1,0 +1,102 @@
+[{"stream_name":"stdout","time":9.467230737,"data":"code: {\"stamp\": \"2026-12-28 21:19:27\"}\n"}
+,{"stream_name":"stdout","time":12.693880777,"data":"GPU 0: Tesla T4 (UUID: GPU-697c0a1d-73ca-f8fd-769e-a371a012a895)\n"}
+,{"stream_name":"stdout","time":12.693918645,"data":"GPU 1: Tesla T4 (UUID: GPU-f543b09d-84b8-0b5e-2b07-cd472fe13eb9)\n"}
+,{"stream_name":"stderr","time":40.153156292,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":46.445317,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 17451.42it/s]\n"}
+,{"stream_name":"stderr","time":46.46687267,"data":"[transformers] \u001b[1mBertForSequenceClassification LOAD REPORT\u001b[0m from: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext\n"}
+,{"stream_name":"stderr","time":46.466909313,"data":"Key                                        | Status     | \n"}
+,{"stream_name":"stderr","time":46.466915159,"data":"-------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":46.466919584,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":46.466925751,"data":"cls.predictions.bias                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":46.466933055,"data":"cls.seq_relationship.weight                | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":46.466936195,"data":"cls.predictions.decoder.bias               | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":46.466939013,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":46.466941856,"data":"cls.seq_relationship.bias                  | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":46.4669447,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":46.466947639,"data":"cls.predictions.decoder.weight             | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":46.466950483,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":46.466953321,"data":"classifier.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":46.466956316,"data":"classifier.bias                            | MISSING    | \n"}
+,{"stream_name":"stderr","time":46.466959274,"data":"\n"}
+,{"stream_name":"stderr","time":46.466962044,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":46.466965005,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":46.466968079,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":48.060149355,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 6449.58it/s]\n"}
+,{"stream_name":"stderr","time":48.069294657,"data":"[transformers] \u001b[1mBertForSequenceClassification LOAD REPORT\u001b[0m from: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext\n"}
+,{"stream_name":"stderr","time":48.105038001,"data":"Key                                        | Status     | \n"}
+,{"stream_name":"stderr","time":48.105054949,"data":"-------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":48.105085123,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":48.105091596,"data":"cls.predictions.bias                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":48.105106493,"data":"cls.seq_relationship.weight                | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":48.105110247,"data":"cls.predictions.decoder.bias               | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":48.105113619,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":48.105118691,"data":"cls.seq_relationship.bias                  | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":48.105127156,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":48.105129849,"data":"cls.predictions.decoder.weight             | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":48.105132274,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":48.105134639,"data":"classifier.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":48.105137001,"data":"classifier.bias                            | MISSING    | \n"}
+,{"stream_name":"stderr","time":48.105139346,"data":"\n"}
+,{"stream_name":"stderr","time":48.105141702,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":48.105144092,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":48.105147072,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stdout","time":148.683156076,"data":"msmarco_pubmedfull_s0 {'source': 'triples', 'pool': 600000, 'groups': 256000, 'queries': 185212, 'held': 500} dev trước [0.3378861604842955] ['can i train with a rotator cuff injury', 'websites to sell neighborhood items']\n"}
+,{"stream_name":"stdout","time":221.672810994,"data":"msmarco_pubmedfull_s0 100/4000 {'step': 100, 'loss': 0.5234418374300003, 'sec': 73}\n"}
+,{"stream_name":"stdout","time":296.483090402,"data":"msmarco_pubmedfull_s0 200/4000 {'step': 200, 'loss': 0.1746436839643866, 'sec': 148}\n"}
+,{"stream_name":"stdout","time":370.361214389,"data":"msmarco_pubmedfull_s0 300/4000 {'step': 300, 'loss': 0.09956366331316531, 'sec': 222}\n"}
+,{"stream_name":"stdout","time":443.618467892,"data":"msmarco_pubmedfull_s0 400/4000 {'step': 400, 'loss': 0.08790895576355978, 'sec': 295}\n"}
+,{"stream_name":"stdout","time":517.997669929,"data":"msmarco_pubmedfull_s0 500/4000 {'step': 500, 'loss': 0.07876117163570598, 'sec': 369}\n"}
+,{"stream_name":"stdout","time":592.32134759,"data":"msmarco_pubmedfull_s0 600/4000 {'step': 600, 'loss': 0.0840712324809283, 'sec': 444}\n"}
+,{"stream_name":"stdout","time":665.275513456,"data":"msmarco_pubmedfull_s0 700/4000 {'step': 700, 'loss': 0.078233809141675, 'sec': 517}\n"}
+,{"stream_name":"stdout","time":738.603885729,"data":"msmarco_pubmedfull_s0 800/4000 {'step': 800, 'loss': 0.0801713283569552, 'sec': 590}\n"}
+,{"stream_name":"stdout","time":811.072037144,"data":"msmarco_pubmedfull_s0 900/4000 {'step': 900, 'loss': 0.070794932465069, 'sec': 662}\n"}
+,{"stream_name":"stdout","time":885.601633082,"data":"msmarco_pubmedfull_s0 1000/4000 {'step': 1000, 'loss': 0.06942798859905451, 'sec': 737}\n"}
+,{"stream_name":"stdout","time":958.149544739,"data":"msmarco_pubmedfull_s0 1100/4000 {'step': 1100, 'loss': 0.06556442752247676, 'sec': 809}\n"}
+,{"stream_name":"stdout","time":1030.404338018,"data":"msmarco_pubmedfull_s0 1200/4000 {'step': 1200, 'loss': 0.06399486451788107, 'sec': 882}\n"}
+,{"stream_name":"stdout","time":1103.171413043,"data":"msmarco_pubmedfull_s0 1300/4000 {'step': 1300, 'loss': 0.06484432933619245, 'sec': 954}\n"}
+,{"stream_name":"stdout","time":1175.947740145,"data":"msmarco_pubmedfull_s0 1400/4000 {'step': 1400, 'loss': 0.06270325903315097, 'sec': 1027}\n"}
+,{"stream_name":"stdout","time":1248.629722423,"data":"msmarco_pubmedfull_s0 1500/4000 {'step': 1500, 'loss': 0.05754051468858961, 'sec': 1100}\n"}
+,{"stream_name":"stdout","time":1321.003885986,"data":"msmarco_pubmedfull_s0 1600/4000 {'step': 1600, 'loss': 0.05932143962738337, 'sec': 1172}\n"}
+,{"stream_name":"stdout","time":1395.285736314,"data":"msmarco_pubmedfull_s0 1700/4000 {'step': 1700, 'loss': 0.06539330333354883, 'sec': 1247}\n"}
+,{"stream_name":"stdout","time":1469.091574852,"data":"msmarco_pubmedfull_s0 1800/4000 {'step': 1800, 'loss': 0.060828416576696326, 'sec': 1320}\n"}
+,{"stream_name":"stdout","time":1542.728412603,"data":"msmarco_pubmedfull_s0 1900/4000 {'step': 1900, 'loss': 0.062137761235353535, 'sec': 1394}\n"}
+,{"stream_name":"stdout","time":1615.006700895,"data":"msmarco_pubmedfull_s0 2000/4000 {'step': 2000, 'loss': 0.05660499735124176, 'sec': 1466}\n"}
+,{"stream_name":"stdout","time":1687.593096389,"data":"msmarco_pubmedfull_s0 2100/4000 {'step': 2100, 'loss': 0.06192224004931632, 'sec': 1539}\n"}
+,{"stream_name":"stdout","time":1761.046922296,"data":"msmarco_pubmedfull_s0 2200/4000 {'step': 2200, 'loss': 0.06185557991586393, 'sec': 1612}\n"}
+,{"stream_name":"stdout","time":1834.924053774,"data":"msmarco_pubmedfull_s0 2300/4000 {'step': 2300, 'loss': 0.0557147465700109, 'sec': 1686}\n"}
+,{"stream_name":"stdout","time":1908.774313566,"data":"msmarco_pubmedfull_s0 2400/4000 {'step': 2400, 'loss': 0.06231718871029443, 'sec': 1760}\n"}
+,{"stream_name":"stdout","time":1982.143208653,"data":"msmarco_pubmedfull_s0 2500/4000 {'step': 2500, 'loss': 0.056267670449160506, 'sec': 1833}\n"}
+,{"stream_name":"stdout","time":2054.970585837,"data":"msmarco_pubmedfull_s0 2600/4000 {'step': 2600, 'loss': 0.05508114786542137, 'sec': 1906}\n"}
+,{"stream_name":"stdout","time":2127.773910035,"data":"msmarco_pubmedfull_s0 2700/4000 {'step': 2700, 'loss': 0.05846669238453615, 'sec': 1979}\n"}
+,{"stream_name":"stdout","time":2199.925382752,"data":"msmarco_pubmedfull_s0 2800/4000 {'step': 2800, 'loss': 0.055866880462563134, 'sec': 2051}\n"}
+,{"stream_name":"stdout","time":2273.526012622,"data":"msmarco_pubmedfull_s0 2900/4000 {'step': 2900, 'loss': 0.06028256086399779, 'sec': 2125}\n"}
+,{"stream_name":"stdout","time":2346.820957716,"data":"msmarco_pubmedfull_s0 3000/4000 {'step': 3000, 'loss': 0.06085043961276824, 'sec': 2198}\n"}
+,{"stream_name":"stdout","time":2420.433483554,"data":"msmarco_pubmedfull_s0 3100/4000 {'step': 3100, 'loss': 0.05049644710285065, 'sec': 2272}\n"}
+,{"stream_name":"stdout","time":2493.890392228,"data":"msmarco_pubmedfull_s0 3200/4000 {'step': 3200, 'loss': 0.06077088180369174, 'sec': 2345}\n"}
+,{"stream_name":"stdout","time":2566.2757094,"data":"msmarco_pubmedfull_s0 3300/4000 {'step': 3300, 'loss': 0.04787972948688548, 'sec': 2418}\n"}
+,{"stream_name":"stdout","time":2638.495910831,"data":"msmarco_pubmedfull_s0 3400/4000 {'step': 3400, 'loss': 0.05696717313754562, 'sec': 2490}\n"}
+,{"stream_name":"stdout","time":2710.484561994,"data":"msmarco_pubmedfull_s0 3500/4000 {'step': 3500, 'loss': 0.059709538037859604, 'sec': 2562}\n"}
+,{"stream_name":"stdout","time":2783.054739516,"data":"msmarco_pubmedfull_s0 3600/4000 {'step': 3600, 'loss': 0.045226016651140524, 'sec': 2634}\n"}
+,{"stream_name":"stdout","time":2856.076298537,"data":"msmarco_pubmedfull_s0 3700/4000 {'step': 3700, 'loss': 0.048284577314625494, 'sec': 2707}\n"}
+,{"stream_name":"stdout","time":2929.158010996,"data":"msmarco_pubmedfull_s0 3800/4000 {'step': 3800, 'loss': 0.0480707623228227, 'sec': 2780}\n"}
+,{"stream_name":"stdout","time":3002.228010772,"data":"msmarco_pubmedfull_s0 3900/4000 {'step': 3900, 'loss': 0.0485613516997546, 'sec': 2854}\n"}
+,{"stream_name":"stdout","time":3074.17795965,"data":"msmarco_pubmedfull_s0 4000/4000 {'step': 4000, 'loss': 0.05231088176180492, 'sec': 2925}\n"}
+,{"stream_name":"stdout","time":3159.059084804,"data":"msmarco_pubmedfull_s0 dev sau [0.3378861604842955, 0.8642117428009876] [0.07087936507936507, 0.3212293650793651]\n"}
+,{"stream_name":"stdout","time":3191.628899192,"data":"msmarco_pubmedfull_s0    trec-covid      50 truy vấn     32s\n"}
+,{"stream_name":"stdout","time":3348.791931519,"data":"msmarco_pubmedfull_s0    nq             300 truy vấn    156s\n"}
+,{"stream_name":"stdout","time":3372.535798335,"data":"msmarco_pubmedfull_s0    scifact        300 truy vấn    213s\n"}
+,{"stream_name":"stdout","time":3455.824402519,"data":"msmarco_pubmedfull_s0    trec-ct        125 truy vấn    106s\n"}
+,{"stream_name":"stdout","time":3493.024109766,"data":"msmarco_pubmedfull_s0    ohsumed         63 truy vấn     37s\n"}
+,{"stream_name":"stdout","time":3593.61439611,"data":"msmarco_pubmedfull_s0    fiqa           300 truy vấn    220s\n"}
+,{"stream_name":"stdout","time":3749.902092826,"data":"msmarco_pubmedfull_s0    bioasq         400 truy vấn    257s\n"}
+,{"stream_name":"stdout","time":3749.902139066,"data":"bỏ qua vì hết giờ: scidocs Q-q\n"}
+,{"stream_name":"stdout","time":3749.902144765,"data":"bỏ qua vì hết giờ: trec-covid Q-kw\n"}
+,{"stream_name":"stdout","time":3749.902149261,"data":"bỏ qua vì hết giờ: trec-covid Q-qn\n"}
+,{"stream_name":"stdout","time":3761.219850594,"data":"msmarco_pubmedfull_s0    nfcorpus       308 truy vấn    168s\n"}
+,{"stream_name":"stderr","time":3767.932598211,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3767.932642153,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3768.120307512,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3768.120342355,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3768.851802117,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3769.690174876,"data":"[NbConvertApp] Writing 282851 bytes to __results__.html\n"}
+]

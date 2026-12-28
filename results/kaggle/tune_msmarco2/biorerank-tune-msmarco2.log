@@ -1,0 +1,474 @@
+[{"stream_name":"stdout","time":8.160956999,"data":"code: {\"stamp\": \"2026-12-28 14:58:31\"}\n"}
+,{"stream_name":"stdout","time":13.17464378,"data":"GPU 0: Tesla T4 (UUID: GPU-a7a786e8-0b01-e52a-60f3-2221bc560e87)\n"}
+,{"stream_name":"stdout","time":13.174681383,"data":"GPU 1: Tesla T4 (UUID: GPU-65df069b-cb30-00f9-70e2-43d28553b347)\n"}
+,{"stream_name":"stderr","time":54.164263017,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":54.412903825,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":65.678165512,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 2506.85it/s]\n"}
+,{"stream_name":"stderr","time":65.708958999,"data":"[transformers] \u001b[1mBertForSequenceClassification LOAD REPORT\u001b[0m from: google-bert/bert-base-uncased\n"}
+,{"stream_name":"stderr","time":65.709004697,"data":"Key                                        | Status     | \n"}
+,{"stream_name":"stderr","time":65.709011342,"data":"-------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":65.709016235,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":65.709020971,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":65.709025275,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":65.709029652,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":65.709033916,"data":"cls.predictions.bias                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":65.709038088,"data":"cls.seq_relationship.weight                | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":65.709042178,"data":"cls.seq_relationship.bias                  | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":65.709046387,"data":"classifier.bias                            | MISSING    | \n"}
+,{"stream_name":"stderr","time":65.709050511,"data":"classifier.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":65.709054672,"data":"\n"}
+,{"stream_name":"stderr","time":65.709058664,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":65.709064589,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":65.709072455,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":66.391144573,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 15459.08it/s]\n"}
+,{"stream_name":"stderr","time":66.398720478,"data":"[transformers] \u001b[1mBertForSequenceClassification LOAD REPORT\u001b[0m from: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract\n"}
+,{"stream_name":"stderr","time":66.398761723,"data":"Key                                        | Status     | \n"}
+,{"stream_name":"stderr","time":66.398766055,"data":"-------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":66.39876953,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":66.398789064,"data":"cls.seq_relationship.bias                  | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":66.398812403,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":66.398816934,"data":"cls.predictions.decoder.bias               | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":66.39882078,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":66.398824495,"data":"cls.seq_relationship.weight                | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":66.398828184,"data":"cls.predictions.bias                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":66.398832068,"data":"cls.predictions.decoder.weight             | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":66.398842423,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":66.398845476,"data":"classifier.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":66.398848108,"data":"classifier.bias                            | MISSING    | \n"}
+,{"stream_name":"stderr","time":66.398850693,"data":"\n"}
+,{"stream_name":"stderr","time":66.398853193,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":66.398855754,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":66.398858716,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stdout","time":190.938908927,"data":"msmarco_bert_s0 {'source': 'triples', 'pool': 600000, 'groups': 256000, 'queries': 185212, 'held': 500} dev trước [0.01400652189237144] ['can i train with a rotator cuff injury', 'websites to sell neighborhood items']\n"}
+,{"stream_name":"stdout","time":204.892652251,"data":"msmarco_pubmedbert_s0 {'source': 'triples', 'pool': 600000, 'groups': 256000, 'queries': 185212, 'held': 500} dev trước [0.7408247229599446] ['can i train with a rotator cuff injury', 'websites to sell neighborhood items']\n"}
+,{"stream_name":"stdout","time":271.779966126,"data":"msmarco_bert_s0 100/4000 {'step': 100, 'loss': 0.6446553626656533, 'sec': 81}\n"}
+,{"stream_name":"stdout","time":305.177581405,"data":"msmarco_pubmedbert_s0 100/4000 {'step': 100, 'loss': 0.44031244456768037, 'sec': 100}\n"}
+,{"stream_name":"stdout","time":352.898308273,"data":"msmarco_bert_s0 200/4000 {'step': 200, 'loss': 0.2667754885926843, 'sec': 162}\n"}
+,{"stream_name":"stdout","time":405.81873453,"data":"msmarco_pubmedbert_s0 200/4000 {'step': 200, 'loss': 0.16379635417833924, 'sec': 201}\n"}
+,{"stream_name":"stdout","time":433.356961083,"data":"msmarco_bert_s0 300/4000 {'step': 300, 'loss': 0.11845429262146354, 'sec': 242}\n"}
+,{"stream_name":"stdout","time":505.092966983,"data":"msmarco_pubmedbert_s0 300/4000 {'step': 300, 'loss': 0.10470074122771621, 'sec': 300}\n"}
+,{"stream_name":"stdout","time":513.443427074,"data":"msmarco_bert_s0 400/4000 {'step': 400, 'loss': 0.09760532844811678, 'sec': 323}\n"}
+,{"stream_name":"stdout","time":594.608748163,"data":"msmarco_bert_s0 500/4000 {'step': 500, 'loss': 0.08930501614231616, 'sec': 404}\n"}
+,{"stream_name":"stdout","time":603.283263282,"data":"msmarco_pubmedbert_s0 400/4000 {'step': 400, 'loss': 0.09376879337476567, 'sec': 398}\n"}
+,{"stream_name":"stdout","time":675.758876952,"data":"msmarco_bert_s0 600/4000 {'step': 600, 'loss': 0.08377425721846521, 'sec': 485}\n"}
+,{"stream_name":"stdout","time":703.589328146,"data":"msmarco_pubmedbert_s0 500/4000 {'step': 500, 'loss': 0.08031041390495375, 'sec': 499}\n"}
+,{"stream_name":"stdout","time":756.399273628,"data":"msmarco_bert_s0 700/4000 {'step': 700, 'loss': 0.0815856412332505, 'sec': 565}\n"}
+,{"stream_name":"stdout","time":803.776513742,"data":"msmarco_pubmedbert_s0 600/4000 {'step': 600, 'loss': 0.08384494632133282, 'sec': 599}\n"}
+,{"stream_name":"stdout","time":836.54473334,"data":"msmarco_bert_s0 800/4000 {'step': 800, 'loss': 0.08300870791543274, 'sec': 646}\n"}
+,{"stream_name":"stdout","time":901.715144774,"data":"msmarco_pubmedbert_s0 700/4000 {'step': 700, 'loss': 0.08023347176844255, 'sec': 697}\n"}
+,{"stream_name":"stdout","time":915.74303049,"data":"msmarco_bert_s0 900/4000 {'step': 900, 'loss': 0.07586184721789323, 'sec': 725}\n"}
+,{"stream_name":"stdout","time":997.815427545,"data":"msmarco_bert_s0 1000/4000 {'step': 1000, 'loss': 0.07057642197120004, 'sec': 807}\n"}
+,{"stream_name":"stdout","time":999.999020655,"data":"msmarco_pubmedbert_s0 800/4000 {'step': 800, 'loss': 0.07805898012069519, 'sec': 795}\n"}
+,{"stream_name":"stdout","time":1077.40178824,"data":"msmarco_bert_s0 1100/4000 {'step': 1100, 'loss': 0.06693289043847471, 'sec': 886}\n"}
+,{"stream_name":"stdout","time":1097.403342429,"data":"msmarco_pubmedbert_s0 900/4000 {'step': 900, 'loss': 0.07012918329506647, 'sec': 893}\n"}
+,{"stream_name":"stdout","time":1156.803368816,"data":"msmarco_bert_s0 1200/4000 {'step': 1200, 'loss': 0.06841351290990133, 'sec': 966}\n"}
+,{"stream_name":"stdout","time":1197.533016707,"data":"msmarco_pubmedbert_s0 1000/4000 {'step': 1000, 'loss': 0.06868748684064485, 'sec': 993}\n"}
+,{"stream_name":"stdout","time":1236.386663622,"data":"msmarco_bert_s0 1300/4000 {'step': 1300, 'loss': 0.06193617791606812, 'sec': 1045}\n"}
+,{"stream_name":"stdout","time":1294.92876727,"data":"msmarco_pubmedbert_s0 1100/4000 {'step': 1100, 'loss': 0.0646618965221569, 'sec': 1090}\n"}
+,{"stream_name":"stdout","time":1316.014120302,"data":"msmarco_bert_s0 1400/4000 {'step': 1400, 'loss': 0.06294460478937253, 'sec': 1125}\n"}
+,{"stream_name":"stdout","time":1391.477600993,"data":"msmarco_pubmedbert_s0 1200/4000 {'step': 1200, 'loss': 0.07234552587004145, 'sec': 1187}\n"}
+,{"stream_name":"stdout","time":1395.67400446,"data":"msmarco_bert_s0 1500/4000 {'step': 1500, 'loss': 0.0620908352965489, 'sec': 1205}\n"}
+,{"stream_name":"stdout","time":1475.099953179,"data":"msmarco_bert_s0 1600/4000 {'step': 1600, 'loss': 0.059966514450206884, 'sec': 1284}\n"}
+,{"stream_name":"stdout","time":1488.673657138,"data":"msmarco_pubmedbert_s0 1300/4000 {'step': 1300, 'loss': 0.06629916515084915, 'sec': 1284}\n"}
+,{"stream_name":"stdout","time":1556.026832567,"data":"msmarco_bert_s0 1700/4000 {'step': 1700, 'loss': 0.06752287002309458, 'sec': 1365}\n"}
+,{"stream_name":"stdout","time":1585.742232359,"data":"msmarco_pubmedbert_s0 1400/4000 {'step': 1400, 'loss': 0.06185689730918966, 'sec': 1381}\n"}
+,{"stream_name":"stdout","time":1636.317256589,"data":"msmarco_bert_s0 1800/4000 {'step': 1800, 'loss': 0.06883076939266175, 'sec': 1445}\n"}
+,{"stream_name":"stdout","time":1682.976690409,"data":"msmarco_pubmedbert_s0 1500/4000 {'step': 1500, 'loss': 0.059997419012725005, 'sec': 1478}\n"}
+,{"stream_name":"stdout","time":1716.566026841,"data":"msmarco_bert_s0 1900/4000 {'step': 1900, 'loss': 0.06434373725904152, 'sec': 1526}\n"}
+,{"stream_name":"stdout","time":1779.834689778,"data":"msmarco_pubmedbert_s0 1600/4000 {'step': 1600, 'loss': 0.06259807623107917, 'sec': 1575}\n"}
+,{"stream_name":"stdout","time":1795.74363325,"data":"msmarco_bert_s0 2000/4000 {'step': 2000, 'loss': 0.06079043401026865, 'sec': 1605}\n"}
+,{"stream_name":"stdout","time":1875.744896864,"data":"msmarco_bert_s0 2100/4000 {'step': 2100, 'loss': 0.061338586304336785, 'sec': 1685}\n"}
+,{"stream_name":"stdout","time":1878.543920986,"data":"msmarco_pubmedbert_s0 1700/4000 {'step': 1700, 'loss': 0.06581263533444144, 'sec': 1674}\n"}
+,{"stream_name":"stdout","time":1956.382984385,"data":"msmarco_bert_s0 2200/4000 {'step': 2200, 'loss': 0.06346522643143544, 'sec': 1765}\n"}
+,{"stream_name":"stdout","time":1976.4638484,"data":"msmarco_pubmedbert_s0 1800/4000 {'step': 1800, 'loss': 0.06042660588806029, 'sec': 1772}\n"}
+,{"stream_name":"stdout","time":2037.138459869,"data":"msmarco_bert_s0 2300/4000 {'step': 2300, 'loss': 0.06080047346535139, 'sec': 1846}\n"}
+,{"stream_name":"stdout","time":2074.969579747,"data":"msmarco_pubmedbert_s0 1900/4000 {'step': 1900, 'loss': 0.06271335279525374, 'sec': 1870}\n"}
+,{"stream_name":"stdout","time":2118.572684783,"data":"msmarco_bert_s0 2400/4000 {'step': 2400, 'loss': 0.0584777674927318, 'sec': 1928}\n"}
+,{"stream_name":"stdout","time":2171.914526134,"data":"msmarco_pubmedbert_s0 2000/4000 {'step': 2000, 'loss': 0.057350326519663215, 'sec': 1967}\n"}
+,{"stream_name":"stdout","time":2197.802494937,"data":"msmarco_bert_s0 2500/4000 {'step': 2500, 'loss': 0.055761581798578846, 'sec': 2007}\n"}
+,{"stream_name":"stdout","time":2269.285081671,"data":"msmarco_pubmedbert_s0 2100/4000 {'step': 2100, 'loss': 0.06387324083305429, 'sec': 2064}\n"}
+,{"stream_name":"stdout","time":2277.859293617,"data":"msmarco_bert_s0 2600/4000 {'step': 2600, 'loss': 0.060800271101979886, 'sec': 2087}\n"}
+,{"stream_name":"stdout","time":2357.413341839,"data":"msmarco_bert_s0 2700/4000 {'step': 2700, 'loss': 0.06535539558943128, 'sec': 2166}\n"}
+,{"stream_name":"stdout","time":2366.853507405,"data":"msmarco_pubmedbert_s0 2200/4000 {'step': 2200, 'loss': 0.06294968796719332, 'sec': 2162}\n"}
+,{"stream_name":"stdout","time":2437.201635415,"data":"msmarco_bert_s0 2800/4000 {'step': 2800, 'loss': 0.05730033616302535, 'sec': 2246}\n"}
+,{"stream_name":"stdout","time":2464.239001147,"data":"msmarco_pubmedbert_s0 2300/4000 {'step': 2300, 'loss': 0.055813785956197536, 'sec': 2259}\n"}
+,{"stream_name":"stdout","time":2518.064829559,"data":"msmarco_bert_s0 2900/4000 {'step': 2900, 'loss': 0.06510040178720373, 'sec': 2327}\n"}
+,{"stream_name":"stdout","time":2562.168787748,"data":"msmarco_pubmedbert_s0 2400/4000 {'step': 2400, 'loss': 0.06380866120482097, 'sec': 2357}\n"}
+,{"stream_name":"stdout","time":2598.474948796,"data":"msmarco_bert_s0 3000/4000 {'step': 3000, 'loss': 0.0633002644739463, 'sec': 2408}\n"}
+,{"stream_name":"stdout","time":2660.145473384,"data":"msmarco_pubmedbert_s0 2500/4000 {'step': 2500, 'loss': 0.059669878372224046, 'sec': 2455}\n"}
+,{"stream_name":"stdout","time":2678.470189041,"data":"msmarco_bert_s0 3100/4000 {'step': 3100, 'loss': 0.050432336327139636, 'sec': 2488}\n"}
+,{"stream_name":"stdout","time":2756.678443973,"data":"msmarco_pubmedbert_s0 2600/4000 {'step': 2600, 'loss': 0.0568140417066752, 'sec': 2552}\n"}
+,{"stream_name":"stdout","time":2758.441559976,"data":"msmarco_bert_s0 3200/4000 {'step': 3200, 'loss': 0.06665061632127617, 'sec': 2568}\n"}
+,{"stream_name":"stdout","time":2837.911309598,"data":"msmarco_bert_s0 3300/4000 {'step': 3300, 'loss': 0.05295783813402522, 'sec': 2647}\n"}
+,{"stream_name":"stdout","time":2853.734180499,"data":"msmarco_pubmedbert_s0 2700/4000 {'step': 2700, 'loss': 0.062204529792652466, 'sec': 2649}\n"}
+,{"stream_name":"stdout","time":2916.724755034,"data":"msmarco_bert_s0 3400/4000 {'step': 3400, 'loss': 0.055977660493008445, 'sec': 2726}\n"}
+,{"stream_name":"stdout","time":2949.514323349,"data":"msmarco_pubmedbert_s0 2800/4000 {'step': 2800, 'loss': 0.06408100128057413, 'sec': 2745}\n"}
+,{"stream_name":"stdout","time":2995.55107639,"data":"msmarco_bert_s0 3500/4000 {'step': 3500, 'loss': 0.05935744457106921, 'sec': 2805}\n"}
+,{"stream_name":"stdout","time":3047.632649233,"data":"msmarco_pubmedbert_s0 2900/4000 {'step': 2900, 'loss': 0.06053927404776914, 'sec': 2843}\n"}
+,{"stream_name":"stdout","time":3074.78505374,"data":"msmarco_bert_s0 3600/4000 {'step': 3600, 'loss': 0.04614904293921427, 'sec': 2884}\n"}
+,{"stream_name":"stdout","time":3145.108369929,"data":"msmarco_pubmedbert_s0 3000/4000 {'step': 3000, 'loss': 0.06377394534996711, 'sec': 2940}\n"}
+,{"stream_name":"stdout","time":3154.283718499,"data":"msmarco_bert_s0 3700/4000 {'step': 3700, 'loss': 0.049126851633773186, 'sec': 2963}\n"}
+,{"stream_name":"stdout","time":3234.704615592,"data":"msmarco_bert_s0 3800/4000 {'step': 3800, 'loss': 0.0533397866327141, 'sec': 3044}\n"}
+,{"stream_name":"stdout","time":3242.830382616,"data":"msmarco_pubmedbert_s0 3100/4000 {'step': 3100, 'loss': 0.05114747783605708, 'sec': 3038}\n"}
+,{"stream_name":"stdout","time":3314.761428685,"data":"msmarco_bert_s0 3900/4000 {'step': 3900, 'loss': 0.04950371705286671, 'sec': 3124}\n"}
+,{"stream_name":"stdout","time":3339.776134461,"data":"msmarco_pubmedbert_s0 3200/4000 {'step': 3200, 'loss': 0.06196136423037388, 'sec': 3135}\n"}
+,{"stream_name":"stdout","time":3393.410909097,"data":"msmarco_bert_s0 4000/4000 {'step': 4000, 'loss': 0.05445957631192869, 'sec': 3202}\n"}
+,{"stream_name":"stdout","time":3435.827455055,"data":"msmarco_pubmedbert_s0 3300/4000 {'step': 3300, 'loss': 0.054964359316727496, 'sec': 3231}\n"}
+,{"stream_name":"stderr","time":3497.352831077,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 11303.73it/s]\n"}
+,{"stream_name":"stderr","time":3497.359724434,"data":"[transformers] \u001b[1mBertForSequenceClassification LOAD REPORT\u001b[0m from: nboost/pt-bert-base-uncased-msmarco\n"}
+,{"stream_name":"stderr","time":3497.359751846,"data":"Key               | Status   |                                                                                       \n"}
+,{"stream_name":"stderr","time":3497.359757542,"data":"------------------+----------+---------------------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":3497.359762364,"data":"classifier.bias   | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([2]) vs model:torch.Size([1])          \n"}
+,{"stream_name":"stderr","time":3497.359767086,"data":"classifier.weight | MISMATCH | Reinit due to size mismatch - ckpt: torch.Size([2, 768]) vs model:torch.Size([1, 768])\n"}
+,{"stream_name":"stderr","time":3497.359771688,"data":"\n"}
+,{"stream_name":"stderr","time":3497.35977596,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":3497.359780186,"data":"- MISMATCH:\tckpt weights were loaded, but they did not match the original empty weight shapes.\n"}
+,{"stream_name":"stderr","time":3497.361844757,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":3497.363227355,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":3497.363245172,"data":"    import sys; sys.path[:0]=['/kaggle/tmp/code_ds/code']; from src.kaggle_tasks import ce_tune as c; c.run_job('bert:0')\n"}
+,{"stream_name":"stderr","time":3497.363250998,"data":"                                                                                                      ~~~~~~~~~^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3497.363274612,"data":"  File \"/kaggle/tmp/code_ds/code/src/kaggle_tasks/ce_tune.py\", line 236, in run_job\n"}
+,{"stream_name":"stderr","time":3497.363279887,"data":"    log.setdefault(\"held_ref\", {})[ref] = held_mrr(CE(dev, ref), held)\n"}
+,{"stream_name":"stderr","time":3497.363284386,"data":"                                                   ~~^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3497.363288835,"data":"  File \"/kaggle/tmp/code_ds/code/src/kaggle_tasks/ce_tune.py\", line 146, in __init__\n"}
+,{"stream_name":"stderr","time":3497.36329318,"data":"    self.model = AutoModelForSequenceClassification.from_pretrained(base, num_labels=1).to(dev)\n"}
+,{"stream_name":"stderr","time":3497.363323433,"data":"                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3497.36332958,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/auto/auto_factory.py\", line 411, in from_pretrained\n"}
+,{"stream_name":"stderr","time":3497.363333151,"data":"    return model_class.from_pretrained(\n"}
+,{"stream_name":"stderr","time":3497.363336255,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":3497.363339437,"data":"        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs\n"}
+,{"stream_name":"stderr","time":3497.363342713,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3497.363346183,"data":"    )\n"}
+,{"stream_name":"stderr","time":3497.363349181,"data":"    ^\n"}
+,{"stream_name":"stderr","time":3497.363352383,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 4356, in from_pretrained\n"}
+,{"stream_name":"stderr","time":3497.363355767,"data":"    loading_info = cls._finalize_model_loading(model, load_config, loading_info)\n"}
+,{"stream_name":"stderr","time":3497.363359272,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 4540, in _finalize_model_loading\n"}
+,{"stream_name":"stderr","time":3497.36336296,"data":"    log_state_dict_report(\n"}
+,{"stream_name":"stderr","time":3497.363366382,"data":"    ~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":3497.36336957,"data":"        model=model,\n"}
+,{"stream_name":"stderr","time":3497.363373124,"data":"        ^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3497.363377001,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":3497.363380487,"data":"        logger=logger,\n"}
+,{"stream_name":"stderr","time":3497.363383685,"data":"        ^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":3497.36338698,"data":"    )\n"}
+,{"stream_name":"stderr","time":3497.363390455,"data":"    ^\n"}
+,{"stream_name":"stderr","time":3497.36339366,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/loading_report.py\", line 316, in log_state_dict_report\n"}
+,{"stream_name":"stderr","time":3497.363397035,"data":"    raise RuntimeError(\n"}
+,{"stream_name":"stderr","time":3497.363401723,"data":"        \"You set `ignore_mismatched_sizes` to `False`, thus raising an error. For details look at the above report!\"\n"}
+,{"stream_name":"stderr","time":3497.363409252,"data":"    )\n"}
+,{"stream_name":"stderr","time":3497.363411532,"data":"RuntimeError: You set `ignore_mismatched_sizes` to `False`, thus raising an error. For details look at the above report!\n"}
+,{"stream_name":"stderr","time":3523.811156142,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 2643.51it/s]\n"}
+,{"stream_name":"stderr","time":3523.821057893,"data":"[transformers] \u001b[1mBertForSequenceClassification LOAD REPORT\u001b[0m from: google-bert/bert-base-uncased\n"}
+,{"stream_name":"stderr","time":3523.821084678,"data":"Key                                        | Status     | \n"}
+,{"stream_name":"stderr","time":3523.821089179,"data":"-------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":3523.821092853,"data":"cls.seq_relationship.weight                | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":3523.821096219,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":3523.821137647,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":3523.821142325,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":3523.821145957,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":3523.821152639,"data":"cls.seq_relationship.bias                  | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":3523.821155986,"data":"cls.predictions.bias                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":3523.821159313,"data":"classifier.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":3523.821162619,"data":"classifier.bias                            | MISSING    | \n"}
+,{"stream_name":"stderr","time":3523.821166027,"data":"\n"}
+,{"stream_name":"stderr","time":3523.821174644,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":3523.821177277,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":3523.821179791,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":3524.425257629,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":3532.129003834,"data":"msmarco_pubmedbert_s0 3400/4000 {'step': 3400, 'loss': 0.06086227429106657, 'sec': 3327}\n"}
+,{"stream_name":"stdout","time":3628.439301307,"data":"msmarco_pubmedbert_s0 3500/4000 {'step': 3500, 'loss': 0.06380658688023687, 'sec': 3424}\n"}
+,{"stream_name":"stdout","time":3640.066221633,"data":"msmarco_bert_s1 {'source': 'triples', 'pool': 600000, 'groups': 256000, 'queries': 185112, 'held': 500} dev trước [0.003583635488249362] ['rural society definition', 'what area code is 492']\n"}
+,{"stream_name":"stdout","time":3717.819089041,"data":"msmarco_bert_s1 100/4000 {'step': 100, 'loss': 0.6296986944973468, 'sec': 78}\n"}
+,{"stream_name":"stdout","time":3725.592353592,"data":"msmarco_pubmedbert_s0 3600/4000 {'step': 3600, 'loss': 0.0451783923865878, 'sec': 3521}\n"}
+,{"stream_name":"stdout","time":3798.351301476,"data":"msmarco_bert_s1 200/4000 {'step': 200, 'loss': 0.2592148432508111, 'sec': 158}\n"}
+,{"stream_name":"stdout","time":3823.011720883,"data":"msmarco_pubmedbert_s0 3700/4000 {'step': 3700, 'loss': 0.048121382335521046, 'sec': 3618}\n"}
+,{"stream_name":"stdout","time":3878.319820248,"data":"msmarco_bert_s1 300/4000 {'step': 300, 'loss': 0.12563744809478522, 'sec': 238}\n"}
+,{"stream_name":"stdout","time":3919.85558579,"data":"msmarco_pubmedbert_s0 3800/4000 {'step': 3800, 'loss': 0.05549802701829321, 'sec': 3715}\n"}
+,{"stream_name":"stdout","time":3960.003238405,"data":"msmarco_bert_s1 400/4000 {'step': 400, 'loss': 0.09902943049557507, 'sec': 320}\n"}
+,{"stream_name":"stdout","time":4017.485407013,"data":"msmarco_pubmedbert_s0 3900/4000 {'step': 3900, 'loss': 0.0495674388630141, 'sec': 3813}\n"}
+,{"stream_name":"stdout","time":4040.180800172,"data":"msmarco_bert_s1 500/4000 {'step': 500, 'loss': 0.09002511919708922, 'sec': 400}\n"}
+,{"stream_name":"stdout","time":4113.324452632,"data":"msmarco_pubmedbert_s0 4000/4000 {'step': 4000, 'loss': 0.05397473917881143, 'sec': 3908}\n"}
+,{"stream_name":"stdout","time":4120.659046997,"data":"msmarco_bert_s1 600/4000 {'step': 600, 'loss': 0.0907684953394346, 'sec': 481}\n"}
+,{"stream_name":"stdout","time":4201.852731207,"data":"msmarco_bert_s1 700/4000 {'step': 700, 'loss': 0.08299533887533471, 'sec': 562}\n"}
+,{"stream_name":"stdout","time":4219.072417573,"data":"msmarco_pubmedbert_s0 dev sau [0.7408247229599446, 0.8681984135809037] [0.0920452380952381, 0.307931746031746]\n"}
+,{"stream_name":"stdout","time":4281.961102914,"data":"msmarco_bert_s1 800/4000 {'step': 800, 'loss': 0.07501196367084048, 'sec': 642}\n"}
+,{"stream_name":"stdout","time":4362.679153528,"data":"msmarco_bert_s1 900/4000 {'step': 900, 'loss': 0.07261559220263734, 'sec': 723}\n"}
+,{"stream_name":"stdout","time":4443.989023393,"data":"msmarco_bert_s1 1000/4000 {'step': 1000, 'loss': 0.07666274854564108, 'sec': 804}\n"}
+,{"stream_name":"stdout","time":4524.421000376,"data":"msmarco_bert_s1 1100/4000 {'step': 1100, 'loss': 0.06927569266495993, 'sec': 884}\n"}
+,{"stream_name":"stdout","time":4529.27535237,"data":"msmarco_pubmedbert_s0    bioasq         400 truy vấn    310s\n"}
+,{"stream_name":"stdout","time":4568.314874402,"data":"msmarco_pubmedbert_s0    trec-covid      50 truy vấn     39s\n"}
+,{"stream_name":"stdout","time":4604.520485825,"data":"msmarco_bert_s1 1200/4000 {'step': 1200, 'loss': 0.06920275712152943, 'sec': 964}\n"}
+,{"stream_name":"stdout","time":4612.723560299,"data":"msmarco_pubmedbert_s0    ohsumed         63 truy vấn     44s\n"}
+,{"stream_name":"stdout","time":4685.710636422,"data":"msmarco_bert_s1 1300/4000 {'step': 1300, 'loss': 0.06299366031773389, 'sec': 1046}\n"}
+,{"stream_name":"stdout","time":4737.983345512,"data":"msmarco_pubmedbert_s0    trec-ct        125 truy vấn    125s\n"}
+,{"stream_name":"stdout","time":4766.246651726,"data":"msmarco_bert_s1 1400/4000 {'step': 1400, 'loss': 0.06847658131242497, 'sec': 1126}\n"}
+,{"stream_name":"stdout","time":4846.67842361,"data":"msmarco_bert_s1 1500/4000 {'step': 1500, 'loss': 0.06828298046370036, 'sec': 1207}\n"}
+,{"stream_name":"stdout","time":4926.712428412,"data":"msmarco_bert_s1 1600/4000 {'step': 1600, 'loss': 0.059405047935142646, 'sec': 1287}\n"}
+,{"stream_name":"stdout","time":4975.330478484,"data":"msmarco_pubmedbert_s0    scifact        300 truy vấn    237s\n"}
+,{"stream_name":"stdout","time":5006.930565901,"data":"msmarco_bert_s1 1700/4000 {'step': 1700, 'loss': 0.05995090249125497, 'sec': 1367}\n"}
+,{"stream_name":"stdout","time":5087.829102399,"data":"msmarco_bert_s1 1800/4000 {'step': 1800, 'loss': 0.0601554216889781, 'sec': 1448}\n"}
+,{"stream_name":"stdout","time":5155.766119591,"data":"msmarco_pubmedbert_s0    nfcorpus       308 truy vấn    180s\n"}
+,{"stream_name":"stdout","time":5167.894778735,"data":"msmarco_bert_s1 1900/4000 {'step': 1900, 'loss': 0.06040563795715571, 'sec': 1528}\n"}
+,{"stream_name":"stdout","time":5248.567606897,"data":"msmarco_bert_s1 2000/4000 {'step': 2000, 'loss': 0.06386098630726338, 'sec': 1609}\n"}
+,{"stream_name":"stdout","time":5326.496621328,"data":"msmarco_bert_s1 2100/4000 {'step': 2100, 'loss': 0.07044976382399909, 'sec': 1686}\n"}
+,{"stream_name":"stdout","time":5375.940505087,"data":"msmarco_pubmedbert_s0    scidocs        300 truy vấn    220s\n"}
+,{"stream_name":"stdout","time":5406.786492326,"data":"msmarco_bert_s1 2200/4000 {'step': 2200, 'loss': 0.0625802821945399, 'sec': 1767}\n"}
+,{"stream_name":"stdout","time":5487.056840915,"data":"msmarco_bert_s1 2300/4000 {'step': 2300, 'loss': 0.06595959338505054, 'sec': 1847}\n"}
+,{"stream_name":"stdout","time":5567.803955423,"data":"msmarco_pubmedbert_s0    nq             300 truy vấn    191s\n"}
+,{"stream_name":"stdout","time":5567.939775817,"data":"msmarco_bert_s1 2400/4000 {'step': 2400, 'loss': 0.056439314396411644, 'sec': 1928}\n"}
+,{"stream_name":"stdout","time":5648.64594475,"data":"msmarco_bert_s1 2500/4000 {'step': 2500, 'loss': 0.06446836851682747, 'sec': 2009}\n"}
+,{"stream_name":"stdout","time":5728.484912887,"data":"msmarco_bert_s1 2600/4000 {'step': 2600, 'loss': 0.05795381047842966, 'sec': 2088}\n"}
+,{"stream_name":"stdout","time":5803.064924017,"data":"msmarco_pubmedbert_s0    fiqa           300 truy vấn    234s\n"}
+,{"stream_name":"stdout","time":5808.484258238,"data":"msmarco_bert_s1 2700/4000 {'step': 2700, 'loss': 0.053186423400766215, 'sec': 2168}\n"}
+,{"stream_name":"stdout","time":5841.791738133,"data":"msmarco_pubmedbert_s0.Q-kw trec-covid      50 truy vấn     39s\n"}
+,{"stream_name":"stdout","time":5882.123544993,"data":"msmarco_pubmedbert_s0.Q-qn trec-covid      50 truy vấn     40s\n"}
+,{"stream_name":"stdout","time":5888.943437403,"data":"msmarco_bert_s1 2800/4000 {'step': 2800, 'loss': 0.05443731459381525, 'sec': 2249}\n"}
+,{"stream_name":"stderr","time":5893.605003784,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":5894.429015428,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 8641.42it/s]\n"}
+,{"stream_name":"stderr","time":5894.436421512,"data":"[transformers] \u001b[1mBertForSequenceClassification LOAD REPORT\u001b[0m from: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract\n"}
+,{"stream_name":"stderr","time":5894.436440945,"data":"Key                                        | Status     | \n"}
+,{"stream_name":"stderr","time":5894.436446264,"data":"-------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":5894.4364509,"data":"cls.predictions.bias                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":5894.436455489,"data":"cls.seq_relationship.bias                  | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":5894.43646049,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":5894.436464992,"data":"cls.predictions.decoder.bias               | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":5894.436469381,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":5894.436473909,"data":"cls.seq_relationship.weight                | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":5894.436478468,"data":"cls.predictions.decoder.weight             | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":5894.436482993,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":5894.436487494,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":5894.43649189,"data":"classifier.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":5894.43649635,"data":"classifier.bias                            | MISSING    | \n"}
+,{"stream_name":"stderr","time":5894.43650086,"data":"\n"}
+,{"stream_name":"stderr","time":5894.436505224,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":5894.436509623,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":5894.43651438,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stdout","time":5968.090573655,"data":"msmarco_bert_s1 2900/4000 {'step': 2900, 'loss': 0.05124763342872029, 'sec': 2328}\n"}
+,{"stream_name":"stdout","time":6023.915431567,"data":"msmarco_pubmedbert_s1 {'source': 'triples', 'pool': 600000, 'groups': 256000, 'queries': 185112, 'held': 500} dev trước [0.0] ['rural society definition', 'what area code is 492']\n"}
+,{"stream_name":"stdout","time":6047.378295175,"data":"msmarco_bert_s1 3000/4000 {'step': 3000, 'loss': 0.06235470307030482, 'sec': 2407}\n"}
+,{"stream_name":"stdout","time":6121.370009325,"data":"msmarco_pubmedbert_s1 100/4000 {'step': 100, 'loss': 0.5178895070403814, 'sec': 97}\n"}
+,{"stream_name":"stdout","time":6126.5143968,"data":"msmarco_bert_s1 3100/4000 {'step': 3100, 'loss': 0.059456644967649484, 'sec': 2486}\n"}
+,{"stream_name":"stdout","time":6206.336063948,"data":"msmarco_bert_s1 3200/4000 {'step': 3200, 'loss': 0.059556133797741495, 'sec': 2566}\n"}
+,{"stream_name":"stdout","time":6220.774440795,"data":"msmarco_pubmedbert_s1 200/4000 {'step': 200, 'loss': 0.1723781952634454, 'sec': 197}\n"}
+,{"stream_name":"stdout","time":6286.773368594,"data":"msmarco_bert_s1 3300/4000 {'step': 3300, 'loss': 0.052570265107497106, 'sec': 2647}\n"}
+,{"stream_name":"stdout","time":6320.377545446,"data":"msmarco_pubmedbert_s1 300/4000 {'step': 300, 'loss': 0.11262486930936574, 'sec': 296}\n"}
+,{"stream_name":"stdout","time":6365.45142859,"data":"msmarco_bert_s1 3400/4000 {'step': 3400, 'loss': 0.05189351590059232, 'sec': 2725}\n"}
+,{"stream_name":"stdout","time":6421.626457628,"data":"msmarco_pubmedbert_s1 400/4000 {'step': 400, 'loss': 0.08683231415692717, 'sec': 398}\n"}
+,{"stream_name":"stdout","time":6444.997440149,"data":"msmarco_bert_s1 3500/4000 {'step': 3500, 'loss': 0.05118211185250402, 'sec': 2805}\n"}
+,{"stream_name":"stdout","time":6521.039179678,"data":"msmarco_pubmedbert_s1 500/4000 {'step': 500, 'loss': 0.08247457703342662, 'sec': 497}\n"}
+,{"stream_name":"stdout","time":6525.453301745,"data":"msmarco_bert_s1 3600/4000 {'step': 3600, 'loss': 0.05939338543743361, 'sec': 2885}\n"}
+,{"stream_name":"stdout","time":6605.395539273,"data":"msmarco_bert_s1 3700/4000 {'step': 3700, 'loss': 0.061353153209784066, 'sec': 2965}\n"}
+,{"stream_name":"stdout","time":6620.558635288,"data":"msmarco_pubmedbert_s1 600/4000 {'step': 600, 'loss': 0.08391767780063673, 'sec': 597}\n"}
+,{"stream_name":"stdout","time":6685.870750789,"data":"msmarco_bert_s1 3800/4000 {'step': 3800, 'loss': 0.055730554087786, 'sec': 3046}\n"}
+,{"stream_name":"stdout","time":6721.197093224,"data":"msmarco_pubmedbert_s1 700/4000 {'step': 700, 'loss': 0.08277421116363257, 'sec': 697}\n"}
+,{"stream_name":"stdout","time":6765.031640839,"data":"msmarco_bert_s1 3900/4000 {'step': 3900, 'loss': 0.04605868008526159, 'sec': 3125}\n"}
+,{"stream_name":"stdout","time":6818.713927959,"data":"msmarco_pubmedbert_s1 800/4000 {'step': 800, 'loss': 0.06879048944450915, 'sec': 795}\n"}
+,{"stream_name":"stdout","time":6845.36112075,"data":"msmarco_bert_s1 4000/4000 {'step': 4000, 'loss': 0.05739360044070054, 'sec': 3205}\n"}
+,{"stream_name":"stdout","time":6918.367527507,"data":"msmarco_pubmedbert_s1 900/4000 {'step': 900, 'loss': 0.06800697109545581, 'sec': 894}\n"}
+,{"stream_name":"stdout","time":6933.367076484,"data":"msmarco_bert_s1 dev sau [0.003583635488249362, 0.8451907604864668] [0.04873333333333334, 0.3121825396825397]\n"}
+,{"stream_name":"stdout","time":7018.044008028,"data":"msmarco_pubmedbert_s1 1000/4000 {'step': 1000, 'loss': 0.07688001408008859, 'sec': 994}\n"}
+,{"stream_name":"stdout","time":7117.23676544,"data":"msmarco_pubmedbert_s1 1100/4000 {'step': 1100, 'loss': 0.064538454557769, 'sec': 1093}\n"}
+,{"stream_name":"stdout","time":7206.223568408,"data":"msmarco_bert_s1          bioasq         400 truy vấn    273s\n"}
+,{"stream_name":"stdout","time":7216.315324914,"data":"msmarco_pubmedbert_s1 1200/4000 {'step': 1200, 'loss': 0.06554166269139387, 'sec': 1192}\n"}
+,{"stream_name":"stdout","time":7239.734914582,"data":"msmarco_bert_s1          trec-covid      50 truy vấn     33s\n"}
+,{"stream_name":"stdout","time":7279.121751465,"data":"msmarco_bert_s1          ohsumed         63 truy vấn     39s\n"}
+,{"stream_name":"stdout","time":7314.749662635,"data":"msmarco_pubmedbert_s1 1300/4000 {'step': 1300, 'loss': 0.060770521289523455, 'sec': 1291}\n"}
+,{"stream_name":"stdout","time":7387.078445048,"data":"msmarco_bert_s1          trec-ct        125 truy vấn    108s\n"}
+,{"stream_name":"stdout","time":7414.403459565,"data":"msmarco_pubmedbert_s1 1400/4000 {'step': 1400, 'loss': 0.0679806545143947, 'sec': 1390}\n"}
+,{"stream_name":"stdout","time":7513.527045648,"data":"msmarco_pubmedbert_s1 1500/4000 {'step': 1500, 'loss': 0.06625649229157717, 'sec': 1490}\n"}
+,{"stream_name":"stdout","time":7597.179274376,"data":"msmarco_bert_s1          scifact        300 truy vấn    210s\n"}
+,{"stream_name":"stdout","time":7611.890488176,"data":"msmarco_pubmedbert_s1 1600/4000 {'step': 1600, 'loss': 0.05638046921085334, 'sec': 1588}\n"}
+,{"stream_name":"stdout","time":7709.778424101,"data":"msmarco_pubmedbert_s1 1700/4000 {'step': 1700, 'loss': 0.06168912678873312, 'sec': 1686}\n"}
+,{"stream_name":"stdout","time":7752.521922552,"data":"msmarco_bert_s1          nfcorpus       308 truy vấn    155s\n"}
+,{"stream_name":"stdout","time":7809.137844138,"data":"msmarco_pubmedbert_s1 1800/4000 {'step': 1800, 'loss': 0.05780455130385235, 'sec': 1785}\n"}
+,{"stream_name":"stdout","time":7907.903745307,"data":"msmarco_pubmedbert_s1 1900/4000 {'step': 1900, 'loss': 0.05952388921665261, 'sec': 1884}\n"}
+,{"stream_name":"stdout","time":7936.698508346,"data":"msmarco_bert_s1          scidocs        300 truy vấn    184s\n"}
+,{"stream_name":"stdout","time":8006.101295904,"data":"msmarco_pubmedbert_s1 2000/4000 {'step': 2000, 'loss': 0.06578340097708861, 'sec': 1982}\n"}
+,{"stream_name":"stdout","time":8086.193655987,"data":"msmarco_bert_s1          nq             300 truy vấn    149s\n"}
+,{"stream_name":"stdout","time":8101.857857025,"data":"msmarco_pubmedbert_s1 2100/4000 {'step': 2100, 'loss': 0.07085237910156138, 'sec': 2078}\n"}
+,{"stream_name":"stdout","time":8200.053563544,"data":"msmarco_pubmedbert_s1 2200/4000 {'step': 2200, 'loss': 0.0598176025954308, 'sec': 2176}\n"}
+,{"stream_name":"stdout","time":8278.509379947,"data":"msmarco_bert_s1          fiqa           300 truy vấn    192s\n"}
+,{"stream_name":"stdout","time":8298.480616674,"data":"msmarco_pubmedbert_s1 2300/4000 {'step': 2300, 'loss': 0.0647556896914466, 'sec': 2275}\n"}
+,{"stream_name":"stdout","time":8311.557220804,"data":"msmarco_bert_s1.Q-kw     trec-covid      50 truy vấn     33s\n"}
+,{"stream_name":"stdout","time":8346.095755162,"data":"msmarco_bert_s1.Q-qn     trec-covid      50 truy vấn     35s\n"}
+,{"stream_name":"stderr","time":8360.198781457,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 2717.08it/s]\n"}
+,{"stream_name":"stderr","time":8360.20568571,"data":"[transformers] \u001b[1mBertForSequenceClassification LOAD REPORT\u001b[0m from: google-bert/bert-base-uncased\n"}
+,{"stream_name":"stderr","time":8360.205708666,"data":"Key                                        | Status     | \n"}
+,{"stream_name":"stderr","time":8360.205713965,"data":"-------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":8360.20571859,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":8360.205723146,"data":"cls.seq_relationship.weight                | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":8360.20572767,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":8360.205732085,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":8360.205736586,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":8360.205741039,"data":"cls.predictions.bias                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":8360.205759878,"data":"cls.seq_relationship.bias                  | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":8360.20576366,"data":"classifier.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":8360.205767171,"data":"classifier.bias                            | MISSING    | \n"}
+,{"stream_name":"stderr","time":8360.205770738,"data":"\n"}
+,{"stream_name":"stderr","time":8360.205774182,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":8360.205777732,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":8360.205781619,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":8360.816538084,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":8397.045300862,"data":"msmarco_pubmedbert_s1 2400/4000 {'step': 2400, 'loss': 0.054338076825079046, 'sec': 2373}\n"}
+,{"stream_name":"stdout","time":8477.17929881,"data":"msmarco_bert_s2 {'source': 'triples', 'pool': 600000, 'groups': 256000, 'queries': 185137, 'held': 500} dev trước [0.020432540614257193] ['what is bim modeling', 'what body of water does the nile empty into']\n"}
+,{"stream_name":"stdout","time":8495.620332889,"data":"msmarco_pubmedbert_s1 2500/4000 {'step': 2500, 'loss': 0.06314538328559138, 'sec': 2472}\n"}
+,{"stream_name":"stdout","time":8557.398358881,"data":"msmarco_bert_s2 100/4000 {'step': 100, 'loss': 0.6469115583598614, 'sec': 80}\n"}
+,{"stream_name":"stdout","time":8593.475117539,"data":"msmarco_pubmedbert_s1 2600/4000 {'step': 2600, 'loss': 0.05790541118905821, 'sec': 2570}\n"}
+,{"stream_name":"stdout","time":8637.622304249,"data":"msmarco_bert_s2 200/4000 {'step': 200, 'loss': 0.29153554849326613, 'sec': 160}\n"}
+,{"stream_name":"stdout","time":8690.696276955,"data":"msmarco_pubmedbert_s1 2700/4000 {'step': 2700, 'loss': 0.05558696914518805, 'sec': 2667}\n"}
+,{"stream_name":"stdout","time":8717.805461807,"data":"msmarco_bert_s2 300/4000 {'step': 300, 'loss': 0.12217908622696996, 'sec': 241}\n"}
+,{"stream_name":"stdout","time":8788.330162485,"data":"msmarco_pubmedbert_s1 2800/4000 {'step': 2800, 'loss': 0.056460833251476286, 'sec': 2764}\n"}
+,{"stream_name":"stdout","time":8797.45977238,"data":"msmarco_bert_s2 400/4000 {'step': 400, 'loss': 0.09181979630608111, 'sec': 320}\n"}
+,{"stream_name":"stdout","time":8877.514885784,"data":"msmarco_bert_s2 500/4000 {'step': 500, 'loss': 0.09411936398362741, 'sec': 400}\n"}
+,{"stream_name":"stdout","time":8884.958900018,"data":"msmarco_pubmedbert_s1 2900/4000 {'step': 2900, 'loss': 0.048553249788819815, 'sec': 2861}\n"}
+,{"stream_name":"stdout","time":8957.67360591,"data":"msmarco_bert_s2 600/4000 {'step': 600, 'loss': 0.08321788255590945, 'sec': 480}\n"}
+,{"stream_name":"stdout","time":8980.778909991,"data":"msmarco_pubmedbert_s1 3000/4000 {'step': 3000, 'loss': 0.06515042482089484, 'sec': 2957}\n"}
+,{"stream_name":"stdout","time":9037.830130117,"data":"msmarco_bert_s2 700/4000 {'step': 700, 'loss': 0.078393663498573, 'sec': 561}\n"}
+,{"stream_name":"stdout","time":9076.620237025,"data":"msmarco_pubmedbert_s1 3100/4000 {'step': 3100, 'loss': 0.05650212012376869, 'sec': 3053}\n"}
+,{"stream_name":"stdout","time":9119.305020437,"data":"msmarco_bert_s2 800/4000 {'step': 800, 'loss': 0.07265421037795022, 'sec': 642}\n"}
+,{"stream_name":"stdout","time":9173.407601586,"data":"msmarco_pubmedbert_s1 3200/4000 {'step': 3200, 'loss': 0.06147014226517058, 'sec': 3149}\n"}
+,{"stream_name":"stdout","time":9198.061333302,"data":"msmarco_bert_s2 900/4000 {'step': 900, 'loss': 0.07862789907027036, 'sec': 721}\n"}
+,{"stream_name":"stdout","time":9271.120570949,"data":"msmarco_pubmedbert_s1 3300/4000 {'step': 3300, 'loss': 0.051388171938669985, 'sec': 3247}\n"}
+,{"stream_name":"stdout","time":9279.09700091,"data":"msmarco_bert_s2 1000/4000 {'step': 1000, 'loss': 0.07501447445363738, 'sec': 802}\n"}
+,{"stream_name":"stdout","time":9360.289957247,"data":"msmarco_bert_s2 1100/4000 {'step': 1100, 'loss': 0.06890477717504837, 'sec': 883}\n"}
+,{"stream_name":"stdout","time":9366.198200334,"data":"msmarco_pubmedbert_s1 3400/4000 {'step': 3400, 'loss': 0.05050879666698165, 'sec': 3342}\n"}
+,{"stream_name":"stdout","time":9439.853979563,"data":"msmarco_bert_s2 1200/4000 {'step': 1200, 'loss': 0.07080605997238308, 'sec': 963}\n"}
+,{"stream_name":"stdout","time":9462.176931275,"data":"msmarco_pubmedbert_s1 3500/4000 {'step': 3500, 'loss': 0.0545560299913268, 'sec': 3438}\n"}
+,{"stream_name":"stdout","time":9519.692663013,"data":"msmarco_bert_s2 1300/4000 {'step': 1300, 'loss': 0.06126745655812556, 'sec': 1043}\n"}
+,{"stream_name":"stdout","time":9559.985984315,"data":"msmarco_pubmedbert_s1 3600/4000 {'step': 3600, 'loss': 0.06011264089422184, 'sec': 3536}\n"}
+,{"stream_name":"stdout","time":9599.265752027,"data":"msmarco_bert_s2 1400/4000 {'step': 1400, 'loss': 0.06730435289588059, 'sec': 1122}\n"}
+,{"stream_name":"stdout","time":9657.455776868,"data":"msmarco_pubmedbert_s1 3700/4000 {'step': 3700, 'loss': 0.0604735954044736, 'sec': 3634}\n"}
+,{"stream_name":"stdout","time":9678.306263169,"data":"msmarco_bert_s2 1500/4000 {'step': 1500, 'loss': 0.06883292294456624, 'sec': 1201}\n"}
+,{"stream_name":"stdout","time":9755.689282541,"data":"msmarco_pubmedbert_s1 3800/4000 {'step': 3800, 'loss': 0.05732883074990241, 'sec': 3732}\n"}
+,{"stream_name":"stdout","time":9758.657072455,"data":"msmarco_bert_s2 1600/4000 {'step': 1600, 'loss': 0.06811814186396077, 'sec': 1281}\n"}
+,{"stream_name":"stdout","time":9838.437589033,"data":"msmarco_bert_s2 1700/4000 {'step': 1700, 'loss': 0.06442278069909663, 'sec': 1361}\n"}
+,{"stream_name":"stdout","time":9851.27965049,"data":"msmarco_pubmedbert_s1 3900/4000 {'step': 3900, 'loss': 0.04653914465954585, 'sec': 3827}\n"}
+,{"stream_name":"stdout","time":9917.758877523,"data":"msmarco_bert_s2 1800/4000 {'step': 1800, 'loss': 0.06761763121583499, 'sec': 1441}\n"}
+,{"stream_name":"stdout","time":9948.353123795,"data":"msmarco_pubmedbert_s1 4000/4000 {'step': 4000, 'loss': 0.05284077632415574, 'sec': 3924}\n"}
+,{"stream_name":"stdout","time":9997.16045741,"data":"msmarco_bert_s2 1900/4000 {'step': 1900, 'loss': 0.05965268875530455, 'sec': 1520}\n"}
+,{"stream_name":"stdout","time":10053.806458937,"data":"msmarco_pubmedbert_s1 dev sau [0.0, 0.8643847577682083] [0.05126031746031746, 0.3089801587301587]\n"}
+,{"stream_name":"stdout","time":10077.275999516,"data":"msmarco_bert_s2 2000/4000 {'step': 2000, 'loss': 0.0669037697184831, 'sec': 1600}\n"}
+,{"stream_name":"stdout","time":10158.610199816,"data":"msmarco_bert_s2 2100/4000 {'step': 2100, 'loss': 0.06266137930506374, 'sec': 1681}\n"}
+,{"stream_name":"stdout","time":10237.942853928,"data":"msmarco_bert_s2 2200/4000 {'step': 2200, 'loss': 0.06105193992436398, 'sec': 1761}\n"}
+,{"stream_name":"stdout","time":10317.809581037,"data":"msmarco_bert_s2 2300/4000 {'step': 2300, 'loss': 0.06366046712442767, 'sec': 1841}\n"}
+,{"stream_name":"stdout","time":10365.310012393,"data":"msmarco_pubmedbert_s1    bioasq         400 truy vấn    311s\n"}
+,{"stream_name":"stdout","time":10398.181694373,"data":"msmarco_bert_s2 2400/4000 {'step': 2400, 'loss': 0.06482747182541061, 'sec': 1921}\n"}
+,{"stream_name":"stdout","time":10404.558383192,"data":"msmarco_pubmedbert_s1    trec-covid      50 truy vấn     39s\n"}
+,{"stream_name":"stdout","time":10448.733955969,"data":"msmarco_pubmedbert_s1    ohsumed         63 truy vấn     44s\n"}
+,{"stream_name":"stdout","time":10478.586521714,"data":"msmarco_bert_s2 2500/4000 {'step': 2500, 'loss': 0.06407364417784266, 'sec': 2001}\n"}
+,{"stream_name":"stdout","time":10558.633902196,"data":"msmarco_bert_s2 2600/4000 {'step': 2600, 'loss': 0.06132384249707684, 'sec': 2081}\n"}
+,{"stream_name":"stdout","time":10574.343825674,"data":"msmarco_pubmedbert_s1    trec-ct        125 truy vấn    125s\n"}
+,{"stream_name":"stdout","time":10638.825698638,"data":"msmarco_bert_s2 2700/4000 {'step': 2700, 'loss': 0.0550097876939617, 'sec': 2162}\n"}
+,{"stream_name":"stdout","time":10718.649577072,"data":"msmarco_bert_s2 2800/4000 {'step': 2800, 'loss': 0.056337961322133194, 'sec': 2241}\n"}
+,{"stream_name":"stdout","time":10798.245328525,"data":"msmarco_bert_s2 2900/4000 {'step': 2900, 'loss': 0.06321308397338726, 'sec': 2321}\n"}
+,{"stream_name":"stdout","time":10813.3035688,"data":"msmarco_pubmedbert_s1    scifact        300 truy vấn    239s\n"}
+,{"stream_name":"stdout","time":10877.824523665,"data":"msmarco_bert_s2 3000/4000 {'step': 3000, 'loss': 0.06237384800449945, 'sec': 2401}\n"}
+,{"stream_name":"stdout","time":10957.886869535,"data":"msmarco_bert_s2 3100/4000 {'step': 3100, 'loss': 0.05265340927991929, 'sec': 2481}\n"}
+,{"stream_name":"stdout","time":10995.01838133,"data":"msmarco_pubmedbert_s1    nfcorpus       308 truy vấn    182s\n"}
+,{"stream_name":"stdout","time":11038.923814151,"data":"msmarco_bert_s2 3200/4000 {'step': 3200, 'loss': 0.05311276789958356, 'sec': 2562}\n"}
+,{"stream_name":"stdout","time":11119.055858035,"data":"msmarco_bert_s2 3300/4000 {'step': 3300, 'loss': 0.05541361376497662, 'sec': 2642}\n"}
+,{"stream_name":"stdout","time":11199.356178027,"data":"msmarco_bert_s2 3400/4000 {'step': 3400, 'loss': 0.04722505000259844, 'sec': 2722}\n"}
+,{"stream_name":"stdout","time":11214.822194503,"data":"msmarco_pubmedbert_s1    scidocs        300 truy vấn    220s\n"}
+,{"stream_name":"stdout","time":11278.217802814,"data":"msmarco_bert_s2 3500/4000 {'step': 3500, 'loss': 0.0590587055432843, 'sec': 2801}\n"}
+,{"stream_name":"stdout","time":11357.97111525,"data":"msmarco_bert_s2 3600/4000 {'step': 3600, 'loss': 0.05357090512901777, 'sec': 2881}\n"}
+,{"stream_name":"stdout","time":11406.127828138,"data":"msmarco_pubmedbert_s1    nq             300 truy vấn    191s\n"}
+,{"stream_name":"stdout","time":11437.698096511,"data":"msmarco_bert_s2 3700/4000 {'step': 3700, 'loss': 0.05325039743802336, 'sec': 2961}\n"}
+,{"stream_name":"stdout","time":11518.15079065,"data":"msmarco_bert_s2 3800/4000 {'step': 3800, 'loss': 0.057221948007902486, 'sec': 3041}\n"}
+,{"stream_name":"stdout","time":11598.390858391,"data":"msmarco_bert_s2 3900/4000 {'step': 3900, 'loss': 0.055965869195933916, 'sec': 3121}\n"}
+,{"stream_name":"stdout","time":11638.767224429,"data":"msmarco_pubmedbert_s1    fiqa           300 truy vấn    232s\n"}
+,{"stream_name":"stdout","time":11677.012989198,"data":"msmarco_pubmedbert_s1.Q-kw trec-covid      50 truy vấn     38s\n"}
+,{"stream_name":"stdout","time":11678.851950134,"data":"msmarco_bert_s2 4000/4000 {'step': 4000, 'loss': 0.0589297994543449, 'sec': 3202}\n"}
+,{"stream_name":"stdout","time":11716.990533295,"data":"msmarco_pubmedbert_s1.Q-qn trec-covid      50 truy vấn     40s\n"}
+,{"stream_name":"stderr","time":11729.132376933,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":11729.955592772,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 11146.27it/s]\n"}
+,{"stream_name":"stderr","time":11729.964907174,"data":"[transformers] \u001b[1mBertForSequenceClassification LOAD REPORT\u001b[0m from: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract\n"}
+,{"stream_name":"stderr","time":11729.964931942,"data":"Key                                        | Status     | \n"}
+,{"stream_name":"stderr","time":11729.964936296,"data":"-------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":11729.964940276,"data":"cls.seq_relationship.weight                | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":11729.964945342,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":11729.964952278,"data":"cls.seq_relationship.bias                  | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":11729.964954692,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":11729.964957573,"data":"cls.predictions.bias                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":11729.964972691,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":11729.964976675,"data":"cls.predictions.decoder.bias               | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":11729.964980661,"data":"cls.predictions.decoder.weight             | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":11729.964984664,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":11729.964988855,"data":"classifier.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":11729.964992838,"data":"classifier.bias                            | MISSING    | \n"}
+,{"stream_name":"stderr","time":11729.96499625,"data":"\n"}
+,{"stream_name":"stderr","time":11729.964999381,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":11729.965002669,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":11729.965006327,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stdout","time":11767.209697488,"data":"msmarco_bert_s2 dev sau [0.020432540614257193, 0.8417582593319233] [0.06160396825396825, 0.3111373015873016]\n"}
+,{"stream_name":"stdout","time":11857.063245402,"data":"msmarco_pubmedbert_s2 {'source': 'triples', 'pool': 600000, 'groups': 256000, 'queries': 185137, 'held': 500} dev trước [0.0] ['what is bim modeling', 'what body of water does the nile empty into']\n"}
+,{"stream_name":"stdout","time":11955.055133351,"data":"msmarco_pubmedbert_s2 100/4000 {'step': 100, 'loss': 0.5649110066890717, 'sec': 98}\n"}
+,{"stream_name":"stdout","time":12040.155979327,"data":"msmarco_bert_s2          bioasq         400 truy vấn    273s\n"}
+,{"stream_name":"stdout","time":12053.47784145,"data":"msmarco_pubmedbert_s2 200/4000 {'step': 200, 'loss': 0.1797240339592099, 'sec': 196}\n"}
+,{"stream_name":"stdout","time":12073.803384212,"data":"msmarco_bert_s2          trec-covid      50 truy vấn     34s\n"}
+,{"stream_name":"stdout","time":12113.305134727,"data":"msmarco_bert_s2          ohsumed         63 truy vấn     39s\n"}
+,{"stream_name":"stdout","time":12151.983480466,"data":"msmarco_pubmedbert_s2 300/4000 {'step': 300, 'loss': 0.1119882915634662, 'sec': 295}\n"}
+,{"stream_name":"stdout","time":12221.075836882,"data":"msmarco_bert_s2          trec-ct        125 truy vấn    108s\n"}
+,{"stream_name":"stdout","time":12250.822752611,"data":"msmarco_pubmedbert_s2 400/4000 {'step': 400, 'loss': 0.08566627260763199, 'sec': 394}\n"}
+,{"stream_name":"stdout","time":12349.843785764,"data":"msmarco_pubmedbert_s2 500/4000 {'step': 500, 'loss': 0.09196385993389412, 'sec': 493}\n"}
+,{"stream_name":"stdout","time":12431.933792785,"data":"msmarco_bert_s2          scifact        300 truy vấn    211s\n"}
+,{"stream_name":"stdout","time":12448.724052391,"data":"msmarco_pubmedbert_s2 600/4000 {'step': 600, 'loss': 0.08120426777517423, 'sec': 592}\n"}
+,{"stream_name":"stdout","time":12547.325544278,"data":"msmarco_pubmedbert_s2 700/4000 {'step': 700, 'loss': 0.07199441633303649, 'sec': 690}\n"}
+,{"stream_name":"stdout","time":12586.979919613,"data":"msmarco_bert_s2          nfcorpus       308 truy vấn    155s\n"}
+,{"stream_name":"stdout","time":12646.026990176,"data":"msmarco_pubmedbert_s2 800/4000 {'step': 800, 'loss': 0.07397610451967922, 'sec': 789}\n"}
+,{"stream_name":"stdout","time":12742.859350292,"data":"msmarco_pubmedbert_s2 900/4000 {'step': 900, 'loss': 0.07768884650897234, 'sec': 886}\n"}
+,{"stream_name":"stdout","time":12770.793325167,"data":"msmarco_bert_s2          scidocs        300 truy vấn    184s\n"}
+,{"stream_name":"stdout","time":12841.852403979,"data":"msmarco_pubmedbert_s2 1000/4000 {'step': 1000, 'loss': 0.07603935984545387, 'sec': 985}\n"}
+,{"stream_name":"stdout","time":12920.33060688,"data":"msmarco_bert_s2          nq             300 truy vấn    149s\n"}
+,{"stream_name":"stdout","time":12940.17552723,"data":"msmarco_pubmedbert_s2 1100/4000 {'step': 1100, 'loss': 0.07201167571824044, 'sec': 1083}\n"}
+,{"stream_name":"stdout","time":13037.776697276,"data":"msmarco_pubmedbert_s2 1200/4000 {'step': 1200, 'loss': 0.07804601353593171, 'sec': 1181}\n"}
+,{"stream_name":"stdout","time":13112.458205792,"data":"msmarco_bert_s2          fiqa           300 truy vấn    192s\n"}
+,{"stream_name":"stdout","time":13136.072660899,"data":"msmarco_pubmedbert_s2 1300/4000 {'step': 1300, 'loss': 0.0635408660263056, 'sec': 1279}\n"}
+,{"stream_name":"stdout","time":13145.497211831,"data":"msmarco_bert_s2.Q-kw     trec-covid      50 truy vấn     33s\n"}
+,{"stream_name":"stdout","time":13180.033239876,"data":"msmarco_bert_s2.Q-qn     trec-covid      50 truy vấn     35s\n"}
+,{"stream_name":"stdout","time":13234.076499675,"data":"msmarco_pubmedbert_s2 1400/4000 {'step': 1400, 'loss': 0.07051526600465877, 'sec': 1377}\n"}
+,{"stream_name":"stdout","time":13331.105902062,"data":"msmarco_pubmedbert_s2 1500/4000 {'step': 1500, 'loss': 0.06874416642473079, 'sec': 1474}\n"}
+,{"stream_name":"stdout","time":13429.117798325,"data":"msmarco_pubmedbert_s2 1600/4000 {'step': 1600, 'loss': 0.06281811642926187, 'sec': 1572}\n"}
+,{"stream_name":"stdout","time":13526.82139648,"data":"msmarco_pubmedbert_s2 1700/4000 {'step': 1700, 'loss': 0.06180772810825147, 'sec': 1670}\n"}
+,{"stream_name":"stdout","time":13624.082737694,"data":"msmarco_pubmedbert_s2 1800/4000 {'step': 1800, 'loss': 0.06793179446831346, 'sec': 1767}\n"}
+,{"stream_name":"stdout","time":13721.710065124,"data":"msmarco_pubmedbert_s2 1900/4000 {'step': 1900, 'loss': 0.05444813338268432, 'sec': 1865}\n"}
+,{"stream_name":"stdout","time":13820.398400007,"data":"msmarco_pubmedbert_s2 2000/4000 {'step': 2000, 'loss': 0.06684160219534534, 'sec': 1963}\n"}
+,{"stream_name":"stdout","time":13918.956787498,"data":"msmarco_pubmedbert_s2 2100/4000 {'step': 2100, 'loss': 0.05988551229180303, 'sec': 2062}\n"}
+,{"stream_name":"stdout","time":14015.956796556,"data":"msmarco_pubmedbert_s2 2200/4000 {'step': 2200, 'loss': 0.059399676591565365, 'sec': 2159}\n"}
+,{"stream_name":"stdout","time":14113.094184318,"data":"msmarco_pubmedbert_s2 2300/4000 {'step': 2300, 'loss': 0.06045121866700356, 'sec': 2256}\n"}
+,{"stream_name":"stdout","time":14210.266585988,"data":"msmarco_pubmedbert_s2 2400/4000 {'step': 2400, 'loss': 0.06600395282337558, 'sec': 2353}\n"}
+,{"stream_name":"stdout","time":14307.206848604,"data":"msmarco_pubmedbert_s2 2500/4000 {'step': 2500, 'loss': 0.06271190284809564, 'sec': 2450}\n"}
+,{"stream_name":"stdout","time":14402.849708858,"data":"msmarco_pubmedbert_s2 2600/4000 {'step': 2600, 'loss': 0.06453238390735351, 'sec': 2546}\n"}
+,{"stream_name":"stdout","time":14499.391745033,"data":"msmarco_pubmedbert_s2 2700/4000 {'step': 2700, 'loss': 0.05171372173310374, 'sec': 2642}\n"}
+,{"stream_name":"stdout","time":14595.581384426,"data":"msmarco_pubmedbert_s2 2800/4000 {'step': 2800, 'loss': 0.059243060285807586, 'sec': 2739}\n"}
+,{"stream_name":"stdout","time":14692.429804126,"data":"msmarco_pubmedbert_s2 2900/4000 {'step': 2900, 'loss': 0.05684074911521748, 'sec': 2835}\n"}
+,{"stream_name":"stdout","time":14788.192663367,"data":"msmarco_pubmedbert_s2 3000/4000 {'step': 3000, 'loss': 0.06036222598995664, 'sec': 2931}\n"}
+,{"stream_name":"stdout","time":14885.807780324,"data":"msmarco_pubmedbert_s2 3100/4000 {'step': 3100, 'loss': 0.05371145354016335, 'sec': 3029}\n"}
+,{"stream_name":"stdout","time":14983.473487397,"data":"msmarco_pubmedbert_s2 3200/4000 {'step': 3200, 'loss': 0.05689614531322149, 'sec': 3126}\n"}
+,{"stream_name":"stdout","time":15081.343852198,"data":"msmarco_pubmedbert_s2 3300/4000 {'step': 3300, 'loss': 0.05636971278276178, 'sec': 3224}\n"}
+,{"stream_name":"stdout","time":15178.70063307,"data":"msmarco_pubmedbert_s2 3400/4000 {'step': 3400, 'loss': 0.04187843961888575, 'sec': 3322}\n"}
+,{"stream_name":"stdout","time":15274.51264413,"data":"msmarco_pubmedbert_s2 3500/4000 {'step': 3500, 'loss': 0.05912985618735547, 'sec': 3417}\n"}
+,{"stream_name":"stdout","time":15372.076411692,"data":"msmarco_pubmedbert_s2 3600/4000 {'step': 3600, 'loss': 0.05154386262584012, 'sec': 3515}\n"}
+,{"stream_name":"stdout","time":15469.136453838,"data":"msmarco_pubmedbert_s2 3700/4000 {'step': 3700, 'loss': 0.05428198447683826, 'sec': 3612}\n"}
+,{"stream_name":"stdout","time":15566.422199839,"data":"msmarco_pubmedbert_s2 3800/4000 {'step': 3800, 'loss': 0.05623781219466764, 'sec': 3709}\n"}
+,{"stream_name":"stdout","time":15663.173761638,"data":"msmarco_pubmedbert_s2 3900/4000 {'step': 3900, 'loss': 0.05331241735824733, 'sec': 3806}\n"}
+,{"stream_name":"stdout","time":15761.875264539,"data":"msmarco_pubmedbert_s2 4000/4000 {'step': 4000, 'loss': 0.059853801077842946, 'sec': 3905}\n"}
+,{"stream_name":"stdout","time":15866.811858406,"data":"msmarco_pubmedbert_s2 dev sau [0.0, 0.8542480124018444] [0.05381190476190476, 0.3158357142857143]\n"}
+,{"stream_name":"stdout","time":16175.869392004,"data":"msmarco_pubmedbert_s2    bioasq         400 truy vấn    309s\n"}
+,{"stream_name":"stdout","time":16214.973157739,"data":"msmarco_pubmedbert_s2    trec-covid      50 truy vấn     39s\n"}
+,{"stream_name":"stdout","time":16258.987826396,"data":"msmarco_pubmedbert_s2    ohsumed         63 truy vấn     44s\n"}
+,{"stream_name":"stdout","time":16381.881346674,"data":"msmarco_pubmedbert_s2    trec-ct        125 truy vấn    123s\n"}
+,{"stream_name":"stdout","time":16620.043762517,"data":"msmarco_pubmedbert_s2    scifact        300 truy vấn    238s\n"}
+,{"stream_name":"stdout","time":16800.336128887,"data":"msmarco_pubmedbert_s2    nfcorpus       308 truy vấn    180s\n"}
+,{"stream_name":"stdout","time":17020.028263262,"data":"msmarco_pubmedbert_s2    scidocs        300 truy vấn    220s\n"}
+,{"stream_name":"stdout","time":17211.532466949,"data":"msmarco_pubmedbert_s2    nq             300 truy vấn    191s\n"}
+,{"stream_name":"stdout","time":17444.947993271,"data":"msmarco_pubmedbert_s2    fiqa           300 truy vấn    233s\n"}
+,{"stream_name":"stdout","time":17483.437404822,"data":"msmarco_pubmedbert_s2.Q-kw trec-covid      50 truy vấn     38s\n"}
+,{"stream_name":"stdout","time":17523.431578711,"data":"msmarco_pubmedbert_s2.Q-qn trec-covid      50 truy vấn     40s\n"}
+,{"stream_name":"stderr","time":17525.318616876,"data":"Job lỗi: ['bert:0']\n"}
+,{"stream_name":"stderr","time":17528.002304903,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":17528.002350247,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":17528.285943371,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":17528.285968628,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":17529.106811629,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":17530.192547311,"data":"[NbConvertApp] Writing 282669 bytes to __results__.html\n"}
+]

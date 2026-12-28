@@ -1,0 +1,539 @@
+[{"stream_name":"stdout","time":17.194418066,"data":"code: {\"stamp\": \"2026-12-28 10:09:49\"}\n"}
+,{"stream_name":"stdout","time":20.673713019,"data":"GPU 0: Tesla T4 (UUID: GPU-011bb634-215e-40f3-7327-4db05f1f8c0e)\n"}
+,{"stream_name":"stdout","time":20.673775767,"data":"GPU 1: Tesla T4 (UUID: GPU-c6108a6c-0f86-d2cd-5a1a-7cd424c280ea)\n"}
+,{"stream_name":"stderr","time":53.390528544,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":53.39143657,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":62.585501512,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 2490.89it/s]\n"}
+,{"stream_name":"stderr","time":62.602936937,"data":"[transformers] \u001b[1mBertForSequenceClassification LOAD REPORT\u001b[0m from: google-bert/bert-base-uncased\n"}
+,{"stream_name":"stderr","time":62.602980229,"data":"Key                                        | Status     | \n"}
+,{"stream_name":"stderr","time":62.602989416,"data":"-------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":62.602998489,"data":"cls.seq_relationship.weight                | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":62.603007101,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":62.603015925,"data":"cls.seq_relationship.bias                  | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":62.603024052,"data":"cls.predictions.bias                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":62.603031803,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":62.603039717,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":62.603047211,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":62.603054938,"data":"classifier.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":62.603062017,"data":"classifier.bias                            | MISSING    | \n"}
+,{"stream_name":"stderr","time":62.603069731,"data":"\n"}
+,{"stream_name":"stderr","time":62.60307643,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":62.603084082,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":62.60309072,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":63.086736027,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 8266.32it/s]\n"}
+,{"stream_name":"stderr","time":63.093804786,"data":"[transformers] \u001b[1mBertForSequenceClassification LOAD REPORT\u001b[0m from: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract\n"}
+,{"stream_name":"stderr","time":63.093857178,"data":"Key                                        | Status     | \n"}
+,{"stream_name":"stderr","time":63.093866165,"data":"-------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":63.093871395,"data":"cls.seq_relationship.bias                  | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":63.093876203,"data":"cls.predictions.decoder.weight             | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":63.093895072,"data":"cls.predictions.bias                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":63.093899264,"data":"cls.seq_relationship.weight                | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":63.093902959,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":63.093906629,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":63.093910375,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":63.093914205,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":63.093917979,"data":"cls.predictions.decoder.bias               | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":63.093921843,"data":"classifier.bias                            | MISSING    | \n"}
+,{"stream_name":"stderr","time":63.093925391,"data":"classifier.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":63.093929249,"data":"\n"}
+,{"stream_name":"stderr","time":63.09393282,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":63.093936536,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":63.093940626,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stdout","time":212.170583512,"data":"msmarco_bert_s0 {'source': 'sentence-transformers/msmarco-bm25 triplet-50', 'shards': 2, 'groups': 55380, 'held': 500} dev trước [0.01400652189237144] ['definition affective', 'what is the name of main airport in baltimore?']\n"}
+,{"stream_name":"stderr","time":216.152323926,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":216.155699003,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":216.155725836,"data":"    import sys; sys.path[:0]=['/kaggle/tmp/code_ds/code']; from src.kaggle_tasks import ce_tune as c; c.run_job('bert:0')\n"}
+,{"stream_name":"stderr","time":216.155732185,"data":"                                                                                                      ~~~~~~~~~^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":216.155736898,"data":"  File \"/kaggle/tmp/code_ds/code/src/kaggle_tasks/ce_tune.py\", line 189, in run_job\n"}
+,{"stream_name":"stderr","time":216.155741571,"data":"    loss = ce.group_loss(now, MS_LEN)\n"}
+,{"stream_name":"stderr","time":216.155745858,"data":"  File \"/kaggle/tmp/code_ds/code/src/kaggle_tasks/ce_tune.py\", line 131, in group_loss\n"}
+,{"stream_name":"stderr","time":216.155750368,"data":"    sc = self.model(**e).logits.float().view(len(groups), -1)\n"}
+,{"stream_name":"stderr","time":216.155754826,"data":"         ~~~~~~~~~~^^^^^\n"}
+,{"stream_name":"stderr","time":216.155759027,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":216.15576738,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":216.155771568,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":216.155775745,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":216.155780233,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":216.155784353,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 943, in wrapper\n"}
+,{"stream_name":"stderr","time":216.155801106,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":216.155804588,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/bert/modeling_bert.py\", line 1094, in forward\n"}
+,{"stream_name":"stderr","time":216.155808214,"data":"    outputs = self.bert(\n"}
+,{"stream_name":"stderr","time":216.155811589,"data":"        input_ids,\n"}
+,{"stream_name":"stderr","time":216.155814841,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":216.155818231,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":216.155821469,"data":"    )\n"}
+,{"stream_name":"stderr","time":216.155824661,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":216.155828269,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":216.155863152,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":216.155866774,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":216.155870584,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":216.155874186,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 1081, in wrapper\n"}
+,{"stream_name":"stderr","time":216.15587812,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":216.155881653,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py\", line 287, in wrapper\n"}
+,{"stream_name":"stderr","time":216.155885464,"data":"    outputs = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":216.15588901,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/bert/modeling_bert.py\", line 669, in forward\n"}
+,{"stream_name":"stderr","time":216.1558941,"data":"    encoder_outputs = self.encoder(\n"}
+,{"stream_name":"stderr","time":216.155897754,"data":"        embedding_output,\n"}
+,{"stream_name":"stderr","time":216.155901266,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":216.1559049,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":216.155908307,"data":"    )\n"}
+,{"stream_name":"stderr","time":216.15591179,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":216.155915591,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":216.155919121,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":216.155922689,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":216.155926444,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":216.155929921,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/bert/modeling_bert.py\", line 436, in forward\n"}
+,{"stream_name":"stderr","time":216.155933712,"data":"    hidden_states = layer_module(\n"}
+,{"stream_name":"stderr","time":216.155937188,"data":"        hidden_states,\n"}
+,{"stream_name":"stderr","time":216.155940642,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":216.155944228,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":216.155947682,"data":"    )\n"}
+,{"stream_name":"stderr","time":216.155951003,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py\", line 111, in __call__\n"}
+,{"stream_name":"stderr","time":216.155958599,"data":"    return super().__call__(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":216.15596228,"data":"           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":216.155965836,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":216.15596962,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":216.15597317,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":216.155976735,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":216.15598048,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":216.155984145,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/bert/modeling_bert.py\", line 408, in forward\n"}
+,{"stream_name":"stderr","time":216.155988012,"data":"    layer_output = apply_chunking_to_forward(\n"}
+,{"stream_name":"stderr","time":216.155991528,"data":"        self.feed_forward_chunk, self.chunk_size_feed_forward, self.seq_len_dim, attention_output\n"}
+,{"stream_name":"stderr","time":216.155995191,"data":"    )\n"}
+,{"stream_name":"stderr","time":216.155998553,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/pytorch_utils.py\", line 199, in apply_chunking_to_forward\n"}
+,{"stream_name":"stderr","time":216.15600239,"data":"    return forward_fn(*input_tensors)\n"}
+,{"stream_name":"stderr","time":216.156005865,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/bert/modeling_bert.py\", line 415, in feed_forward_chunk\n"}
+,{"stream_name":"stderr","time":216.156009726,"data":"    layer_output = self.output(intermediate_output, attention_output)\n"}
+,{"stream_name":"stderr","time":216.156013389,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":216.156017176,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":216.156020708,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":216.156024869,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":216.156028755,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":216.156032292,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/bert/modeling_bert.py\", line 350, in forward\n"}
+,{"stream_name":"stderr","time":216.156036076,"data":"    hidden_states = self.LayerNorm(hidden_states + input_tensor)\n"}
+,{"stream_name":"stderr","time":216.156039627,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":216.156043421,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":216.156046874,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":216.15605045,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":216.156054204,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":216.156057752,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/normalization.py\", line 229, in forward\n"}
+,{"stream_name":"stderr","time":216.156064279,"data":"    return F.layer_norm(\n"}
+,{"stream_name":"stderr","time":216.156067761,"data":"           ~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":216.156071238,"data":"        input, self.normalized_shape, self.weight, self.bias, self.eps\n"}
+,{"stream_name":"stderr","time":216.156074976,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":216.156078529,"data":"    )\n"}
+,{"stream_name":"stderr","time":216.156082112,"data":"    ^\n"}
+,{"stream_name":"stderr","time":216.156085528,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py\", line 2935, in layer_norm\n"}
+,{"stream_name":"stderr","time":216.156089395,"data":"    return torch.layer_norm(\n"}
+,{"stream_name":"stderr","time":216.156092872,"data":"           ~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":216.156096333,"data":"        input, normalized_shape, weight, bias, eps, torch.backends.cudnn.enabled\n"}
+,{"stream_name":"stderr","time":216.15609993,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":216.156103578,"data":"    )\n"}
+,{"stream_name":"stderr","time":216.15610691,"data":"    ^\n"}
+,{"stream_name":"stderr","time":216.156111524,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 84.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 10.81 MiB is free. Including non-PyTorch memory, this process has 14.55 GiB memory in use. Of the allocated memory 12.11 GiB is allocated by PyTorch, and 2.31 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stdout","time":218.620110014,"data":"msmarco_pubmedbert_s0 {'source': 'sentence-transformers/msmarco-bm25 triplet-50', 'shards': 2, 'groups': 55380, 'held': 500} dev trước [0.7408247229599446] ['definition affective', 'what is the name of main airport in baltimore?']\n"}
+,{"stream_name":"stderr","time":220.15279789,"data":"/kaggle/tmp/code_ds/code/src/kaggle_tasks/ce_tune.py:201: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":220.152876171,"data":"  sch.step()\n"}
+,{"stream_name":"stderr","time":230.822649781,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 3045.43it/s]\n"}
+,{"stream_name":"stderr","time":230.832899704,"data":"[transformers] \u001b[1mBertForSequenceClassification LOAD REPORT\u001b[0m from: google-bert/bert-base-uncased\n"}
+,{"stream_name":"stderr","time":230.832927296,"data":"Key                                        | Status     | \n"}
+,{"stream_name":"stderr","time":230.832932456,"data":"-------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":230.832936505,"data":"cls.seq_relationship.weight                | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":230.832940186,"data":"cls.seq_relationship.bias                  | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":230.832944019,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":230.832957245,"data":"cls.predictions.bias                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":230.832960492,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":230.832963657,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":230.832966935,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":230.832970215,"data":"classifier.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":230.832973342,"data":"classifier.bias                            | MISSING    | \n"}
+,{"stream_name":"stderr","time":230.832976734,"data":"\n"}
+,{"stream_name":"stderr","time":230.832979916,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":230.83298329,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":230.832986996,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":231.308718772,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":336.058895207,"data":"msmarco_bert_s1 {'source': 'sentence-transformers/msmarco-bm25 triplet-50', 'shards': 2, 'groups': 55380, 'held': 500} dev trước [0.003583635488249362] ['is armenia still a country', 'what causes high creatinine dehydration']\n"}
+,{"stream_name":"stdout","time":351.662949274,"data":"msmarco_pubmedbert_s0 100/3462 {'step': 100, 'loss': 1.9421840143203735, 'sec': 133}\n"}
+,{"stream_name":"stdout","time":448.941001446,"data":"msmarco_bert_s1 100/3462 {'step': 100, 'loss': 2.0470650327205657, 'sec': 113}\n"}
+,{"stream_name":"stdout","time":481.778904889,"data":"msmarco_pubmedbert_s0 200/3462 {'step': 200, 'loss': 1.5715623104572296, 'sec': 263}\n"}
+,{"stream_name":"stdout","time":564.804042682,"data":"msmarco_bert_s1 200/3462 {'step': 200, 'loss': 1.6562545573711396, 'sec': 229}\n"}
+,{"stream_name":"stdout","time":609.734243352,"data":"msmarco_pubmedbert_s0 300/3462 {'step': 300, 'loss': 1.3375523215532303, 'sec': 391}\n"}
+,{"stream_name":"stdout","time":678.934955504,"data":"msmarco_bert_s1 300/3462 {'step': 300, 'loss': 1.4007153844833373, 'sec': 343}\n"}
+,{"stream_name":"stdout","time":740.731660124,"data":"msmarco_pubmedbert_s0 400/3462 {'step': 400, 'loss': 1.2378729271888733, 'sec': 522}\n"}
+,{"stream_name":"stdout","time":791.923983746,"data":"msmarco_bert_s1 400/3462 {'step': 400, 'loss': 1.2246485424041749, 'sec': 456}\n"}
+,{"stream_name":"stdout","time":869.034907116,"data":"msmarco_pubmedbert_s0 500/3462 {'step': 500, 'loss': 1.1318140637874603, 'sec': 650}\n"}
+,{"stream_name":"stdout","time":908.665820218,"data":"msmarco_bert_s1 500/3462 {'step': 500, 'loss': 1.1649026322364806, 'sec': 573}\n"}
+,{"stream_name":"stdout","time":999.063188043,"data":"msmarco_pubmedbert_s0 600/3462 {'step': 600, 'loss': 1.0843657380342484, 'sec': 780}\n"}
+,{"stream_name":"stdout","time":1024.431695256,"data":"msmarco_bert_s1 600/3462 {'step': 600, 'loss': 1.105311548113823, 'sec': 688}\n"}
+,{"stream_name":"stdout","time":1129.900929748,"data":"msmarco_pubmedbert_s0 700/3462 {'step': 700, 'loss': 1.0320671993494033, 'sec': 911}\n"}
+,{"stream_name":"stdout","time":1136.922377057,"data":"msmarco_bert_s1 700/3462 {'step': 700, 'loss': 1.0778656482696534, 'sec': 801}\n"}
+,{"stream_name":"stdout","time":1249.421689786,"data":"msmarco_bert_s1 800/3462 {'step': 800, 'loss': 1.061893764734268, 'sec': 913}\n"}
+,{"stream_name":"stdout","time":1256.347150687,"data":"msmarco_pubmedbert_s0 800/3462 {'step': 800, 'loss': 1.0061520773172379, 'sec': 1038}\n"}
+,{"stream_name":"stdout","time":1364.744680948,"data":"msmarco_bert_s1 900/3462 {'step': 900, 'loss': 0.9982900351285935, 'sec': 1029}\n"}
+,{"stream_name":"stdout","time":1388.40131023,"data":"msmarco_pubmedbert_s0 900/3462 {'step': 900, 'loss': 0.9922116899490356, 'sec': 1170}\n"}
+,{"stream_name":"stdout","time":1479.3620568,"data":"msmarco_bert_s1 1000/3462 {'step': 1000, 'loss': 1.00179104834795, 'sec': 1143}\n"}
+,{"stream_name":"stdout","time":1517.47444031,"data":"msmarco_pubmedbert_s0 1000/3462 {'step': 1000, 'loss': 0.9891725820302963, 'sec': 1299}\n"}
+,{"stream_name":"stdout","time":1593.521400474,"data":"msmarco_bert_s1 1100/3462 {'step': 1100, 'loss': 0.9886347877979279, 'sec': 1257}\n"}
+,{"stream_name":"stdout","time":1646.759703029,"data":"msmarco_pubmedbert_s0 1100/3462 {'step': 1100, 'loss': 0.9493637207150459, 'sec': 1428}\n"}
+,{"stream_name":"stdout","time":1705.881940279,"data":"msmarco_bert_s1 1200/3462 {'step': 1200, 'loss': 0.9807560747861862, 'sec': 1370}\n"}
+,{"stream_name":"stdout","time":1775.660743505,"data":"msmarco_pubmedbert_s0 1200/3462 {'step': 1200, 'loss': 0.9563303443789483, 'sec': 1557}\n"}
+,{"stream_name":"stdout","time":1819.198386139,"data":"msmarco_bert_s1 1300/3462 {'step': 1300, 'loss': 0.9492586421966552, 'sec': 1483}\n"}
+,{"stream_name":"stdout","time":1905.302047273,"data":"msmarco_pubmedbert_s0 1300/3462 {'step': 1300, 'loss': 0.8754754757881165, 'sec': 1687}\n"}
+,{"stream_name":"stdout","time":1932.890878481,"data":"msmarco_bert_s1 1400/3462 {'step': 1400, 'loss': 0.984209172129631, 'sec': 1597}\n"}
+,{"stream_name":"stdout","time":2032.728507314,"data":"msmarco_pubmedbert_s0 1400/3462 {'step': 1400, 'loss': 0.9684242889285087, 'sec': 1814}\n"}
+,{"stream_name":"stdout","time":2045.879360422,"data":"msmarco_bert_s1 1500/3462 {'step': 1500, 'loss': 0.9323754173517227, 'sec': 1710}\n"}
+,{"stream_name":"stdout","time":2161.58104719,"data":"msmarco_bert_s1 1600/3462 {'step': 1600, 'loss': 0.941771459877491, 'sec': 1826}\n"}
+,{"stream_name":"stdout","time":2164.137649155,"data":"msmarco_pubmedbert_s0 1500/3462 {'step': 1500, 'loss': 0.9172523564100266, 'sec': 1946}\n"}
+,{"stream_name":"stdout","time":2277.991033852,"data":"msmarco_bert_s1 1700/3462 {'step': 1700, 'loss': 0.9135745650529862, 'sec': 1942}\n"}
+,{"stream_name":"stdout","time":2292.473681627,"data":"msmarco_pubmedbert_s0 1600/3462 {'step': 1600, 'loss': 0.9071913811564446, 'sec': 2074}\n"}
+,{"stream_name":"stdout","time":2390.151149455,"data":"msmarco_bert_s1 1800/3462 {'step': 1800, 'loss': 0.9013857388496399, 'sec': 2054}\n"}
+,{"stream_name":"stdout","time":2419.641652761,"data":"msmarco_pubmedbert_s0 1700/3462 {'step': 1700, 'loss': 0.9072679895162582, 'sec': 2201}\n"}
+,{"stream_name":"stdout","time":2503.611407962,"data":"msmarco_bert_s1 1900/3462 {'step': 1900, 'loss': 0.8675877419114113, 'sec': 2168}\n"}
+,{"stream_name":"stdout","time":2548.616821725,"data":"msmarco_pubmedbert_s0 1800/3462 {'step': 1800, 'loss': 0.9025774711370468, 'sec': 2330}\n"}
+,{"stream_name":"stdout","time":2618.447827104,"data":"msmarco_bert_s1 2000/3462 {'step': 2000, 'loss': 0.896988741159439, 'sec': 2282}\n"}
+,{"stream_name":"stdout","time":2677.575307817,"data":"msmarco_pubmedbert_s0 1900/3462 {'step': 1900, 'loss': 0.8904202863574028, 'sec': 2459}\n"}
+,{"stream_name":"stdout","time":2731.782534805,"data":"msmarco_bert_s1 2100/3462 {'step': 2100, 'loss': 0.8828214150667191, 'sec': 2396}\n"}
+,{"stream_name":"stdout","time":2804.726872977,"data":"msmarco_pubmedbert_s0 2000/3462 {'step': 2000, 'loss': 0.878840696811676, 'sec': 2586}\n"}
+,{"stream_name":"stdout","time":2843.662289227,"data":"msmarco_bert_s1 2200/3462 {'step': 2200, 'loss': 0.8562125971913338, 'sec': 2508}\n"}
+,{"stream_name":"stdout","time":2936.281637696,"data":"msmarco_pubmedbert_s0 2100/3462 {'step': 2100, 'loss': 0.8134014278650283, 'sec': 2718}\n"}
+,{"stream_name":"stdout","time":2956.296939667,"data":"msmarco_bert_s1 2300/3462 {'step': 2300, 'loss': 0.8379878130555153, 'sec': 2620}\n"}
+,{"stream_name":"stdout","time":3066.044185131,"data":"msmarco_pubmedbert_s0 2200/3462 {'step': 2200, 'loss': 0.8542129254341125, 'sec': 2847}\n"}
+,{"stream_name":"stdout","time":3068.994524364,"data":"msmarco_bert_s1 2400/3462 {'step': 2400, 'loss': 0.8843922370672226, 'sec': 2733}\n"}
+,{"stream_name":"stdout","time":3183.754594058,"data":"msmarco_bert_s1 2500/3462 {'step': 2500, 'loss': 0.8147511658072472, 'sec': 2848}\n"}
+,{"stream_name":"stdout","time":3197.225406905,"data":"msmarco_pubmedbert_s0 2300/3462 {'step': 2300, 'loss': 0.832229078412056, 'sec': 2979}\n"}
+,{"stream_name":"stdout","time":3297.437573529,"data":"msmarco_bert_s1 2600/3462 {'step': 2600, 'loss': 0.883257243335247, 'sec': 2961}\n"}
+,{"stream_name":"stdout","time":3327.156815958,"data":"msmarco_pubmedbert_s0 2400/3462 {'step': 2400, 'loss': 0.8388202026486397, 'sec': 3109}\n"}
+,{"stream_name":"stdout","time":3412.474500867,"data":"msmarco_bert_s1 2700/3462 {'step': 2700, 'loss': 0.8458469161391258, 'sec': 3076}\n"}
+,{"stream_name":"stdout","time":3455.369394083,"data":"msmarco_pubmedbert_s0 2500/3462 {'step': 2500, 'loss': 0.8172696036100388, 'sec': 3237}\n"}
+,{"stream_name":"stdout","time":3525.606138287,"data":"msmarco_bert_s1 2800/3462 {'step': 2800, 'loss': 0.864917431473732, 'sec': 3190}\n"}
+,{"stream_name":"stdout","time":3584.487109318,"data":"msmarco_pubmedbert_s0 2600/3462 {'step': 2600, 'loss': 0.8113233789801597, 'sec': 3366}\n"}
+,{"stream_name":"stdout","time":3638.355345888,"data":"msmarco_bert_s1 2900/3462 {'step': 2900, 'loss': 0.8542122876644135, 'sec': 3302}\n"}
+,{"stream_name":"stdout","time":3713.578880907,"data":"msmarco_pubmedbert_s0 2700/3462 {'step': 2700, 'loss': 0.8461085465550423, 'sec': 3495}\n"}
+,{"stream_name":"stdout","time":3750.994414602,"data":"msmarco_bert_s1 3000/3462 {'step': 3000, 'loss': 0.8643148082494736, 'sec': 3415}\n"}
+,{"stream_name":"stdout","time":3843.315188989,"data":"msmarco_pubmedbert_s0 2800/3462 {'step': 2800, 'loss': 0.8165480633080006, 'sec': 3625}\n"}
+,{"stream_name":"stdout","time":3863.324225826,"data":"msmarco_bert_s1 3100/3462 {'step': 3100, 'loss': 0.8075996926426887, 'sec': 3527}\n"}
+,{"stream_name":"stdout","time":3971.809230063,"data":"msmarco_pubmedbert_s0 2900/3462 {'step': 2900, 'loss': 0.8239463183283806, 'sec': 3753}\n"}
+,{"stream_name":"stdout","time":3977.064327414,"data":"msmarco_bert_s1 3200/3462 {'step': 3200, 'loss': 0.7994230329990387, 'sec': 3641}\n"}
+,{"stream_name":"stdout","time":4089.248152591,"data":"msmarco_bert_s1 3300/3462 {'step': 3300, 'loss': 0.8074269157648086, 'sec': 3753}\n"}
+,{"stream_name":"stdout","time":4102.234115338,"data":"msmarco_pubmedbert_s0 3000/3462 {'step': 3000, 'loss': 0.8105133104324341, 'sec': 3884}\n"}
+,{"stream_name":"stdout","time":4204.010659206,"data":"msmarco_bert_s1 3400/3462 {'step': 3400, 'loss': 0.8045334827899933, 'sec': 3868}\n"}
+,{"stream_name":"stdout","time":4230.418580677,"data":"msmarco_pubmedbert_s0 3100/3462 {'step': 3100, 'loss': 0.8004130962491035, 'sec': 4012}\n"}
+,{"stream_name":"stdout","time":4273.221253116,"data":"msmarco_bert_s1 3462/3462 {'step': 3462, 'loss': 0.8339010529941128, 'sec': 3937}\n"}
+,{"stream_name":"stdout","time":4359.783327893,"data":"msmarco_pubmedbert_s0 3200/3462 {'step': 3200, 'loss': 0.8353201413154602, 'sec': 4141}\n"}
+,{"stream_name":"stdout","time":4373.531374151,"data":"msmarco_bert_s1 dev sau [0.003583635488249362, 0.17834498935186885] [0.04873333333333334, 0.49207936507936506]\n"}
+,{"stream_name":"stdout","time":4486.079423302,"data":"msmarco_pubmedbert_s0 3300/3462 {'step': 3300, 'loss': 0.7977267706394195, 'sec': 4267}\n"}
+,{"stream_name":"stdout","time":4617.94891348,"data":"msmarco_pubmedbert_s0 3400/3462 {'step': 3400, 'loss': 0.7923977896571159, 'sec': 4399}\n"}
+,{"stream_name":"stdout","time":4685.482408493,"data":"msmarco_bert_s1          bioasq         400 truy vấn    312s\n"}
+,{"stream_name":"stdout","time":4698.515900726,"data":"msmarco_pubmedbert_s0 3462/3462 {'step': 3462, 'loss': 0.7777755173944658, 'sec': 4480}\n"}
+,{"stream_name":"stdout","time":4808.821724856,"data":"msmarco_bert_s1          trec-ct        125 truy vấn    122s\n"}
+,{"stream_name":"stdout","time":4810.194620041,"data":"msmarco_pubmedbert_s0 dev sau [0.7408247229599446, 0.3363855867851219] [0.0920452380952381, 0.5042309523809524]\n"}
+,{"stream_name":"stdout","time":4854.399641764,"data":"msmarco_bert_s1          ohsumed         63 truy vấn     45s\n"}
+,{"stream_name":"stdout","time":4893.087459394,"data":"msmarco_bert_s1          trec-covid      50 truy vấn     39s\n"}
+,{"stream_name":"stdout","time":5072.276517896,"data":"msmarco_bert_s1          nfcorpus       308 truy vấn    179s\n"}
+,{"stream_name":"stdout","time":5132.25380184,"data":"msmarco_pubmedbert_s0    bioasq         400 truy vấn    322s\n"}
+,{"stream_name":"stdout","time":5264.680999494,"data":"msmarco_pubmedbert_s0    trec-ct        125 truy vấn    132s\n"}
+,{"stream_name":"stdout","time":5310.788697528,"data":"msmarco_pubmedbert_s0    ohsumed         63 truy vấn     46s\n"}
+,{"stream_name":"stdout","time":5321.724578088,"data":"msmarco_bert_s1          scifact        300 truy vấn    249s\n"}
+,{"stream_name":"stdout","time":5351.244182778,"data":"msmarco_pubmedbert_s0    trec-covid      50 truy vấn     40s\n"}
+,{"stream_name":"stdout","time":5539.342083311,"data":"msmarco_pubmedbert_s0    nfcorpus       308 truy vấn    188s\n"}
+,{"stream_name":"stdout","time":5555.340748781,"data":"msmarco_bert_s1          scifact-open   279 truy vấn    233s\n"}
+,{"stream_name":"stdout","time":5779.771966358,"data":"msmarco_bert_s1          fiqa           300 truy vấn    223s\n"}
+,{"stream_name":"stdout","time":5788.213386333,"data":"msmarco_pubmedbert_s0    scifact        300 truy vấn    249s\n"}
+,{"stream_name":"stdout","time":5994.482925202,"data":"msmarco_bert_s1          scidocs        300 truy vấn    214s\n"}
+,{"stream_name":"stdout","time":6024.770118053,"data":"msmarco_pubmedbert_s0    scifact-open   279 truy vấn    236s\n"}
+,{"stream_name":"stdout","time":6170.026512904,"data":"msmarco_bert_s1          nq             300 truy vấn    175s\n"}
+,{"stream_name":"stdout","time":6209.008111731,"data":"msmarco_bert_s1.Q-kw     trec-covid      50 truy vấn     39s\n"}
+,{"stream_name":"stdout","time":6249.896974145,"data":"msmarco_bert_s1.Q-qn     trec-covid      50 truy vấn     41s\n"}
+,{"stream_name":"stderr","time":6261.778689449,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":6262.057823863,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 10136.34it/s]\n"}
+,{"stream_name":"stderr","time":6262.067968959,"data":"[transformers] \u001b[1mBertForSequenceClassification LOAD REPORT\u001b[0m from: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract\n"}
+,{"stream_name":"stderr","time":6262.067995216,"data":"Key                                        | Status     | \n"}
+,{"stream_name":"stderr","time":6262.068000133,"data":"-------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":6262.068018691,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6262.068022412,"data":"cls.predictions.decoder.weight             | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6262.068025571,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6262.068028806,"data":"cls.predictions.bias                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6262.068031872,"data":"cls.seq_relationship.bias                  | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6262.068035863,"data":"cls.predictions.decoder.bias               | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6262.068039375,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6262.068042735,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6262.068046226,"data":"cls.seq_relationship.weight                | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6262.068049852,"data":"classifier.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":6262.068053813,"data":"classifier.bias                            | MISSING    | \n"}
+,{"stream_name":"stderr","time":6262.068057563,"data":"\n"}
+,{"stream_name":"stderr","time":6262.068061237,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":6262.068064925,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":6262.068068646,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stdout","time":6268.610538249,"data":"msmarco_pubmedbert_s0    fiqa           300 truy vấn    243s\n"}
+,{"stream_name":"stdout","time":6369.603122356,"data":"msmarco_pubmedbert_s1 {'source': 'sentence-transformers/msmarco-bm25 triplet-50', 'shards': 2, 'groups': 55380, 'held': 500} dev trước [0.0] ['is armenia still a country', 'what causes high creatinine dehydration']\n"}
+,{"stream_name":"stderr","time":6375.177073421,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6375.180111526,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":6375.180128578,"data":"    import sys; sys.path[:0]=['/kaggle/tmp/code_ds/code']; from src.kaggle_tasks import ce_tune as c; c.run_job('pubmedbert:1')\n"}
+,{"stream_name":"stderr","time":6375.180134518,"data":"                                                                                                      ~~~~~~~~~^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6375.180140028,"data":"  File \"/kaggle/tmp/code_ds/code/src/kaggle_tasks/ce_tune.py\", line 189, in run_job\n"}
+,{"stream_name":"stderr","time":6375.180182044,"data":"    loss = ce.group_loss(now, MS_LEN)\n"}
+,{"stream_name":"stderr","time":6375.180188119,"data":"  File \"/kaggle/tmp/code_ds/code/src/kaggle_tasks/ce_tune.py\", line 131, in group_loss\n"}
+,{"stream_name":"stderr","time":6375.180193521,"data":"    sc = self.model(**e).logits.float().view(len(groups), -1)\n"}
+,{"stream_name":"stderr","time":6375.18019869,"data":"         ~~~~~~~~~~^^^^^\n"}
+,{"stream_name":"stderr","time":6375.180203681,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":6375.180209122,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6375.180214152,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6375.180219215,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":6375.180254407,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6375.180258811,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 943, in wrapper\n"}
+,{"stream_name":"stderr","time":6375.180263093,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6375.180266984,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/bert/modeling_bert.py\", line 1094, in forward\n"}
+,{"stream_name":"stderr","time":6375.18027137,"data":"    outputs = self.bert(\n"}
+,{"stream_name":"stderr","time":6375.180275166,"data":"        input_ids,\n"}
+,{"stream_name":"stderr","time":6375.180278984,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":6375.180283049,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":6375.18028695,"data":"    )\n"}
+,{"stream_name":"stderr","time":6375.180290775,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":6375.180295056,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6375.180298981,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6375.180302881,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":6375.180306946,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6375.180310879,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 1081, in wrapper\n"}
+,{"stream_name":"stderr","time":6375.180315122,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6375.180318992,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py\", line 287, in wrapper\n"}
+,{"stream_name":"stderr","time":6375.180323243,"data":"    outputs = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6375.180327258,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/bert/modeling_bert.py\", line 669, in forward\n"}
+,{"stream_name":"stderr","time":6375.180332312,"data":"    encoder_outputs = self.encoder(\n"}
+,{"stream_name":"stderr","time":6375.180336195,"data":"        embedding_output,\n"}
+,{"stream_name":"stderr","time":6375.180340106,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":6375.180344129,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":6375.180347909,"data":"    )\n"}
+,{"stream_name":"stderr","time":6375.18035161,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":6375.180355867,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6375.180359772,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6375.180363858,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":6375.180368085,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6375.180371938,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/bert/modeling_bert.py\", line 436, in forward\n"}
+,{"stream_name":"stderr","time":6375.180376204,"data":"    hidden_states = layer_module(\n"}
+,{"stream_name":"stderr","time":6375.180380289,"data":"        hidden_states,\n"}
+,{"stream_name":"stderr","time":6375.180399305,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":6375.180403221,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":6375.180406951,"data":"    )\n"}
+,{"stream_name":"stderr","time":6375.180410574,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py\", line 111, in __call__\n"}
+,{"stream_name":"stderr","time":6375.18041455,"data":"    return super().__call__(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6375.180418291,"data":"           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6375.180422116,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":6375.180426191,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6375.180429914,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6375.180433659,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":6375.180437753,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6375.180441486,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/bert/modeling_bert.py\", line 408, in forward\n"}
+,{"stream_name":"stderr","time":6375.180445562,"data":"    layer_output = apply_chunking_to_forward(\n"}
+,{"stream_name":"stderr","time":6375.180449378,"data":"        self.feed_forward_chunk, self.chunk_size_feed_forward, self.seq_len_dim, attention_output\n"}
+,{"stream_name":"stderr","time":6375.180453397,"data":"    )\n"}
+,{"stream_name":"stderr","time":6375.180457019,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/pytorch_utils.py\", line 199, in apply_chunking_to_forward\n"}
+,{"stream_name":"stderr","time":6375.180461222,"data":"    return forward_fn(*input_tensors)\n"}
+,{"stream_name":"stderr","time":6375.180465104,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/bert/modeling_bert.py\", line 414, in feed_forward_chunk\n"}
+,{"stream_name":"stderr","time":6375.180469208,"data":"    intermediate_output = self.intermediate(attention_output)\n"}
+,{"stream_name":"stderr","time":6375.180473055,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":6375.180477122,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6375.180480849,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6375.180485117,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":6375.180489217,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6375.180493002,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/bert/modeling_bert.py\", line 336, in forward\n"}
+,{"stream_name":"stderr","time":6375.180497112,"data":"    hidden_states = self.intermediate_act_fn(hidden_states)\n"}
+,{"stream_name":"stderr","time":6375.180500881,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":6375.180504897,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6375.180508577,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6375.180512305,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":6375.180519253,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6375.180523444,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/activations.py\", line 89, in forward\n"}
+,{"stream_name":"stderr","time":6375.180527522,"data":"    return self.act(input)\n"}
+,{"stream_name":"stderr","time":6375.18053125,"data":"           ~~~~~~~~^^^^^^^\n"}
+,{"stream_name":"stderr","time":6375.18053713,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 192.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 156.81 MiB is free. Including non-PyTorch memory, this process has 14.41 GiB memory in use. Of the allocated memory 13.56 GiB is allocated by PyTorch, and 721.48 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stderr","time":6387.665274147,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 2641.12it/s]\n"}
+,{"stream_name":"stderr","time":6387.674554041,"data":"[transformers] \u001b[1mBertForSequenceClassification LOAD REPORT\u001b[0m from: google-bert/bert-base-uncased\n"}
+,{"stream_name":"stderr","time":6387.674577452,"data":"Key                                        | Status     | \n"}
+,{"stream_name":"stderr","time":6387.674582077,"data":"-------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":6387.674585899,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6387.674589617,"data":"cls.predictions.bias                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6387.674593175,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6387.674597504,"data":"cls.seq_relationship.weight                | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6387.674601095,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6387.674604605,"data":"cls.seq_relationship.bias                  | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6387.674608271,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6387.674611815,"data":"classifier.bias                            | MISSING    | \n"}
+,{"stream_name":"stderr","time":6387.674615362,"data":"classifier.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":6387.6746189,"data":"\n"}
+,{"stream_name":"stderr","time":6387.674622321,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":6387.674625763,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":6387.67462963,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":6388.123780489,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":6494.280241931,"data":"msmarco_bert_s2 {'source': 'sentence-transformers/msmarco-bm25 triplet-50', 'shards': 2, 'groups': 55380, 'held': 500} dev trước [0.020432540614257193] ['where is lyft corporate?', 'aristotle democracy definition']\n"}
+,{"stream_name":"stdout","time":6497.773383057,"data":"msmarco_pubmedbert_s0    scidocs        300 truy vấn    229s\n"}
+,{"stream_name":"stderr","time":6508.262511049,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6508.266028195,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":6508.266053624,"data":"    import sys; sys.path[:0]=['/kaggle/tmp/code_ds/code']; from src.kaggle_tasks import ce_tune as c; c.run_job('bert:2')\n"}
+,{"stream_name":"stderr","time":6508.266059868,"data":"                                                                                                      ~~~~~~~~~^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6508.266065163,"data":"  File \"/kaggle/tmp/code_ds/code/src/kaggle_tasks/ce_tune.py\", line 189, in run_job\n"}
+,{"stream_name":"stderr","time":6508.266070195,"data":"    loss = ce.group_loss(now, MS_LEN)\n"}
+,{"stream_name":"stderr","time":6508.266074714,"data":"  File \"/kaggle/tmp/code_ds/code/src/kaggle_tasks/ce_tune.py\", line 131, in group_loss\n"}
+,{"stream_name":"stderr","time":6508.266079517,"data":"    sc = self.model(**e).logits.float().view(len(groups), -1)\n"}
+,{"stream_name":"stderr","time":6508.266083563,"data":"         ~~~~~~~~~~^^^^^\n"}
+,{"stream_name":"stderr","time":6508.266096493,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":6508.266100817,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6508.266104876,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6508.266108598,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":6508.26611244,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6508.266116222,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 943, in wrapper\n"}
+,{"stream_name":"stderr","time":6508.266120231,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6508.266124303,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/bert/modeling_bert.py\", line 1094, in forward\n"}
+,{"stream_name":"stderr","time":6508.266129179,"data":"    outputs = self.bert(\n"}
+,{"stream_name":"stderr","time":6508.26613311,"data":"        input_ids,\n"}
+,{"stream_name":"stderr","time":6508.26613677,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":6508.266141039,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":6508.266145061,"data":"    )\n"}
+,{"stream_name":"stderr","time":6508.266149047,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":6508.266153073,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6508.266157085,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6508.26617238,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":6508.266176094,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6508.266179976,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py\", line 1081, in wrapper\n"}
+,{"stream_name":"stderr","time":6508.266183675,"data":"    output = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6508.266187445,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/output_capturing.py\", line 287, in wrapper\n"}
+,{"stream_name":"stderr","time":6508.266204945,"data":"    outputs = func(self, *args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6508.266305697,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/bert/modeling_bert.py\", line 669, in forward\n"}
+,{"stream_name":"stderr","time":6508.266319604,"data":"    encoder_outputs = self.encoder(\n"}
+,{"stream_name":"stderr","time":6508.266323805,"data":"        embedding_output,\n"}
+,{"stream_name":"stderr","time":6508.266327652,"data":"    ...\u003c6 lines\u003e...\n"}
+,{"stream_name":"stderr","time":6508.266331668,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":6508.266335308,"data":"    )\n"}
+,{"stream_name":"stderr","time":6508.266339058,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":6508.266343256,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6508.266347037,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6508.266351007,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":6508.26635507,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6508.266359047,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/bert/modeling_bert.py\", line 436, in forward\n"}
+,{"stream_name":"stderr","time":6508.266363379,"data":"    hidden_states = layer_module(\n"}
+,{"stream_name":"stderr","time":6508.266366862,"data":"        hidden_states,\n"}
+,{"stream_name":"stderr","time":6508.266370542,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":6508.266374146,"data":"        **kwargs,\n"}
+,{"stream_name":"stderr","time":6508.266377551,"data":"    )\n"}
+,{"stream_name":"stderr","time":6508.266381103,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_layers.py\", line 111, in __call__\n"}
+,{"stream_name":"stderr","time":6508.266385171,"data":"    return super().__call__(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6508.266388853,"data":"           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6508.266392689,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":6508.266396619,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6508.266400266,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6508.266403997,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":6508.266408067,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6508.266411767,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/bert/modeling_bert.py\", line 408, in forward\n"}
+,{"stream_name":"stderr","time":6508.266415785,"data":"    layer_output = apply_chunking_to_forward(\n"}
+,{"stream_name":"stderr","time":6508.266419459,"data":"        self.feed_forward_chunk, self.chunk_size_feed_forward, self.seq_len_dim, attention_output\n"}
+,{"stream_name":"stderr","time":6508.266423447,"data":"    )\n"}
+,{"stream_name":"stderr","time":6508.266427011,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/pytorch_utils.py\", line 199, in apply_chunking_to_forward\n"}
+,{"stream_name":"stderr","time":6508.266431191,"data":"    return forward_fn(*input_tensors)\n"}
+,{"stream_name":"stderr","time":6508.266445715,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/bert/modeling_bert.py\", line 415, in feed_forward_chunk\n"}
+,{"stream_name":"stderr","time":6508.26645005,"data":"    layer_output = self.output(intermediate_output, attention_output)\n"}
+,{"stream_name":"stderr","time":6508.266453957,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":6508.266458675,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6508.266462239,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6508.266465801,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":6508.266469755,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6508.266473508,"data":"  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/bert/modeling_bert.py\", line 350, in forward\n"}
+,{"stream_name":"stderr","time":6508.266477909,"data":"    hidden_states = self.LayerNorm(hidden_states + input_tensor)\n"}
+,{"stream_name":"stderr","time":6508.266481864,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stderr","time":6508.266485913,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6508.266489583,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6508.266493278,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stderr","time":6508.266497353,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stderr","time":6508.266501076,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/normalization.py\", line 229, in forward\n"}
+,{"stream_name":"stderr","time":6508.266505212,"data":"    return F.layer_norm(\n"}
+,{"stream_name":"stderr","time":6508.266508768,"data":"           ~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":6508.26651251,"data":"        input, self.normalized_shape, self.weight, self.bias, self.eps\n"}
+,{"stream_name":"stderr","time":6508.266516151,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6508.266521538,"data":"    )\n"}
+,{"stream_name":"stderr","time":6508.266525017,"data":"    ^\n"}
+,{"stream_name":"stderr","time":6508.266528565,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py\", line 2935, in layer_norm\n"}
+,{"stream_name":"stderr","time":6508.266532591,"data":"    return torch.layer_norm(\n"}
+,{"stream_name":"stderr","time":6508.266536231,"data":"           ~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":6508.266539811,"data":"        input, normalized_shape, weight, bias, eps, torch.backends.cudnn.enabled\n"}
+,{"stream_name":"stderr","time":6508.266543763,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6508.266547537,"data":"    )\n"}
+,{"stream_name":"stderr","time":6508.266551198,"data":"    ^\n"}
+,{"stream_name":"stderr","time":6508.266558642,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 92.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 56.81 MiB is free. Including non-PyTorch memory, this process has 14.50 GiB memory in use. Of the allocated memory 13.28 GiB is allocated by PyTorch, and 1.09 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stderr","time":6519.31314922,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":6520.199885127,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 9736.10it/s]\n"}
+,{"stream_name":"stderr","time":6520.206870517,"data":"[transformers] \u001b[1mBertForSequenceClassification LOAD REPORT\u001b[0m from: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract\n"}
+,{"stream_name":"stderr","time":6520.206891431,"data":"Key                                        | Status     | \n"}
+,{"stream_name":"stderr","time":6520.206896289,"data":"-------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":6520.206900371,"data":"cls.predictions.bias                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6520.206904247,"data":"cls.predictions.transform.dense.bias       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6520.206908177,"data":"cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6520.206912086,"data":"cls.predictions.transform.LayerNorm.weight | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6520.206916179,"data":"cls.predictions.transform.dense.weight     | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6520.206920293,"data":"cls.seq_relationship.weight                | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6520.206924478,"data":"cls.predictions.decoder.weight             | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6520.206928374,"data":"cls.predictions.decoder.bias               | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6520.206932359,"data":"cls.seq_relationship.bias                  | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":6520.206936394,"data":"classifier.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":6520.206940535,"data":"classifier.bias                            | MISSING    | \n"}
+,{"stream_name":"stderr","time":6520.206944724,"data":"\n"}
+,{"stream_name":"stderr","time":6520.206948544,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":6520.206952462,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":6520.206956934,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stdout","time":6626.699929909,"data":"msmarco_pubmedbert_s2 {'source': 'sentence-transformers/msmarco-bm25 triplet-50', 'shards': 2, 'groups': 55380, 'held': 500} dev trước [0.0] ['where is lyft corporate?', 'aristotle democracy definition']\n"}
+,{"stream_name":"stdout","time":6696.953307527,"data":"msmarco_pubmedbert_s0    nq             300 truy vấn    199s\n"}
+,{"stream_name":"stdout","time":6736.968766523,"data":"msmarco_pubmedbert_s0.Q-kw trec-covid      50 truy vấn     40s\n"}
+,{"stream_name":"stdout","time":6746.413164254,"data":"msmarco_pubmedbert_s2 100/3462 {'step': 100, 'loss': 2.0248419070243835, 'sec': 120}\n"}
+,{"stream_name":"stdout","time":6778.993925449,"data":"msmarco_pubmedbert_s0.Q-qn trec-covid      50 truy vấn     42s\n"}
+,{"stream_name":"stdout","time":6871.027279117,"data":"msmarco_pubmedbert_s2 200/3462 {'step': 200, 'loss': 1.6868279778957367, 'sec': 244}\n"}
+,{"stream_name":"stdout","time":6997.306481098,"data":"msmarco_pubmedbert_s2 300/3462 {'step': 300, 'loss': 1.3550847262144088, 'sec': 371}\n"}
+,{"stream_name":"stdout","time":7121.032607099,"data":"msmarco_pubmedbert_s2 400/3462 {'step': 400, 'loss': 1.2223331516981124, 'sec': 494}\n"}
+,{"stream_name":"stdout","time":7244.898414997,"data":"msmarco_pubmedbert_s2 500/3462 {'step': 500, 'loss': 1.2031528747081757, 'sec': 618}\n"}
+,{"stream_name":"stdout","time":7369.409787723,"data":"msmarco_pubmedbert_s2 600/3462 {'step': 600, 'loss': 1.0690824440121651, 'sec': 743}\n"}
+,{"stream_name":"stdout","time":7492.101954146,"data":"msmarco_pubmedbert_s2 700/3462 {'step': 700, 'loss': 1.0298741227388382, 'sec': 865}\n"}
+,{"stream_name":"stdout","time":7616.417124619,"data":"msmarco_pubmedbert_s2 800/3462 {'step': 800, 'loss': 1.013813922703266, 'sec': 990}\n"}
+,{"stream_name":"stdout","time":7741.54045695,"data":"msmarco_pubmedbert_s2 900/3462 {'step': 900, 'loss': 1.0349910205602646, 'sec': 1115}\n"}
+,{"stream_name":"stdout","time":7865.431773455,"data":"msmarco_pubmedbert_s2 1000/3462 {'step': 1000, 'loss': 0.9708795702457428, 'sec': 1239}\n"}
+,{"stream_name":"stdout","time":7990.665005609,"data":"msmarco_pubmedbert_s2 1100/3462 {'step': 1100, 'loss': 0.9421820452809334, 'sec': 1364}\n"}
+,{"stream_name":"stdout","time":8111.543141301,"data":"msmarco_pubmedbert_s2 1200/3462 {'step': 1200, 'loss': 1.0263144427537918, 'sec': 1485}\n"}
+,{"stream_name":"stdout","time":8234.162123024,"data":"msmarco_pubmedbert_s2 1300/3462 {'step': 1300, 'loss': 0.9037562841176987, 'sec': 1607}\n"}
+,{"stream_name":"stdout","time":8356.534596234,"data":"msmarco_pubmedbert_s2 1400/3462 {'step': 1400, 'loss': 0.9253145605325699, 'sec': 1730}\n"}
+,{"stream_name":"stdout","time":8479.210119466,"data":"msmarco_pubmedbert_s2 1500/3462 {'step': 1500, 'loss': 0.9513094171881675, 'sec': 1853}\n"}
+,{"stream_name":"stdout","time":8604.099109876,"data":"msmarco_pubmedbert_s2 1600/3462 {'step': 1600, 'loss': 0.9120365279912949, 'sec': 1977}\n"}
+,{"stream_name":"stdout","time":8729.762571036,"data":"msmarco_pubmedbert_s2 1700/3462 {'step': 1700, 'loss': 0.8782984805107117, 'sec': 2103}\n"}
+,{"stream_name":"stdout","time":8853.878308639,"data":"msmarco_pubmedbert_s2 1800/3462 {'step': 1800, 'loss': 0.8534193101525307, 'sec': 2227}\n"}
+,{"stream_name":"stdout","time":8977.922704397,"data":"msmarco_pubmedbert_s2 1900/3462 {'step': 1900, 'loss': 0.8483596235513687, 'sec': 2351}\n"}
+,{"stream_name":"stdout","time":9102.105040759,"data":"msmarco_pubmedbert_s2 2000/3462 {'step': 2000, 'loss': 0.8334989616274834, 'sec': 2475}\n"}
+,{"stream_name":"stdout","time":9224.006976449,"data":"msmarco_pubmedbert_s2 2100/3462 {'step': 2100, 'loss': 0.8767025396227837, 'sec': 2597}\n"}
+,{"stream_name":"stdout","time":9348.4029495,"data":"msmarco_pubmedbert_s2 2200/3462 {'step': 2200, 'loss': 0.837627120912075, 'sec': 2722}\n"}
+,{"stream_name":"stdout","time":9472.185448342,"data":"msmarco_pubmedbert_s2 2300/3462 {'step': 2300, 'loss': 0.7978835028409957, 'sec': 2845}\n"}
+,{"stream_name":"stdout","time":9597.164619607,"data":"msmarco_pubmedbert_s2 2400/3462 {'step': 2400, 'loss': 0.8087950229644776, 'sec': 2970}\n"}
+,{"stream_name":"stdout","time":9719.729316469,"data":"msmarco_pubmedbert_s2 2500/3462 {'step': 2500, 'loss': 0.8489614316821098, 'sec': 3093}\n"}
+,{"stream_name":"stdout","time":9844.20086685,"data":"msmarco_pubmedbert_s2 2600/3462 {'step': 2600, 'loss': 0.8474788838624954, 'sec': 3218}\n"}
+,{"stream_name":"stdout","time":9970.842999072,"data":"msmarco_pubmedbert_s2 2700/3462 {'step': 2700, 'loss': 0.8565715730190278, 'sec': 3344}\n"}
+,{"stream_name":"stdout","time":10091.596276131,"data":"msmarco_pubmedbert_s2 2800/3462 {'step': 2800, 'loss': 0.8154773822426796, 'sec': 3465}\n"}
+,{"stream_name":"stdout","time":10212.265577518,"data":"msmarco_pubmedbert_s2 2900/3462 {'step': 2900, 'loss': 0.831655448526144, 'sec': 3586}\n"}
+,{"stream_name":"stdout","time":10335.650254113,"data":"msmarco_pubmedbert_s2 3000/3462 {'step': 3000, 'loss': 0.7914923509955406, 'sec': 3709}\n"}
+,{"stream_name":"stdout","time":10457.978203708,"data":"msmarco_pubmedbert_s2 3100/3462 {'step': 3100, 'loss': 0.8719100457429886, 'sec': 3831}\n"}
+,{"stream_name":"stdout","time":10578.886538211,"data":"msmarco_pubmedbert_s2 3200/3462 {'step': 3200, 'loss': 0.7813846534490585, 'sec': 3952}\n"}
+,{"stream_name":"stdout","time":10699.852091936,"data":"msmarco_pubmedbert_s2 3300/3462 {'step': 3300, 'loss': 0.7683139276504517, 'sec': 4073}\n"}
+,{"stream_name":"stdout","time":10825.026323746,"data":"msmarco_pubmedbert_s2 3400/3462 {'step': 3400, 'loss': 0.8011374142765999, 'sec': 4198}\n"}
+,{"stream_name":"stdout","time":10902.037421763,"data":"msmarco_pubmedbert_s2 3462/3462 {'step': 3462, 'loss': 0.9285701984359372, 'sec': 4275}\n"}
+,{"stream_name":"stdout","time":11004.606572866,"data":"msmarco_pubmedbert_s2 dev sau [0.0, 0.4460622115327017] [0.05381190476190476, 0.5081682539682539]\n"}
+,{"stream_name":"stdout","time":11306.508764384,"data":"msmarco_pubmedbert_s2    bioasq         400 truy vấn    302s\n"}
+,{"stream_name":"stdout","time":11426.580186372,"data":"msmarco_pubmedbert_s2    trec-ct        125 truy vấn    120s\n"}
+,{"stream_name":"stdout","time":11469.358260643,"data":"msmarco_pubmedbert_s2    ohsumed         63 truy vấn     43s\n"}
+,{"stream_name":"stdout","time":11507.53751255,"data":"msmarco_pubmedbert_s2    trec-covid      50 truy vấn     38s\n"}
+,{"stream_name":"stdout","time":11683.686169695,"data":"msmarco_pubmedbert_s2    nfcorpus       308 truy vấn    176s\n"}
+,{"stream_name":"stdout","time":11916.07562799,"data":"msmarco_pubmedbert_s2    scifact        300 truy vấn    232s\n"}
+,{"stream_name":"stdout","time":12137.510627161,"data":"msmarco_pubmedbert_s2    scifact-open   279 truy vấn    221s\n"}
+,{"stream_name":"stdout","time":12365.332578449,"data":"msmarco_pubmedbert_s2    fiqa           300 truy vấn    227s\n"}
+,{"stream_name":"stdout","time":12580.420376683,"data":"msmarco_pubmedbert_s2    scidocs        300 truy vấn    215s\n"}
+,{"stream_name":"stdout","time":12767.790399475,"data":"msmarco_pubmedbert_s2    nq             300 truy vấn    187s\n"}
+,{"stream_name":"stdout","time":12805.539370307,"data":"msmarco_pubmedbert_s2.Q-kw trec-covid      50 truy vấn     38s\n"}
+,{"stream_name":"stdout","time":12844.763924874,"data":"msmarco_pubmedbert_s2.Q-qn trec-covid      50 truy vấn     39s\n"}
+,{"stream_name":"stderr","time":12846.555468224,"data":"Job lỗi: ['bert:0', 'pubmedbert:1', 'bert:2']\n"}
+,{"stream_name":"stderr","time":12849.052092277,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":12849.052118891,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":12849.261660369,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":12849.261686431,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":12849.989070214,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":12850.920705147,"data":"[NbConvertApp] Writing 282492 bytes to __results__.html\n"}
+]

@@ -1,0 +1,71 @@
+{
+ "seed": 1,
+ "tag": "bilstm3_bioasq",
+ "epochs": [
+  {
+   "epoch": 0,
+   "loss": 1.4328008458351555,
+   "dev_ndcg10": 0.7307790157502175,
+   "dev_parts": {
+    "bioasq__dev": 0.7307790157502175
+   },
+   "n_groups": 5000,
+   "seconds": 235
+  },
+  {
+   "epoch": 1,
+   "loss": 0.5609818670553521,
+   "dev_ndcg10": 0.765880946765762,
+   "dev_parts": {
+    "bioasq__dev": 0.765880946765762
+   },
+   "n_groups": 5000,
+   "seconds": 234
+  },
+  {
+   "epoch": 2,
+   "loss": 0.44818915261294895,
+   "dev_ndcg10": 0.7822428374847167,
+   "dev_parts": {
+    "bioasq__dev": 0.7822428374847167
+   },
+   "n_groups": 5000,
+   "seconds": 233
+  },
+  {
+   "epoch": 3,
+   "loss": 0.434304236282651,
+   "dev_ndcg10": 0.7794929193025864,
+   "dev_parts": {
+    "bioasq__dev": 0.7794929193025864
+   },
+   "n_groups": 5000,
+   "seconds": 233
+  },
+  {
+   "epoch": 4,
+   "loss": 0.3794803865456257,
+   "dev_ndcg10": 0.7801865839507154,
+   "dev_parts": {
+    "bioasq__dev": 0.7801865839507154
+   },
+   "n_groups": 5000,
+   "seconds": 235
+  }
+ ],
+ "config": {
+  "QLEN": 64,
+  "DLEN": 256,
+  "GROUP": 8,
+  "BATCH": 16,
+  "LR": 0.0004,
+  "HIDDEN": 200,
+  "DROPOUT": 0.3,
+  "EPOCHS": 8,
+  "PATIENCE": 2,
+  "EM": false,
+  "OOV": "random",
+  "OOV_TRAIN": false
+ },
+ "best_dev_ndcg10": 0.7822428374847167
+}

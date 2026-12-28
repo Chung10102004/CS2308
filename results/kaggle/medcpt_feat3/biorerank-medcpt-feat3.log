@@ -1,0 +1,19 @@
+[{"stream_name":"stdout","time":8.320089942,"data":"code: {\"stamp\": \"2026-12-28 06:33:55\"}\n"}
+,{"stream_name":"stdout","time":12.375081426,"data":"GPU 0: Tesla T4 (UUID: GPU-1797e864-9040-f61a-96eb-c55a33726f5d)\n"}
+,{"stream_name":"stdout","time":12.375119148,"data":"GPU 1: Tesla T4 (UUID: GPU-5ab882a4-1d77-7004-8257-ed078a842961)\n"}
+,{"stream_name":"stderr","time":45.37877926,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":56.590548562,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 2638.27it/s]\n"}
+,{"stream_name":"stderr","time":61.104380948,"data":"\rLoading weights:   0%|          | 0/199 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 199/199 [00:00\u003c00:00, 2449.26it/s]\n"}
+,{"stream_name":"stdout","time":222.825855587,"data":"bioasq        test  400 truy vấn\n"}
+,{"stream_name":"stdout","time":268.55186972,"data":"ohsumed       test  63 truy vấn\n"}
+,{"stream_name":"stdout","time":338.101909394,"data":"trec-ct       test  125 truy vấn\n"}
+,{"stream_name":"stdout","time":463.71472004,"data":"scidocs       test  300 truy vấn\n"}
+,{"stream_name":"stdout","time":678.724242737,"data":"nq            test  300 truy vấn\n"}
+,{"stream_name":"stdout","time":806.088497862,"data":"fiqa          test  300 truy vấn\n"}
+,{"stream_name":"stderr","time":812.697640301,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":812.697677499,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":812.976598571,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":812.976631342,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":813.81466639,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":814.971475357,"data":"[NbConvertApp] Writing 282359 bytes to __results__.html\n"}
+]

@@ -1,0 +1,43 @@
+[{"stream_name":"stdout","time":16.483144079,"data":"code: {\"stamp\": \"2026-12-28 06:33:55\"}\n"}
+,{"stream_name":"stdout","time":19.654027798,"data":"GPU 0: Tesla T4 (UUID: GPU-185a5501-5553-714c-f7b7-310117d99766)\n"}
+,{"stream_name":"stdout","time":19.654068869,"data":"GPU 1: Tesla T4 (UUID: GPU-982dcc1a-9e2a-66b2-ec2f-bebab3a5dd85)\n"}
+,{"stream_name":"stderr","time":57.643140946,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":57.695382009,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":68.267810946,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 7858.60it/s]\n"}
+,{"stream_name":"stderr","time":68.591365173,"data":"\rLoading weights:   0%|          | 0/260 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 260/260 [00:00\u003c00:00, 10395.20it/s]\n"}
+,{"stream_name":"stdout","time":104.846924151,"data":"biobert_cased trec-covid    biobert_cased          50 truy vấn\n"}
+,{"stream_name":"stdout","time":262.159922531,"data":"monot5_base  trec-covid    monot5_base.fix        50 truy vấn\n"}
+,{"stream_name":"stdout","time":315.247726792,"data":"biobert_cased scifact       biobert_cased          300 truy vấn\n"}
+,{"stream_name":"stdout","time":471.22254638,"data":"biobert_cased nfcorpus      biobert_cased          308 truy vấn\n"}
+,{"stream_name":"stdout","time":741.854788367,"data":"biobert_cased bioasq        biobert_cased          400 truy vấn\n"}
+,{"stream_name":"stdout","time":778.371654172,"data":"biobert_cased ohsumed       biobert_cased          63 truy vấn\n"}
+,{"stream_name":"stdout","time":884.907834186,"data":"biobert_cased trec-ct       biobert_cased          125 truy vấn\n"}
+,{"stream_name":"stdout","time":1001.718938294,"data":"biobert_cased nq            biobert_cased          300 truy vấn\n"}
+,{"stream_name":"stdout","time":1163.696943588,"data":"biobert_cased scidocs       biobert_cased          300 truy vấn\n"}
+,{"stream_name":"stdout","time":1347.196415761,"data":"biobert_cased fiqa          biobert_cased          300 truy vấn\n"}
+,{"stream_name":"stdout","time":1379.747343101,"data":"biobert_cased trec-covid    biobert_cased.Q-auto   50 truy vấn\n"}
+,{"stream_name":"stdout","time":1412.480473337,"data":"biobert_cased trec-covid    biobert_cased.Q-cov    50 truy vấn\n"}
+,{"stream_name":"stdout","time":1444.847860436,"data":"biobert_cased trec-covid    biobert_cased.Q-autocov 50 truy vấn\n"}
+,{"stream_name":"stdout","time":1477.152225621,"data":"biobert_cased trec-covid    biobert_cased.Q-kw     50 truy vấn\n"}
+,{"stream_name":"stderr","time":1497.072411777,"data":"\rLoading weights:   0%|          | 0/393 [00:00\u003c?, ?it/s]\rLoading weights:  74%|███████▍  | 290/393 [00:00\u003c00:00, 2887.82it/s]\rLoading weights: 100%|██████████| 393/393 [00:00\u003c00:00, 2949.05it/s]\n"}
+,{"stream_name":"stdout","time":1542.114540775,"data":"monot5_base  scifact       monot5_base.fix        300 truy vấn\n"}
+,{"stream_name":"stdout","time":2293.689802171,"data":"bge_large    bioasq        bge_large              400 truy vấn\n"}
+,{"stream_name":"stdout","time":2401.438674308,"data":"bge_large    ohsumed       bge_large              63 truy vấn\n"}
+,{"stream_name":"stdout","time":2466.493729202,"data":"monot5_base  nfcorpus      monot5_base.fix        308 truy vấn\n"}
+,{"stream_name":"stdout","time":2702.862817086,"data":"bge_large    trec-ct       bge_large              125 truy vấn\n"}
+,{"stream_name":"stdout","time":3060.028680981,"data":"bge_large    nq            bge_large              300 truy vấn\n"}
+,{"stream_name":"stdout","time":3555.593077472,"data":"bge_large    scidocs       bge_large              300 truy vấn\n"}
+,{"stream_name":"stdout","time":4100.991410555,"data":"bge_large    fiqa          bge_large              300 truy vấn\n"}
+,{"stream_name":"stdout","time":4108.794142786,"data":"monot5_base  bioasq        monot5_base.fix        400 truy vấn\n"}
+,{"stream_name":"stdout","time":4327.452523283,"data":"monot5_base  ohsumed       monot5_base.fix        63 truy vấn\n"}
+,{"stream_name":"stdout","time":4952.075467592,"data":"monot5_base  trec-ct       monot5_base.fix        125 truy vấn\n"}
+,{"stream_name":"stdout","time":5662.519000772,"data":"monot5_base  nq            monot5_base.fix        300 truy vấn\n"}
+,{"stream_name":"stdout","time":6621.040457835,"data":"monot5_base  scidocs       monot5_base.fix        300 truy vấn\n"}
+,{"stream_name":"stdout","time":7717.485622345,"data":"monot5_base  fiqa          monot5_base.fix        300 truy vấn\n"}
+,{"stream_name":"stderr","time":7721.826093589,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7721.826123545,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7722.027693684,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7722.02773282,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7722.77865245,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7723.68118077,"data":"[NbConvertApp] Writing 283290 bytes to __results__.html\n"}
+]

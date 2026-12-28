@@ -1,0 +1,900 @@
+{
+ "rival": "bge_m3",
+ "sets": {
+  "bioasq": [
+   {
+    "qid": "b3807",
+    "delta": 52.49810332008933,
+    "query": "Which main viral protein is targeted by the drug remdesivir?",
+    "first_rel": {
+     "medcpt": 3,
+     "bge_m3": 17
+    },
+    "medcpt": [
+     {
+      "id": "33555378",
+      "rel": null,
+      "title": "The Covid-19 pandemic is highly contagious and has spread rapidly across the globe. To date there have been no specific treatment options available for this life-threaten"
+     },
+     {
+      "id": "34433754",
+      "rel": null,
+      "title": "Coronavirus disease 19 (COVID-19) continues to rage as a global pandemic. A number of potential therapeutic agents have been explored over the past year or two. However, "
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "34433754",
+      "rel": null,
+      "title": "Coronavirus disease 19 (COVID-19) continues to rage as a global pandemic. A number of potential therapeutic agents have been explored over the past year or two. However, "
+     },
+     {
+      "id": "17768080",
+      "rel": null,
+      "title": "The recognition of a causal relationship between human papillomaviruses and cancer almost 30 years ago led to a rapid expansion of knowledge in the field, resulting in th"
+     }
+    ],
+    "gold": [
+     "",
+     ""
+    ]
+   },
+   {
+    "qid": "b445",
+    "delta": 50.041973355820446,
+    "query": "Is there any relationship between histone ubiquitylation and splicing?",
+    "first_rel": {
+     "medcpt": 1,
+     "bge_m3": 2
+    },
+    "medcpt": [
+     {
+      "id": "22188810",
+      "rel": 1,
+      "title": "BACKGROUND: The packaging of DNA into chromatin regulates transcription from initiation through 3' end processing. One aspect of transcription in which chromatin plays a "
+     },
+     {
+      "id": "23209445",
+      "rel": 1,
+      "title": "Eukaryotic gene expression involves tight coordination between transcription and pre-mRNA splicing; however, factors responsible for this coordination remain incompletely"
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "21807997",
+      "rel": null,
+      "title": "A chromatin code appears to mark introns and exons with distinct patterns of nucleosome enrichment and histone methylation. We investigated whether a causal relationship "
+     },
+     {
+      "id": "23209445",
+      "rel": 1,
+      "title": "Eukaryotic gene expression involves tight coordination between transcription and pre-mRNA splicing; however, factors responsible for this coordination remain incompletely"
+     }
+    ],
+    "gold": [
+     "",
+     ""
+    ]
+   },
+   {
+    "qid": "b2203",
+    "delta": -47.41496282177304,
+    "query": "List cardinal features of the Triple A syndrome.",
+    "first_rel": {
+     "medcpt": 3,
+     "bge_m3": 1
+    },
+    "medcpt": [
+     {
+      "id": "29874194",
+      "rel": null,
+      "title": "Background Triple A syndrome is characterized by achalasia, alacrima and adrenal insufficiency with neurological manifestations occurring later in the course of the disea"
+     },
+     {
+      "id": "22000320",
+      "rel": null,
+      "title": "\"Triple A\" syndrome is a rare, autosomal recessive condition whose main clinical features are alacrima, achalasia, and adrenal failure. Most patients also develop some ne"
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "26354489",
+      "rel": 1,
+      "title": "Allgrove (Triple A) syndrome is a rare autosomal recessive disorder characterized by cardinal features of adrenal insufficiency due to adrenocorticotropic hormone (ACTH) "
+     },
+     {
+      "id": "27385299",
+      "rel": 1,
+      "title": "Triple A syndrome, also known as Allgrove syndrome, is a rare disease, and presents mainly in children. Its cardinal symptoms are achalasia, alacrima, and adrenocorticotr"
+     }
+    ],
+    "gold": [
+     "",
+     ""
+    ]
+   },
+   {
+    "qid": "b2860",
+    "delta": -100.0,
+    "query": "Can CPX-351 be used for the treatment of tuberculosis?",
+    "first_rel": {
+     "medcpt": 13,
+     "bge_m3": 1
+    },
+    "medcpt": [
+     {
+      "id": "25431273",
+      "rel": null,
+      "title": "The United Nations Millennium Development Goal of reversing the global spread of tuberculosis by 2015 has been offset by the rampant re-emergence of drug-resistant tuberc"
+     },
+     {
+      "id": "17897062",
+      "rel": null,
+      "title": "Pulmonary tuberculosis (TB) has again become a global problem: it infects 2.2 billion people world-wide, caused the deaths of over 3 million last year and will produce ov"
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "29167924",
+      "rel": 1,
+      "title": "PURPOSE: CPX-351 is a novel liposomal formulation of cytarabine and daunorubicin which has recently been FDA approved for treatment of acute myeloid leukemia (AML). The c"
+     },
+     {
+      "id": "34256819",
+      "rel": null,
+      "title": "BACKGROUND: CPX-351 (United States: Vyxeos®; Europe: Vyxeos® Liposomal), a dual-drug liposomal encapsulation of daunorubicin and cytarabine in a synergistic 1:5 molar rat"
+     }
+    ],
+    "gold": [
+     ""
+    ]
+   }
+  ],
+  "trec-covid": [
+   {
+    "qid": "9",
+    "delta": 29.468180174586383,
+    "query": "how has COVID-19 affected Canada",
+    "first_rel": {
+     "medcpt": 1,
+     "bge_m3": 6
+    },
+    "medcpt": [
+     {
+      "id": "54obt430",
+      "rel": 2,
+      "title": "Assessing the burden of COVID-19 in Canada"
+     },
+     {
+      "id": "ti92jbpz",
+      "rel": null,
+      "title": "Long time frames to detect the impact of changing COVID-19 control measures"
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "lz0chxab",
+      "rel": 0,
+      "title": "The impact of COVID‐19 on food retail and food service in Canada: Preliminary assessment"
+     },
+     {
+      "id": "u8hogdyf",
+      "rel": 0,
+      "title": "Has the COVID-19 Pandemic Affected MPs’ Representational Activities?"
+     }
+    ],
+    "gold": [
+     "Impact of COVID-19 on Pediatric Gastroenterology Fellow Training in North America",
+     "Heterogeneity in risk, testing and outcome of COVID-19 across outbreak settings in the Greater Toronto Area, Canada: an observational study"
+    ]
+   },
+   {
+    "qid": "41",
+    "delta": 28.248981567514363,
+    "query": "What are the impacts of COVID-19 among African-Americans that differ from the rest of the U.S. population?",
+    "first_rel": {
+     "medcpt": 1,
+     "bge_m3": 1
+    },
+    "medcpt": [
+     {
+      "id": "u7s67aug",
+      "rel": 2,
+      "title": "The Disproportionate Impact of COVID-19 on Racial and Ethnic Minorities in the United States"
+     },
+     {
+      "id": "80w0wu9e",
+      "rel": 2,
+      "title": "The impact of COVID-19 on African American communities in the United States"
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "yq7enzvm",
+      "rel": 2,
+      "title": "Social Equity and COVID‐19: The Case of African Americans"
+     },
+     {
+      "id": "u7s67aug",
+      "rel": 2,
+      "title": "The Disproportionate Impact of COVID-19 on Racial and Ethnic Minorities in the United States"
+     }
+    ],
+    "gold": [
+     "COVID-19 and the US response: accelerating health inequities",
+     "Disparities in Coronavirus 2019 Reported Incidence, Knowledge, and Behavior Among US Adults"
+    ]
+   },
+   {
+    "qid": "11",
+    "delta": -62.3183011405356,
+    "query": "what are the guidelines for triaging patients infected with coronavirus?",
+    "first_rel": {
+     "medcpt": 7,
+     "bge_m3": 1
+    },
+    "medcpt": [
+     {
+      "id": "6p6v6z9q",
+      "rel": 0,
+      "title": "How can dentistry get back to work safely?"
+     },
+     {
+      "id": "cu2f91rf",
+      "rel": 0,
+      "title": "How can dentistry get back to work safely?"
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "eazqdlds",
+      "rel": 2,
+      "title": "Rapid De-Escalation and Triaging Patients in Community-Based Palliative Care"
+     },
+     {
+      "id": "hzi8zuyt",
+      "rel": 0,
+      "title": "Triage Considerations for Patients Referred for Structural Heart Disease Intervention During the COVID-19 Pandemic: An ACC/SCAI Position Statement"
+     }
+    ],
+    "gold": [
+     "Prevention and management of COVID-19 among patients with diabetes: an appraisal of the literature",
+     "Eosinopenia and elevated C-reactive protein facilitate triage of COVID-19 patients in fever clinic: a retrospective case-control study"
+    ]
+   },
+   {
+    "qid": "26",
+    "delta": -96.68728882728055,
+    "query": "what are the initial symptoms of Covid-19?",
+    "first_rel": {
+     "medcpt": 9,
+     "bge_m3": 1
+    },
+    "medcpt": [
+     {
+      "id": "6xph6ya7",
+      "rel": 0,
+      "title": "Rethinking antiviral effects for COVID-19 in clinical studies: early initiation is key to successful treatment"
+     },
+     {
+      "id": "y5ptscri",
+      "rel": 0,
+      "title": "Clinical time course of COVID-19, its neurological manifestation and some thoughts on its management"
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "0ylislv9",
+      "rel": 2,
+      "title": "A case of COVID-19 patient with the diarrhea as initial symptom and literature review"
+     },
+     {
+      "id": "1aqtqaod",
+      "rel": 2,
+      "title": "A case of COVID-19 patient with the diarrhea as initial symptom and literature review"
+     }
+    ],
+    "gold": [
+     "The SARS, MERS and novel coronavirus (COVID-19) epidemics, the newest and biggest global health threats: what lessons have we learned?",
+     "Clinical Characteristics of COVID-19 Patients With Gastrointestinal Symptoms: An Analysis of Seven Patients in China"
+    ]
+   }
+  ],
+  "ohsumed": [
+   {
+    "qid": "OHSU23",
+    "delta": 64.2083465711193,
+    "query": "64 yo black male. occult blood screening, need for routine screening",
+    "first_rel": {
+     "medcpt": 1,
+     "bge_m3": 8
+    },
+    "medcpt": [
+     {
+      "id": "88061137",
+      "rel": 1,
+      "title": "Fecal occult blood screening in northern Idaho"
+     },
+     {
+      "id": "91103376",
+      "rel": 2,
+      "title": "A critical analysis of the largest reported mass fecal occult blood screening program in the United States"
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "91071648",
+      "rel": null,
+      "title": "Role of upper gastrointestinal investigations in a screening study for colorectal neoplasia"
+     },
+     {
+      "id": "91319477",
+      "rel": null,
+      "title": "Hypercholesterolemia in adolescents: effectiveness of screening strategies based on selected risk factors"
+     }
+    ],
+    "gold": [
+     "Results of a television-advertised public screening program for colorectal cancer",
+     "Screening of colorectal tumours using an improved faecal occult blood test. Quantitative aspects"
+    ]
+   },
+   {
+    "qid": "OHSU31",
+    "delta": 37.420909100307625,
+    "query": "24 y. o. w. f. s/p DVT currently on coumadin. course of anticoagulation with coumadin",
+    "first_rel": {
+     "medcpt": 1,
+     "bge_m3": 7
+    },
+    "medcpt": [
+     {
+      "id": "91233051",
+      "rel": 2,
+      "title": "Acute venous thrombosis. Therapeutic choices for superficial and deep veins"
+     },
+     {
+      "id": "91288332",
+      "rel": 2,
+      "title": "Using anticoagulants safely. Guidelines for therapeutic and prophylactic regimens [published erratum appears in Postgrad Med 1991 Sep 1;90(3):48]"
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "91114378",
+      "rel": null,
+      "title": "Deep venous thrombosis. Implications after open heart surgery"
+     },
+     {
+      "id": "91052125",
+      "rel": null,
+      "title": "An outpatient anticoagulation protocol managed by a vascular nurse-clinician"
+     }
+    ],
+    "gold": [
+     "Effect of influenza vaccine on chronic warfarin therapy",
+     "A multicenter study of anticoagulation parameters when using heparin and warfarin"
+    ]
+   },
+   {
+    "qid": "OHSU1",
+    "delta": -36.46064268909301,
+    "query": "60 year old menopausal woman without hormone replacement therapy. Are there adverse effects on lipids when progesterone is given with estrogen replacement therapy",
+    "first_rel": {
+     "medcpt": 3,
+     "bge_m3": 1
+    },
+    "medcpt": [
+     {
+      "id": "91057187",
+      "rel": null,
+      "title": "Hormone replacement therapy. How to select the best preparation and regimen"
+     },
+     {
+      "id": "90191479",
+      "rel": null,
+      "title": "Enhancing patient compliance with hormone replacement therapy at menopause"
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "91336317",
+      "rel": 2,
+      "title": "Changes in lipids and lipoproteins with long-term estrogen deficiency and hormone replacement therapy"
+     },
+     {
+      "id": "91016129",
+      "rel": 1,
+      "title": "Hormone replacement therapy and lipoprotein changes during early menopause"
+     }
+    ],
+    "gold": [
+     "Hormone replacement therapy and coronary heart disease",
+     "Changes in lipids and lipoproteins with long-term estrogen deficiency and hormone replacement therapy"
+    ]
+   },
+   {
+    "qid": "OHSU28",
+    "delta": -39.30158385846318,
+    "query": "74 yo man with post-radiation pericardial effusion and near tamponade. indications for and success of pericardial windows and pericardectomies",
+    "first_rel": {
+     "medcpt": 3,
+     "bge_m3": 1
+    },
+    "medcpt": [
+     {
+      "id": "88259335",
+      "rel": null,
+      "title": "Pericardiocentesis for patients with late tamponade after cardiac surgery and other pericardial effusions [letter]"
+     },
+     {
+      "id": "91240449",
+      "rel": null,
+      "title": "Pericardio-peritoneal window for malignant pericardial effusion"
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "90379752",
+      "rel": 2,
+      "title": "Pericardial window: mechanisms of efficacy"
+     },
+     {
+      "id": "91321298",
+      "rel": 2,
+      "title": "Current indications, risks, and outcome after pericardiectomy"
+     }
+    ],
+    "gold": [
+     "Percutaneous balloon pericardial window for patients with malignant pericardial effusion and tamponade",
+     "Chronic pericardial disease in patients with rheumatoid arthritis: a longitudinal study"
+    ]
+   }
+  ],
+  "trec-ct": [
+   {
+    "qid": "2021-47",
+    "delta": 66.97425017354249,
+    "query": "A 62-year-old African-American man presented with left upper and lower extremity weakness, associated with dark visual spot in right eye, right facial numbness, facial drop and slurred speech. He denied dyspnea, headache, palpitations, chest pain, fever, dizziness, bowel or urinary incontinence, los",
+    "first_rel": {
+     "medcpt": 1,
+     "bge_m3": 4
+    },
+    "medcpt": [
+     {
+      "id": "NCT00418275",
+      "rel": 2,
+      "title": "Safety Study of a Recombinant Human Plasminogen Activator to Treat Acute Ischemic Stroke."
+     },
+     {
+      "id": "NCT01654445",
+      "rel": 1,
+      "title": "TNK-tPA Evaluation for Minor Ischemic Stroke With Proven Occlusion"
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "NCT03763383",
+      "rel": null,
+      "title": "Lateral Arm Flap Usage as Pedicle and Free Flap"
+     },
+     {
+      "id": "NCT01257880",
+      "rel": 0,
+      "title": "Comorbidities Associated With Migraine and Patent Foramen Ovale (CAMP)"
+     }
+    ],
+    "gold": [
+     "Combination Anti-Platelet and Anti-Coagulation Treatment After Lysis of Ischemic Stroke Trial (CATALIST)",
+     "Study of Tenecteplase (TNK) in Acute Ischemic Stroke (TNK-S2B)"
+    ]
+   },
+   {
+    "qid": "2022-41",
+    "delta": 56.967805546135594,
+    "query": "A 61-year-old man comes to the emergency department complaining of an acute vision disturbance. He had an episode of vision disturbance in the right eye that occurred suddenly and resolved spontaneously in 15 minutes. He also has right jaw pain while chewing. He also complains of fatigue and hip mus",
+    "first_rel": {
+     "medcpt": 1,
+     "bge_m3": 7
+    },
+    "medcpt": [
+     {
+      "id": "NCT00315497",
+      "rel": 2,
+      "title": "Determining Disease Activity Biomarkers in Individuals With Giant Cell Arteritis"
+     },
+     {
+      "id": "NCT03892785",
+      "rel": 2,
+      "title": "MEthotrexate Versus TOcilizumab for Treatment of GIant Cell Arteritis: a Multicenter, Randomized, Controlled Trial"
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "NCT02513914",
+      "rel": 0,
+      "title": "Operative Procedures vs. Endovascular Neurosurgery for Untreated Pseudotumor Trial"
+     },
+     {
+      "id": "NCT04273490",
+      "rel": 0,
+      "title": "Characterising Pain, QoL, Body Composition, Arterial Stiffness, Muscles and Bones in Adult Persons With XLH and Healthy Controls"
+     }
+    ],
+    "gold": [
+     "Determining Disease Activity Biomarkers in Individuals With Giant Cell Arteritis",
+     "Abatacept for Treating Adults With Giant Cell Arteritis and Takayasu's Arteritis"
+    ]
+   },
+   {
+    "qid": "2022-30",
+    "delta": -29.155904987671,
+    "query": "A 47-year-old woman comes to the office complaining of pain in the calf and knee when she bends down. The pain limits her activity. Her medical history is significant for osteoarthritis, for which she uses nonsteroidal anti-inflammatory drugs (NSAIDs) for the past two years. She is living with her h",
+    "first_rel": {
+     "medcpt": 2,
+     "bge_m3": 2
+    },
+    "medcpt": [
+     {
+      "id": "NCT02930122",
+      "rel": 0,
+      "title": "IL-1RA Treatment in Patients With Acute ACL Tear and Painful Effusions"
+     },
+     {
+      "id": "NCT03815448",
+      "rel": 2,
+      "title": "Methotrexate in the Treatment of Advanced Knee Osteoarthritis With Effusion-synovitis"
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "NCT01970631",
+      "rel": 0,
+      "title": "The Study of Physical Activity Rewards After Knee Surgery"
+     },
+     {
+      "id": "NCT04835389",
+      "rel": 2,
+      "title": "Study of AlloGen® Liquid Intra-articular Injection for Knee Osteoarthritis"
+     }
+    ],
+    "gold": [
+     "TREAD-20: Trial of Hyalgan Three Injection-Regimen for the Treatment of Knee Pain Due to Osteoarthritis",
+     "Measuring Gait And Self-Reported Pain In Patients With Osteoarthritis Of The Knee Using Placebo/Oxycodone/Celecoxib."
+    ]
+   },
+   {
+    "qid": "2021-16",
+    "delta": -32.89837117485127,
+    "query": "79 yo F with multifactorial chronic hypoxemia and dyspnea thought due to diastolic CHF, pulmonary hypertension thought secondary to a chronic ASD and COPD on 5L home oxygen admitted with complaints of worsening shortness of breath. Cardiology consult recommended a right heart cath for evaluation of ",
+    "first_rel": {
+     "medcpt": 4,
+     "bge_m3": 1
+    },
+    "medcpt": [
+     {
+      "id": "NCT03460470",
+      "rel": 0,
+      "title": "Sildenafil in US Heart Failure Patients (SilHF-US)"
+     },
+     {
+      "id": "NCT04062617",
+      "rel": 0,
+      "title": "COMPLICATIONS OF ERCP"
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "NCT01862536",
+      "rel": 2,
+      "title": "Tadalafil for Pulmonary Hypertension Due to Chronic Lung Disease"
+     },
+     {
+      "id": "NCT00840463",
+      "rel": 0,
+      "title": "Safety and Efficacy Trial to Treat Diastolic Heart Failure Using Ambrisentan"
+     }
+    ],
+    "gold": [
+     "A Randomized, Double-Blind, Placebo-Controlled Study of Sildenafil in Children With Pulmonary Arterial Hypertension.",
+     "Effects of Temazepam in Patients With Chronic Pulmonary Obstructive Disease"
+    ]
+   }
+  ],
+  "scifact": [
+   {
+    "qid": "1175",
+    "delta": 100.0,
+    "query": "The PPR MDA5 has two N-terminal CARD domains.",
+    "first_rel": {
+     "medcpt": 1,
+     "bge_m3": 34
+    },
+    "medcpt": [
+     {
+      "id": "31272411",
+      "rel": 1,
+      "title": "Immune signaling by RIG-I-like receptors."
+     },
+     {
+      "id": "15419873",
+      "rel": null,
+      "title": "Cytosolic viral sensor RIG-I is a 5'-triphosphate-dependent translocase on double-stranded RNA."
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "10627801",
+      "rel": null,
+      "title": "Loss of DExD/H box RNA helicase LGP2 manifests disparate antiviral responses."
+     },
+     {
+      "id": "15419873",
+      "rel": null,
+      "title": "Cytosolic viral sensor RIG-I is a 5'-triphosphate-dependent translocase on double-stranded RNA."
+     }
+    ],
+    "gold": [
+     "Immune signaling by RIG-I-like receptors."
+    ]
+   },
+   {
+    "qid": "1278",
+    "delta": 100.0,
+    "query": "The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.",
+    "first_rel": {
+     "medcpt": 1,
+     "bge_m3": 22
+    },
+    "medcpt": [
+     {
+      "id": "11335781",
+      "rel": 1,
+      "title": "Is autoimmunity the Achilles' heel of cancer immunotherapy?"
+     },
+     {
+      "id": "49432306",
+      "rel": null,
+      "title": "Key questions about the checkpoint blockade-are microRNAs an answer?"
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "1454773",
+      "rel": null,
+      "title": "In vitro characterization of the anti-PD-1 antibody nivolumab, BMS-936558, and in vivo toxicology in non-human primates."
+     },
+     {
+      "id": "4468861",
+      "rel": null,
+      "title": "Radiation and Dual Checkpoint Blockade Activates Non-Redundant Immune Mechanisms in Cancer"
+     }
+    ],
+    "gold": [
+     "Is autoimmunity the Achilles' heel of cancer immunotherapy?"
+    ]
+   },
+   {
+    "qid": "128",
+    "delta": -64.37928128919779,
+    "query": "Arterioles have a larger lumen diameter than venules.",
+    "first_rel": {
+     "medcpt": 6,
+     "bge_m3": 1
+    },
+    "medcpt": [
+     {
+      "id": "5254741",
+      "rel": null,
+      "title": "The shunt problem: control of functional shunting in normal and tumour vasculature"
+     },
+     {
+      "id": "79447",
+      "rel": null,
+      "title": "Arteriolar function in visceral adipose tissue is impaired in human obesity."
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "8290953",
+      "rel": 1,
+      "title": "Scaffold-based three-dimensional human fibroblast culture provides a structural matrix that supports angiogenesis in infarcted heart tissue."
+     },
+     {
+      "id": "25175997",
+      "rel": null,
+      "title": "Pulmonary vascular lesions in end-stage idiopathic pulmonary fibrosis: Histopathologic study on lung explant specimens and correlations with pulmonary hemodynamics."
+     }
+    ],
+    "gold": [
+     "Scaffold-based three-dimensional human fibroblast culture provides a structural matrix that supports angiogenesis in infarcted heart tissue."
+    ]
+   },
+   {
+    "qid": "1363",
+    "delta": -69.89700043360187,
+    "query": "Venules have a thinner or absent smooth layer compared to arterioles.",
+    "first_rel": {
+     "medcpt": 9,
+     "bge_m3": 1
+    },
+    "medcpt": [
+     {
+      "id": "3896759",
+      "rel": null,
+      "title": "Vascular heterogeneity and specialization in development and disease"
+     },
+     {
+      "id": "25175997",
+      "rel": null,
+      "title": "Pulmonary vascular lesions in end-stage idiopathic pulmonary fibrosis: Histopathologic study on lung explant specimens and correlations with pulmonary hemodynamics."
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "8290953",
+      "rel": 1,
+      "title": "Scaffold-based three-dimensional human fibroblast culture provides a structural matrix that supports angiogenesis in infarcted heart tissue."
+     },
+     {
+      "id": "25175997",
+      "rel": null,
+      "title": "Pulmonary vascular lesions in end-stage idiopathic pulmonary fibrosis: Histopathologic study on lung explant specimens and correlations with pulmonary hemodynamics."
+     }
+    ],
+    "gold": [
+     "Scaffold-based three-dimensional human fibroblast culture provides a structural matrix that supports angiogenesis in infarcted heart tissue."
+    ]
+   }
+  ],
+  "nfcorpus": [
+   {
+    "qid": "PLAIN-91",
+    "delta": 52.34249755793732,
+    "query": "Chronic Headaches and Pork Parasites",
+    "first_rel": {
+     "medcpt": 1,
+     "bge_m3": 2
+    },
+    "medcpt": [
+     {
+      "id": "MED-3175",
+      "rel": 2,
+      "title": "Neurocysticercosis in pregnancy: not just another headache."
+     },
+     {
+      "id": "MED-3171",
+      "rel": 1,
+      "title": "Freezing of infested pork muscle kills cysticerci."
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "MED-2348",
+      "rel": null,
+      "title": "Galactose-α-1,3-galactose and Delayed Anaphylaxis, Angioedema, and Urticaria in Children"
+     },
+     {
+      "id": "MED-3175",
+      "rel": 2,
+      "title": "Neurocysticercosis in pregnancy: not just another headache."
+     }
+    ],
+    "gold": [
+     "Clinical manifestations, diagnosis, and treatment of neurocysticercosis.",
+     "Calcified neurocysticercosis among patients with primary headache."
+    ]
+   },
+   {
+    "qid": "PLAIN-2500",
+    "delta": 45.70319250652489,
+    "query": "The Saturated Fat Studies: Buttering Up the Public",
+    "first_rel": {
+     "medcpt": 1,
+     "bge_m3": 7
+    },
+    "medcpt": [
+     {
+      "id": "MED-1558",
+      "rel": 2,
+      "title": "Recommended dietary reference intakes, nutritional goals and dietary guidelines for fat and fatty acids: a systematic review."
+     },
+     {
+      "id": "MED-3198",
+      "rel": null,
+      "title": "Cheese intake in large amounts lowers LDL-cholesterol concentrations compared with butter intake of equal fat content."
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "MED-1556",
+      "rel": null,
+      "title": "Meta-analysis of prospective cohort studies evaluating the association of saturated fat with cardiovascular disease"
+     },
+     {
+      "id": "MED-4676",
+      "rel": null,
+      "title": "Dietary cholesterol and egg yolks: Not for patients at risk of vascular disease"
+     }
+    ],
+    "gold": [
+     "Intake of fatty acids in general populations worldwide does not meet dietary recommendations to prevent coronary heart disease: a systematic review...",
+     "Recommended dietary reference intakes, nutritional goals and dietary guidelines for fat and fatty acids: a systematic review."
+    ]
+   },
+   {
+    "qid": "PLAIN-3292",
+    "delta": -42.652975163198306,
+    "query": "Are Multivitamins Good For You?",
+    "first_rel": {
+     "medcpt": 4,
+     "bge_m3": 1
+    },
+    "medcpt": [
+     {
+      "id": "MED-2757",
+      "rel": null,
+      "title": "Multivitamin-multimineral supplementation and mortality: a meta-analysis of randomized controlled trials."
+     },
+     {
+      "id": "MED-2762",
+      "rel": null,
+      "title": "Vitamin and mineral supplements in the primary prevention of cardiovascular disease and cancer: An updated systematic evidence review for the U.S. ..."
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "MED-2761",
+      "rel": 1,
+      "title": "Who uses multivitamins? A cross-sectional study in the Physicians' Health Study."
+     },
+     {
+      "id": "MED-4925",
+      "rel": 2,
+      "title": "MULTIVITAMIN USE AND RISK OF CANCER AND CARDIOVASCULAR DISEASE IN THE WOMEN’S HEALTH INITIATIVE COHORTS"
+     }
+    ],
+    "gold": [
+     "MULTIVITAMIN USE AND RISK OF CANCER AND CARDIOVASCULAR DISEASE IN THE WOMEN’S HEALTH INITIATIVE COHORTS",
+     "Vomiting from multivitamins: a potential drug interaction."
+    ]
+   },
+   {
+    "qid": "PLAIN-977",
+    "delta": -46.92787260227564,
+    "query": "crib death",
+    "first_rel": {
+     "medcpt": 11,
+     "bge_m3": 1
+    },
+    "medcpt": [
+     {
+      "id": "MED-1573",
+      "rel": null,
+      "title": "Ciguatera and scombroid fish poisoning in the United States."
+     },
+     {
+      "id": "MED-2082",
+      "rel": null,
+      "title": "Global and regional mortality from 235 causes of death for 20 age groups in 1990 and 2010: a systematic analysis for the Global Burden of Disease S..."
+     }
+    ],
+    "bge_m3": [
+     {
+      "id": "MED-4402",
+      "rel": 1,
+      "title": "Relation of beta-casomorphin to apnea in sudden infant death syndrome."
+     },
+     {
+      "id": "MED-1484",
+      "rel": null,
+      "title": "Estimating Health Care-Associated Infections and Deaths in U.S. Hospitals, 2002"
+     }
+    ],
+    "gold": [
+     "Beta-casomorphins-7 in infants on different type of feeding and different levels of psychomotor development.",
+     "The influence of μ-opioid receptor agonist and antagonist peptides on peripheral blood mononuclear cells (PBMCs)."
+    ]
+   }
+  ]
+ }
+}

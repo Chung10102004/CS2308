@@ -1,0 +1,1 @@
+{"models": ["medcpt_ce", "bert_msmarco", "bge_base", "mxbai_base"], "smoke": false, "device": "Tesla T4"}
