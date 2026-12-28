@@ -127,11 +127,11 @@ Chạy xong một seed, chấm được tám trong chín bộ; SciDocs và hai b
 - Dự đoán "hai bản PubMedBERT lệch nhau dưới 1,5 điểm trên trung bình y sinh": đúng (0,7 [−0,3; 1,7]).
 - Quan sát thêm, không ghi trước: trên TREC-CT, bước 2 chỉ còn +2,1 thay vì +7,4. Vì vậy bài không còn quy lợi thế trên bộ này cho cách huấn luyện xếp hạng của MedCPT.
 - Bỏ TREC-COVID, hai bước thêm 3,3 và 1,8 điểm (hiệu 1,5 [−0,7; 3,7]), thay cho 2,6 và 2,6. Bài đổi câu "hai khâu góp ngang nhau" thành "không còn thấy khâu nào góp nhiều hơn".
-- Vì chỉ có một seed, mọi khoảng tin cậy ở mục này cộng thêm dao động giữa ba seed của bản học tóm tắt (sửa lúc 00:35, theo góp ý phản biện; trước đó các khoảng hẹp hơn vì bỏ qua dao động này). Kết luận không đổi.
+- Vì chỉ có một seed, mọi khoảng tin cậy ở mục này cộng thêm dao động giữa ba seed của bản học tóm tắt (sửa lúc 00:26, theo góp ý phản biện; trước đó các khoảng hẹp hơn vì bỏ qua dao động này). Kết luận không đổi.
 
 ---
 
-# Phép kiểm cách nhập văn bản (`ce_abs`), ghi khoảng 00:40 ngày 29/12/2026, trước khi chạy
+# Phép kiểm cách nhập văn bản (`ce_abs`), ghi lúc 00:27 ngày 29/12/2026, trước khi chạy
 
 Trên TREC-COVID, bge-reranker-v2-m3 giảm từ 78,6 xuống 74,3 khi chỉ nhập abstract, bỏ tiêu đề. MedCPT-CE chưa được thử với cách nhập này, nên chưa biết khoảng cách 9,2 điểm phụ thuộc bao nhiêu vào cách nhập.
 Chạy MedCPT-CE chỉ với abstract trên TREC-COVID, SciFact và NFCorpus (CPU, độ chính xác 32 bit), rồi so với năm reranker đã có số ở đúng cách nhập này.
