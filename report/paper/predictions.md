@@ -35,3 +35,24 @@ Rút gọn truy vấn bằng luật, giữ ứng viên và nhãn.
 - Chúng tôi đoán: khoảng cách còn khi chỉ có thuật ngữ.
 
 Đã kiểm và **không** được ủng hộ trước khi ghi tệp này: trên TREC-CT, lợi thế của MedCPT-CE không lớn hơn ở những hồ sơ không nêu tên bệnh của thử nghiệm đúng.
+
+---
+
+# Bổ sung lúc 14:55 ngày 28/12/2026, trước khi chạy lại thí nghiệm 1
+
+**Kết quả của thí nghiệm 2** (đã có): dự đoán không được xác nhận. Nhánh gần tăng 9,3 điểm trên TREC-COVID, nhánh xa tăng 7,8; hiệu 1,5 [−0,8; 3,7].
+
+**Kết quả của thí nghiệm 3** (đã có): dự đoán "khoảng cách còn khi chỉ có thuật ngữ" sai trên TREC-CT với hai mô hình bge.
+
+**Thí nghiệm 1, lần chạy đầu: không dùng được.** Ba trong sáu mô hình chạy xong (BERT seed 1; PubMedBERT seed 0 và 2), ba mô hình hết bộ nhớ GPU.
+Điều kiện tin cậy ghi ở trên không đạt: BERT tự huấn luyện chỉ được 22,2 trên sáu bộ y sinh, checkpoint công khai được 56,2; PubMedBERT được 37,1 và 41,2. Cả ba thua BM25.
+Nguyên nhân tìm được: công thức lấy bài sai từ 50 bài đứng đầu BM25. Trong dữ liệu đó, bài đúng trùng từ với truy vấn ít hơn bài sai (0,62 so với 0,65),
+nên mô hình học cách hạ điểm bài trùng từ.
+
+**Lần chạy thứ hai** đổi đúng một điều về dữ liệu: dùng bộ ba chính thức của MS MARCO (`triples.train.small`, bài sai lấy từ BM25 top-1000; bài đúng trùng từ 0,67, bài sai 0,47),
+tức một bài sai cho mỗi bài đúng. 256.000 cặp, 64 cặp mỗi bước; số đoạn văn mỗi bước (128), tốc độ học, số seed và thước đo giữ nguyên.
+Tôi chọn công thức này vì nó là công thức chuẩn, không thử nhiều công thức rồi chọn. Tôi đã thấy điểm test của lần đầu khi quyết định đổi.
+
+- Cách đọc, điều kiện tin cậy và dự đoán của thí nghiệm 1 giữ nguyên như đã ghi.
+- Nếu lần này BERT tự huấn luyện vẫn kém xa checkpoint công khai, báo cáo sẽ nói rằng RQ2 không trả lời được bằng cách này.
+- Kết quả lần đầu được giữ (`msmarco_top50_*`) và được báo cáo trong phụ lục.
