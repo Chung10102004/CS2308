@@ -56,3 +56,26 @@ Tôi chọn công thức này vì nó là công thức chuẩn, không thử nhi
 - Cách đọc, điều kiện tin cậy và dự đoán của thí nghiệm 1 giữ nguyên như đã ghi.
 - Nếu lần này BERT tự huấn luyện vẫn kém xa checkpoint công khai, báo cáo sẽ nói rằng RQ2 không trả lời được bằng cách này.
 - Kết quả lần đầu được giữ (`msmarco_top50_*`) và được báo cáo trong phụ lục.
+
+---
+
+# Bổ sung lúc 17:48 ngày 28/12/2026, trước khi chạy `tune_label`
+
+**Chạy lại bản "chỉ thuật ngữ" của thí nghiệm 3** với bộ khớp MeSH đầy đủ (bộ đầu bỏ sót các từ như "cancer"): kết luận không đổi, khoảng cách lệch tối đa 1,4 điểm.
+
+**Thí nghiệm 4, `tune_label`: điều gì làm cả năm nhánh tinh chỉnh tăng trên TREC-COVID.** Năm nhánh đó đều học nhãn hỏi–đáp trên ứng viên BM25, nên hai yếu tố chưa tách được.
+Hai nhánh mới, mỗi nhánh bỏ một yếu tố; cùng số nhóm (5.000), siêu tham số và 3 seed như các nhánh cũ:
+
+- `nfcite`: NFCorpus train, nhãn là liên kết trích dẫn (không phải câu trả lời), bài sai rút từ BM25 top-100. So với `finq`. Không chấm trên test của NFCorpus.
+- `finrand`: FiQA, đúng các câu hỏi và bài đúng của `finnear` và `finfar`, bài sai rút ngẫu nhiên ngoài BM25 top-100.
+
+Thước đo chính: thay đổi nDCG@10 trên TREC-COVID so với bản gốc, từng nhánh (Holm trên hai phép thử). Thước đo phụ: `nfcite` trừ `finq`, `finrand` trừ `finfar`.
+
+- Chỉ `finrand` tăng: nhãn hỏi–đáp là yếu tố cần, ứng viên BM25 thì không.
+- Chỉ `nfcite` tăng: ngược lại.
+- Cả hai tăng: không yếu tố nào là cần; điều chung còn lại là được học lại từ nhãn liên quan do người tạo, thay cho lượt bấm.
+- Không nhánh nào tăng: cần cả hai.
+- Chúng tôi đoán: `finrand` tăng gần bằng `finfar`; `nfcite` tăng ít hơn `finq`.
+
+Giới hạn biết trước: `nfcite` khác `finq` cả về lĩnh vực và dạng truy vấn (tiêu đề bài viết). Hai nhánh BioASQ cũ cho thấy hai điều đó không ngăn được mức tăng, nhưng phép so này không sạch bằng `finrand` với `finfar`.
+Lúc ghi, chúng tôi đã biết thành phần top-10 trên TREC-COVID: phần lớn chỗ mà MedCPT-CE mất so với bge-reranker-v2-m3 thuộc về bài không trả lời hoặc chưa chấm, không phải bài trả lời một phần.
