@@ -1,0 +1,18 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{SciFact: test claims whose relevant abstract is also relevant to a training claim (shared) or not. Adjusted difference: (shared $-$ not shared) minus the same quantity for models not trained on SciFact.}
+\label{tab:leak}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Gain over BM25 & Shared (160) & Not shared (140) & Adjusted difference \\
+\midrule
+BiLSTM-ESIM (original) & $+$10.7 [6.3, 15.1] & $-$2.8 [$-$8.4, 2.8] & $+$10.1 [4.7, 15.7] \\
+LambdaMART & $+$9.8 [6.2, 13.4] & $+$6.1 [2.8, 9.4] & $+$0.3 [$-$2.9, 3.6] \\
+MedCPT-CE & $+$12.5 [8.1, 16.8] & $+$10.8 [6.5, 15.1] & -- \\
+bge-reranker-v2-m3 & $+$8.1 [4.3, 11.8] & $+$3.8 [0.3, 7.4] & -- \\
+mxbai-rerank-base & $+$7.5 [2.4, 12.6] & $+$0.3 [$-$4.0, 4.6] & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}

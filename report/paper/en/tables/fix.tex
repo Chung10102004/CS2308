@@ -1,0 +1,22 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Fine-tuning MedCPT-CE on 5{,}000 groups, three seeds per arm: change in nDCG@10 from the original model. The three FiQA arms in the middle share the same questions and relevant documents and differ only in the negatives. Grey cells: the training dataset; ``--'': not scored. \sig: $p<0.05$ after Holm over 49 cells. On TREC-CT, about 40 to 50\% of the loss of the three FiQA arms trained on BM25 candidates comes from missing labels (Section~\ref{sec:h2}).}
+\label{tab:fix}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{llrrrrrr|r|rrr}
+\toprule
+Trained on & Negatives (BM25) & BioASQ & TREC-COVID & OHSUMED & TREC-CT & SciFact & NFCorpus & Mean of 6 & SciDocs & NQ & FiQA \\
+\midrule
+BioASQ, questions & ranks 1--100 & \cellcolor{black!8}$+$4.1\sig & $+$6.4 & $-$2.6 & $-$1.9 & $-$0.5 & $+$1.5\sig & $+$1.2 & $-$0.3 & $+$6.2\sig & $+$3.9\sig \\
+BioASQ, keywords & ranks 1--100 & \cellcolor{black!8}$+$4.0\sig & $+$4.7 & $-$5.6\sig & 0.0 & $-$0.3 & $+$1.2\sig & $+$0.7 & $-$0.9 & $+$5.0\sig & $+$2.6\sig \\
+FiQA, questions & ranks 1--100 & $+$1.5 & $+$9.0\sig & $+$0.6 & $-$8.7 & $-$0.7 & $+$1.6\sig & $+$0.6 & $+$1.1 & $+$8.7\sig & \cellcolor{black!8}$+$10.0\sig \\
+\midrule
+FiQA, questions & near: ranks 1--50 & $+$1.1 & $+$9.3\sig & $-$0.9 & $-$15.0\sig & $-$1.0 & $+$1.7\sig & $-$0.8 & -- & -- & -- \\
+FiQA, questions & far: ranks 51--100 & $+$2.3\sig & $+$7.8\sig & $+$2.0 & $-$5.7\sig & $-$1.0 & $+$1.6\sig & $+$1.2 & -- & -- & -- \\
+FiQA, questions & random & $+$0.5 & $-$5.2 & $+$2.2 & $-$0.1 & $-$0.8 & -- & -- & -- & -- & -- \\
+\midrule
+NFCorpus, citations & ranks 1--100 & $+$0.7 & $+$5.8 & $+$0.7 & $+$1.8 & $-$0.6 & \cellcolor{black!8}-- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table*}

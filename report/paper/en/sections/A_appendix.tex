@@ -1,0 +1,148 @@
+\section{Checkpoints used}
+\label{app:ckpt}
+\begin{table}[H]
+\centering\small
+\caption{Checkpoint names on Hugging Face, or model names of the APIs. The medical terms come from the MeSH file \texttt{desc2026}.}
+\label{tab:ckpt}
+\begin{tabular}{ll}
+\toprule
+Name in this paper & Checkpoint \\
+\midrule
+MedCPT-CE & \texttt{ncbi/MedCPT-Cross-Encoder} \\
+MedCPT bi-encoder & \texttt{ncbi/MedCPT-Query-Encoder}, \texttt{ncbi/MedCPT-Article-Encoder} \\
+BERT & \texttt{nboost/pt-bert-base-uncased-msmarco} \\
+BioBERT & \texttt{nboost/pt-biobert-base-msmarco} \\
+ELECTRA & \texttt{cross-encoder/ms-marco-electra-base} \\
+bge-reranker-base, -large, -v2-m3 & \texttt{BAAI/bge-reranker-base}, \texttt{-large}, \texttt{-v2-m3} \\
+mxbai-rerank-base & \texttt{mixedbread-ai/mxbai-rerank-base-v1} \\
+MonoT5-base & \texttt{castorini/monot5-base-msmarco} \\
+Qwen3-4B & \texttt{Qwen/Qwen3-Reranker-4B} \\
+BERT, ours (starting point) & \texttt{google-bert/bert-base-uncased} \\
+PubMedBERT, ours (starting point) & \texttt{microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract} \\
+\quad full-text version (check) & \texttt{microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext} \\
+GPT-6 Luna, Jev (APIs, 11/2026) & \texttt{gpt-6-luna}, \texttt{jev-1.14.0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Tie-breaking rule}
+\label{app:ties}
+Two documents with the same score keep their BM25 order, exactly as in a stable sort. This rule affects Jev most, because the API returns scores rounded to two decimal places: on TREC-COVID, Jev scores 86.1 under this rule, 84.4 under the default order of trec\_eval, and between 80.8 and 88.4 depending on how ties are broken. We therefore do not rank Jev against GPT-6 Luna. For MedCPT-CE on TREC-COVID, this range is 67.9--69.9 and does not change the conclusions.
+
+\section{Training the two models for RQ2}
+\label{app:chain}
+\pp{Recipe} Each seed samples 256,000 triples from the first 600,000 of \texttt{triples.train.small}, leaving out the queries of the held-out set. The model makes one pass, with 64 triples per step, at most 256 tokens, AdamW with learning rate $2\cdot10^{-5}$ and warm-up over 10\% of the steps; we take the last checkpoint. The starting points are \texttt{bert-base-uncased} and the PubMedBERT version trained on PubMed abstracts. On 500 held-out queries, each with one relevant passage among 50 BM25 negatives, MRR@10 (the mean reciprocal rank of the relevant passage within the top 10) is 0.31 for BERT and 0.31 to 0.32 for PubMedBERT, so the two models learned MS MARCO equally well. On the nine datasets, our BERT differs from the public checkpoint by $-$1.7 to 1.6 points. BERT has only two seeds: the third model finished training but was lost before scoring because of a coding error, and we spent the remaining GPU time on the check below.
+
+\input{tables/steps}
+\input{tables/fulltext}
+\pp{Checking the starting point} Table~\ref{tab:fulltext} repeats the two steps with the PubMedBERT version trained on full texts as well, with the same recipe and one seed. SciDocs was not scored because the GPU time ran out. The two PubMedBERT versions are nearly equal: the full-text version is 0.7 points better on the six biomedical datasets (CI $-$0.3 to 1.7). The largest difference is on TREC-CT, 5.3 points. It is not significant (CI $-$2.5 to 13.1), although the score of the full-text version (41.5) is above all three seeds of the abstract version (33.5 to 37.7). One seed does not show how much the score varies between training runs. All CIs and tests of the full-text version in this paper therefore add the variance between the three seeds of the abstract version.
+
+\pp{The first recipe failed} At first, we gave each relevant document seven negatives sampled from the top 50 of BM25, with 55,380 groups. Three models ran out of GPU memory; the three that finished (BERT seed 1, PubMedBERT seeds 0 and 2) reach only 22.2, 37.1 and 41.2 on the six biomedical datasets, below BM25 (49.9) and far below the public BERT checkpoint (56.2). The most likely cause is the data. The top BM25 negatives share many words with the query, so in this data the relevant documents share \emph{fewer} words than the non-relevant ones (61.7\% and 64.9\% of the query words), and the model learned that shared words are not a good sign. The within-query correlation between their scores and word overlap is about 0 (from 0.00 to 0.02, mean of nine datasets), compared with 0.20 for the public checkpoint and 0.14 for MedCPT-CE. In the official triples, relevant documents share 67.2\% and non-relevant ones 46.6\%; the models trained on them have correlations of 0.18 to 0.19 (BERT) and 0.12 to 0.13 (PubMedBERT). These shares are measured on 1,000 queries of the first data and 20,000 official triples. We did not test this explanation separately, because with the official triples the number of non-relevant passages per group also changed, from seven to one. On MS MARCO itself these models still learned: MRR@10 on the held-out set is 0.49 to 0.51, higher than with the later recipe, because the held-out set has exactly the kind of negatives they were trained on.
+
+\section{A BioBERT checkpoint with reversed order}
+\label{app:cased}
+\input{tables/reversal}
+On TREC-CT, the public BioBERT checkpoint (\texttt{nboost}, trained on MS MARCO) scores only 6.7, below a random order (12.8). It is not merely weak but ranks in \emph{reverse}: for 86\% of the TREC-CT patients and 70\% of the SciFact claims, its order correlates negatively with that of the BERT checkpoint from the same group (Table~\ref{tab:reversal}).
+
+We first suspected tokenisation: the vocabulary of BioBERT is case-sensitive, but the checkpoint does not declare it, so the library lower-cases all text. The test rejects this hypothesis. When the case is kept, the score falls on eight of the nine datasets, and the share of reversed queries does not fall on any of them. The fault therefore most likely lies in the checkpoint itself, although we did not find its cause. We keep the default configuration, which is also the better one, in Table~\ref{tab:main}, and do not use this model to answer RQ2.
+
+\section{Sensitivity to numerical precision}
+\label{app:fp}
+The cross-encoders run on GPU in fp16 (16-bit floating point), except mxbai and MonoT5 in fp32. Because the top documents of MedCPT-CE have very close scores, we rerun it and bge-reranker-v2-m3 in fp32 on TREC-COVID (both the questions and the NIST keywords), NQ, FiQA and SciFact. nDCG@10 changes by at most 0.4 points. The size of the saturated group does not change on any dataset (it is still 28 on TREC-COVID), so saturation is not caused by numerical precision. The gaps between the top documents are so small that only 42\% of the TREC-COVID queries keep the same order of the top ten of MedCPT-CE when the precision changes, compared with 86\% for bge-reranker-v2-m3.
+
+\section{Robustness of the keyword result on TREC-COVID}
+\label{app:inputs}
+\input{tables/form}
+\input{tables/inputs}
+On BioASQ, OHSUMED and SciFact, removing question words and function words changes MedCPT-CE by only $-$0.3 to 0.3 points. The NIST keywords have 3.2 words on average, compared with 5.6 for the rule-based version. Table~\ref{tab:inputs} compares MedCPT-CE with each rival when human-written keywords are used. Against BERT and BioBERT, the effect remains significant after correction over every input change, and holds when the two topics with the largest differences are dropped, when unjudged documents are dropped, and when only 50 candidates are reranked. Against bge-reranker-v2-m3 it is weaker: without the two topics the CI contains 0, and $p$ after correction is 0.06 when only the three interventions tried from the start on this dataset are counted. If only 30 candidates are reranked, the effect almost vanishes in both comparisons, so it comes from documents that BM25 ranks low. On NFCorpus, on the 52 titles in the form of a question or a sentence, MedCPT-CE beats bge-reranker-base by 11.2 points and is not significantly worse than bge-reranker-v2-m3 ($-$1.6); this is one more reason not to conclude that it is weak on questions in general.
+
+\pp{The NIST keywords also change the disease name} In 31 of the 50 topics, the NIST keywords drop the new name (such as ``COVID-19'') and use ``coronavirus''. Against BERT, the difference between the two changes is 12.9 points on these 31 topics (CI 5.6 to 20.2) and 7.4 points on the 19 topics that keep the name (CI $-$0.7 to 15.5). Against bge-reranker-v2-m3 the two numbers are 8.1 and 3.8; against mxbai, 7.9 and 5.2. Removing function words and changing the name by rule already gives a difference of 4.3 points against bge-reranker-v2-m3, most of the 6.5 points of the NIST keywords, but only 3.6 of the 10.8 points against BERT. The difference between the two groups of topics is not significant (5.5 points against BERT, CI $-$5.4 to 16.4). The reaction to keywords comes from MedCPT's ranking training: PubMedBERT trained on MS MARCO does not gain with the NIST keywords ($-$2.1 points), and the difference between the two changes is 8.2 points (CI 3.0 to 13.3). The numbers in this paragraph are uncorrected.
+
+\pp{The new disease name is not a clear cause} The PubMed logs used to train MedCPT were collected in 2020--2022, so the model has very likely seen queries about the pandemic. When ``COVID-19'' is replaced by ``coronavirus'', MedCPT-CE does not drop while bge-reranker-v2-m3 loses 2.9 points, and the gap falls from 9.2 to 5.0. Averaged over both query forms, the effects on the two models differ by 4.2 points (uncorrected CI 0.8 to 7.7), which is no longer significant after correction for ten tests (five rivals, two factors; $p=0.16$); against bge-reranker-base, however, the effect is significant (5.8 points, $p=0.015$ after correction). mxbai, the best small model here, does not drop either. There is another reading: 73\% of the candidates contain ``COVID-19'', so matching this word pushes the scores of many documents close to the maximum; when the name is changed, the saturated group falls from 28 to 8.5 documents.
+
+\section{Word overlap on SciFact, by pair of models}
+\label{app:overlap}
+\input{tables/rewrites}
+\input{tables/overlap}
+Table~\ref{tab:overlap} repeats the stratification for several pairs, including three without MedCPT-CE (below the rule). When the difficulty of the claim is held fixed, the correlation for MedCPT-CE almost disappears, so ``low overlap'' cannot be separated from ``hard''. For the three large models, the CI of this correlation does not contain 0.
+
+\pp{Large models are strong on this group too} On SciFact, GPT-6 Luna, Jev and Qwen3-4B also beat bge-reranker-v2-m3 most on claims with low word overlap, and unlike for MedCPT-CE, their trend remains when difficulty is held fixed (Table~\ref{tab:overlap}). MedCPT-CE comes close to these three models with 110 million parameters.
+
+\section{Relevance grades, missing labels and number of candidates}
+\label{app:grades}
+\input{tables/grades}
+\input{tables/labelcheck}
+\input{tables/depth}
+Tables~\ref{tab:labelcheck} and~\ref{tab:depth} give the numbers behind the paragraphs on missing labels and on the number of candidates in Section~\ref{sec:h2}. Table~\ref{tab:grades} measures how well each pair of relevance grades is separated over all 100 candidates. On TREC-COVID, MedCPT-CE ranks a document that answers fully above one that answers in part 61.5\% of the time, 7.5 points less than bge-reranker-v2-m3 and 10.2 points less than mxbai. At separating partial answers from non-answers it is right only 66.9\% of the time, 5.3 points less than mxbai and 7.8 points less than Qwen3-4B. This weakness is not specific to the biomedical model: BERT and bge-reranker-base are equally low or lower. Neither depth nor the number of parameters is enough to explain it, because mxbai also has 12 layers and only 184 million parameters. The measure covers all 100 candidates and cannot replace nDCG@10: GPT-6 Luna is 16.0 points better than MedCPT-CE in nDCG@10, but only 5.2 points better in the first column and not better in the second. Section~\ref{sec:h2} therefore relies on the content of the top ten.
+
+\section{Score saturation}
+\label{app:sat}
+\input{tables/sat}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.5\textwidth]{figures/saturation}
+\caption{How well MedCPT-CE separates its top ten (horizontal axis, median over queries) and its nDCG@10 difference from bge-reranker-v2-m3 on the nine datasets. Vertical bars: 95\% CI.}
+\label{fig:saturation}
+\end{figure}
+Table~\ref{tab:sat} shows that the scores of MedCPT-CE are most saturated on TREC-COVID, then on NQ and FiQA. All three fine-tuning arms in the table reduce the effect. Over the nine datasets, the Spearman correlation between how well the top ten are separated and the difference from bge-reranker-v2-m3 is 0.65 ($p=0.06$; Figure~\ref{fig:saturation}). Replacing ``COVID-19'' by ``coronavirus'' reduces it too (the saturated group falls from 28 to 8.5 documents), yet the score rises by only 1.2 points, so saturation is an accompanying sign and not the direct cause. Two other results point the same way: BioBERT is also saturated on TREC-COVID (20 documents) and still reaches 78.4, and within this dataset, topics with more saturation do not lose more ($\rho=-0.07$).
+
+A more direct test is to replace the order of the model inside the saturated group by another order. On TREC-COVID, the order of MedCPT-CE is 5.5 points better than a random one (from 2.1 to 8.9), so it still carries information, but we do not see that it is better than the BM25 order (0.7 points, CI $-$3.9 to 5.3). With the same number of top documents, BERT, bge-reranker-v2-m3 and mxbai beat BM25 by 4.4, 5.4 and 5.6 points, although the differences between them and MedCPT-CE (3.6 to 4.8 points) are not significant.
+
+\section{All merged pairs}
+\label{app:pairs}
+\input{tables/pairs}
+Table~\ref{tab:pairs} lists every pair we tried. They are 21 pairs from the seven models run on all nine datasets. MedCPT-CE plus bge-reranker-v2-m3 comes first and is significantly better than 19 of the 20 other pairs after correction; the exception is MedCPT-CE plus MonoT5 ($p=0.058$).
+
+\section{Good and bad cases}
+\label{app:cases}
+\input{tables/cases}
+Table~\ref{tab:cases} lists the cases discussed in Section~\ref{sec:cases}.
+
+\pp{No evidence that it infers diseases that are not named} For some TREC-CT records, MedCPT-CE ranks first a trial about a disease that the record does not name (Section~\ref{sec:cases}). To see whether this is where the advantage comes from, we compute for each record the share of relevant trials whose disease is named in the record (116 records; for the other 9, no relevant trial has a disease name that matches MeSH). The margin does not change clearly with this share: the correlation ranges from $-$0.12 to 0.16 against four rivals and is not significant for any of them.
+
+\section{Two classical baselines: LambdaMART and BiLSTM-ESIM}
+\label{app:esim}
+\pp{LambdaMART} The model is trained on NFCorpus and SciFact, with 11 features that include the BM25 score, word overlap and the score of the MedCPT bi-encoder. It reaches 57.6 on the six biomedical datasets. Most of its strength comes from the bi-encoder: without the MedCPT features it loses 6.6 points (from 4.9 to 8.3), and it is only 1.3 points better than the bi-encoder alone, which is not significant. Outside biomedicine it is also worse than BM25 (20.0 against 23.3).
+
+\pp{BiLSTM-ESIM} The model uses only existing BioWordVec word vectors \citep{zhang2019biowordvec} and no pre-trained language model, and is trained on NFCorpus and SciFact with the loss in \eqref{eq:loss}. Besides the \emph{original} variant, an \emph{extended} variant adds two components to test two hypotheses about why the model fails: vectors inferred from context for words missing from BioWordVec (such as ``covid-19''), and a channel that signals whether a word appears on both sides. The third test targets the training sample. The original takes relevant documents from all labels but non-relevant ones only from the BM25 top 100, so when training on NFCorpus the relevant documents share \emph{fewer} words with the query than the non-relevant ones (18.5\% and 44.4\% of the query words), the opposite of what happens at reranking time (57.1\% and 44.4\%). We therefore train two more variants with the same 4,200 groups per pass, one keeping the original sampling and one taking relevant documents only from the top 100, plus a variant like the second but trained on BioASQ (5,000 groups). Each variant has three seeds.
+
+\pp{Architecture} The query (at most 64 tokens) and the document (256 tokens) are represented by fixed 200-dimensional BioWordVec vectors and encoded by a BiLSTM with 200 dimensions per direction, giving $a_i$ and $b_j$. With $e_{ij}=a_i^\top b_j$, each query token is softly aligned to the document:
+\begin{equation}
+\tilde a_i=\sum_j \frac{\exp e_{ij}}{\sum_k \exp e_{ik}}\, b_j ,
+\end{equation}
+and similarly for $\tilde b_j$. The vector $[a;\tilde a;a-\tilde a;a\odot\tilde a]$ is projected to 200 dimensions, passed through a second BiLSTM, mean- and max-pooled, and fed to an MLP that outputs one score. We optimise with Adam (learning rate $4\cdot10^{-4}$) for at most 15 epochs for the extended variant and 8 for the others, with early stopping on the dev set.
+
+\input{tables/lstm}
+The first two hypotheses are not supported (Table~\ref{tab:lstm}): neither the vectors for new words nor the exact-match channel raises the score (the means over three datasets are $-$1.0 and $-$1.7 points, and both CIs contain 0).
+
+\input{tables/lstm_sampling}
+The hypothesis about sampling is supported (Table~\ref{tab:lstm_sampling}). Taking relevant documents only from the top 100 raises the model by 9.5 points on NFCorpus, where the training sample was skewed, and by 6.8 points on TREC-COVID; the other four datasets do not change clearly. The same skew, with relevant documents sharing fewer words than the non-relevant ones, is also present in the failed first training recipe of Appendix~\ref{app:chain}. Even so, a model without pre-training only matches BM25: the best variant, trained on BioASQ, beats BM25 by 1.5 points on the six datasets (CI $-$0.4 to 3.4).
+
+
+\section{Comparison with published numbers}
+\label{app:api}
+\input{tables/api}
+Table~\ref{tab:api} sets our results beside published numbers. On SciFact, MedCPT-CE (79.6) is higher than every row taken from \citet{abdallah2025rerankers} and 0.6 points lower than DecisionRank-8B; on TREC-COVID and NFCorpus, it is lower than the models of 3B parameters and above. These comparisons are only descriptive, because we do not have per-query scores for the published rows.
+
+\section{Reproducing published numbers}
+\label{app:e0}
+\input{tables/e0}
+BM25 matches the numbers of RankGPT \citep{sun2023rankgpt} on TREC-COVID and SciFact (Table~\ref{tab:e0}). On NFCorpus, we obtain 32.2, equal to the number from Pyserini \citep{lin2021pyserini} and ListT5 \citep{yoon2024listt5}, whereas RankGPT reports 30.8. For the five rerankers, 12 of 15 numbers match within $\pm$1 point when the input is ``title. abstract''. The three that deviate are all on TREC-COVID; two of them (bge-reranker-v2-m3 and MonoT5-base) match when only the abstract is given. The MonoT5 rows here use the first version, which cuts the end of the input when a document is long; Table~\ref{tab:main} uses the version with this fixed, so they differ by a few tenths of a point. Input formatting can cause differences of more than 4 points, so it should be stated clearly when numbers are compared across papers.
+
+\input{tables/docfmt}
+\pp{The gap on TREC-COVID is not mainly due to the input format} In this paper, every model reads ``title. abstract''. When only the abstract is given, all six models in Table~\ref{tab:docfmt} drop, by 1.1 to 4.3 points; MedCPT-CE drops by 2.1. It is then 6.9 points behind bge-reranker-v2-m3 instead of 9.2 (a change of 2.2, CI $-$1.6 to 6.0), and 14.6 behind mxbai instead of 13.6. The result matches the prediction written in advance; at that time, the scores of the other five models were known and only that of MedCPT-CE was not. The plan written in advance also covers SciFact and NFCorpus, which had not finished when this paper was written. The abstract-only runs use fp32, do not cut the input at 512 tokens for models that can read more, and use the first version of MonoT5 (Table~\ref{tab:e0}), so the input format is not the only difference.
+
+\section{Document leakage on SciFact}
+\label{app:leak}
+\input{tables/leak}
+Models not trained on SciFact can also gain more on the shared group (mxbai: 7.5 versus 0.3), so the raw difference is not leakage. After subtracting this baseline, BiLSTM still differs by 10.1 points and LambdaMART by almost 0 (Table~\ref{tab:leak}).
+
+\section{Additional labels from SciFact-Open}
+\label{app:labels}
+\input{tables/labels}
+Table~\ref{tab:labels} shows that every reranker gains more than BM25 when labels are added, but for MedCPT-CE and its fine-tuned versions, LambdaMART and BiLSTM the CI of the extra gain still contains 0. The additional labels come from the pool of four systems, so they are still incomplete.
+
+\section{Latency and cost}
+\label{app:cost}
+\input{tables/cost}
+Table~\ref{tab:cost} gives the numbers behind Figure~\ref{fig:pareto}. GPU costs are estimated conversions.

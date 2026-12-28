@@ -1,0 +1,14 @@
+\section{Công trình liên quan}
+\label{sec:related}
+
+\pp{Xếp hạng lại bằng mô hình ngôn ngữ}
+monoBERT \citep{nogueira2019monobert} là một \emph{cross-encoder}: đọc truy vấn và tài liệu cùng lúc rồi cho một điểm. MonoT5 \citep{nogueira2020monot5} đọc xác suất của từ ``true''. RankGPT \citep{sun2023rankgpt}, RankZephyr \citep{pradeep2023rankzephyr}, ListT5 \citep{yoon2024listt5} và Setwise \citep{zhuang2024setwise} để mô hình ngôn ngữ lớn so nhiều tài liệu cùng lúc. Qwen3-Reranker \citep{zhang2025qwen3embedding} chấm từng cặp trên nền mô hình ngôn ngữ. \citet{abdallah2025rerankers} so 22 phương pháp trên cùng danh sách BM25 top-100; bảng của họ là một mốc đối chiếu của chúng tôi.
+
+\pp{Mô hình chuyên miền và mô hình tổng quát}
+SLEDGE-Z \citep{macavaney2020sledgez} cho thấy một mô hình tiền huấn luyện trên văn bản khoa học, học xếp hạng từ phần y khoa của MS MARCO, bộ câu hỏi web có nhãn của Microsoft, là mốc mạnh cho TREC-COVID. Chính bài MedCPT \citep{jin2023medcpt} đã có kết quả trái chiều: hệ thống của họ, gồm cả bộ truy hồi riêng, hơn BM25 kết hợp một cross-encoder nhỏ trên SciFact (76,1 so với 68,8) nhưng kém trên TREC-COVID (70,9 so với 75,7). Các bài gần đây cũng vậy: trên BioASQ, sau khi cùng tinh chỉnh, bge-reranker-v2-m3 vượt MedCPT-CE \citep{ribeiro2026bitua}; trên một bộ về \emph{Dictyostelium}, MedCPT cải thiện nhiều hơn bge-reranker-v2-m3 nhưng kém một reranker tổng quát 3B, và được lợi khi thêm từ đồng nghĩa của gen vào truy vấn \citep{wang2026dictyostelium}. Với embedding, tức vector biểu diễn văn bản, mô hình tổng quát còn vượt mô hình lâm sàng chuyên biệt \citep{excoffier2024generalist}. Những so sánh này cho biết \emph{ai} thắng, nhưng ít khi phân tích \emph{ở truy vấn nào} và \emph{nhờ yếu tố nào}.
+
+\pp{Dạng truy vấn và độ khớp từ}
+\citet{dai2019deeper} thấy BERT xếp hạng tốt hơn với câu tự nhiên so với bản đã bỏ từ chức năng. \citet{padigela2019bert} thấy lợi thế của BERT giảm khi truy vấn dài ra. \citet{penha2022variation} cho thấy các hệ thống nhạy với cách diễn đạt lại truy vấn. Về khớp từ, \citet{formal2022match} cho thấy mô hình nơ-ron khớp từ kém ở ngoài miền huấn luyện và với từ hiếm gặp lúc học; \citet{hagstrom2025lexical} cho thấy reranker yếu đi khi bài đúng ít giống truy vấn về mặt từ; đặc trưng trùng từ mà chúng tôi dùng có cùng ý tưởng với độ đo tách biệt của \citet{hagstrom2025lexical}. \citet{jacob2024drowning} cho thấy đưa thêm ứng viên vào reranker có thể làm kết quả kém đi.
+
+\pp{Nhãn thiếu}
+Nhãn thu thập bằng \emph{pooling}, tức chỉ chấm các tài liệu đứng đầu của những hệ thống tham gia, bỏ sót tài liệu liên quan \citep{zobel1998reliable,buckley2004incomplete} và có thể làm lệch so sánh khi hệ thống mới khác các hệ thống đã tạo pool \citep{buttcher2007reliable}. SciFact-Open \citep{wadden2022scifactopen} bổ sung nhãn chuyên gia cho một tập mệnh đề khác của SciFact, cho phép kiểm ảnh hưởng này.

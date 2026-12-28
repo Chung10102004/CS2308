@@ -1,0 +1,23 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Latency and cost on test queries with at least 90 candidates from the three BEIR datasets. Open models: one T4 GPU, converted at 0.35 USD per hour. APIs: logged cost; latency is the summed time of all calls. p50 and p95: median and 95th percentile.}
+\label{tab:cost}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+System & p50 (s) & p95 (s) & USD/1{,}000 queries & Mean of 3 \\
+\midrule
+BiLSTM-ESIM (original) & 0.06 & 0.06 & 0.01 & 51.3 \\
+MedCPT-CE & 0.64 & 0.77 & 0.06 & 61.2 \\
+bge-reranker-base & 0.73 & 0.80 & 0.07 & 57.3 \\
+mxbai-rerank-base & 1.74 & 2.04 & 0.17 & 63.6 \\
+bge-reranker-large & 2.25 & 2.43 & 0.22 & 60.7 \\
+bge-reranker-v2-m3 & 2.27 & 2.46 & 0.22 & 62.1 \\
+MonoT5-base & 4.32 & 4.64 & 0.42 & 60.7 \\
+Qwen3-4B & 24.02 & 30.00 & 2.37 & 67.3 \\
+Jev & 1.10 & 1.44 & 1.91 & 68.0 \\
+GPT-6 Luna & 31.12 & 44.51 & 6.65 & 67.9 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,19 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Đặc điểm ngữ liệu, tính trên ứng viên BM25 của các truy vấn có cả bài đúng và bài sai trong top-100. Trùng từ: tỷ lệ từ nội dung của truy vấn xuất hiện trong tài liệu. Độ dài là trung bình nhân.}
+\label{tab:corpus}
+\resizebox{\ifdim\width>\columnwidth\columnwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+ & Từ & Từ & \multicolumn{3}{c}{Trùng từ với truy vấn} \\ Bộ & truy vấn & bài đúng & bài đúng & bài sai & chênh \\
+\midrule
+BioASQ & 8{,}0 & 207 & 0{,}65 & 0{,}36 & 0{,}29 \\
+TREC-COVID & 10{,}2 & 237 & 0{,}59 & 0{,}53 & 0{,}06 \\
+OHSUMED & 12{,}9 & 158 & 0{,}34 & 0{,}31 & 0{,}03 \\
+TREC-CT & 117{,}7 & 460 & 0{,}22 & 0{,}23 & $-$0{,}01 \\
+SciFact & 11{,}6 & 213 & 0{,}50 & 0{,}24 & 0{,}26 \\
+NFCorpus & 3{,}2 & 238 & 0{,}54 & 0{,}43 & 0{,}11 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,148 @@
+\section{Các checkpoint đã dùng}
+\label{app:ckpt}
+\begin{table}[H]
+\centering\small
+\caption{Tên checkpoint trên Hugging Face, hoặc tên mô hình của API. Thuật ngữ y khoa lấy từ tệp \texttt{desc2026} của MeSH.}
+\label{tab:ckpt}
+\begin{tabular}{ll}
+\toprule
+Tên trong bài & Checkpoint \\
+\midrule
+MedCPT-CE & \texttt{ncbi/MedCPT-Cross-Encoder} \\
+MedCPT bi-encoder & \texttt{ncbi/MedCPT-Query-Encoder}, \texttt{ncbi/MedCPT-Article-Encoder} \\
+BERT & \texttt{nboost/pt-bert-base-uncased-msmarco} \\
+BioBERT & \texttt{nboost/pt-biobert-base-msmarco} \\
+ELECTRA & \texttt{cross-encoder/ms-marco-electra-base} \\
+bge-reranker-base, -large, -v2-m3 & \texttt{BAAI/bge-reranker-base}, \texttt{-large}, \texttt{-v2-m3} \\
+mxbai-rerank-base & \texttt{mixedbread-ai/mxbai-rerank-base-v1} \\
+MonoT5-base & \texttt{castorini/monot5-base-msmarco} \\
+Qwen3-4B & \texttt{Qwen/Qwen3-Reranker-4B} \\
+BERT, tự huấn luyện (điểm khởi đầu) & \texttt{google-bert/bert-base-uncased} \\
+PubMedBERT, tự huấn luyện (điểm khởi đầu) & \texttt{microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract} \\
+\quad bản toàn văn (phép kiểm) & \texttt{microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext} \\
+GPT-6 Luna, Jev (API, 11/2026) & \texttt{gpt-6-luna}, \texttt{jev-1.14.0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Quy tắc hòa điểm}
+\label{app:ties}
+Hai tài liệu cùng điểm giữ thứ tự BM25, đúng như một phép sắp xếp ổn định. Quy tắc này ảnh hưởng nhiều nhất tới Jev, vì API trả điểm làm tròn hai chữ số thập phân: trên TREC-COVID, điểm của Jev là 86,1 theo quy tắc này, 84,4 theo thứ tự mặc định của trec\_eval, và nằm trong khoảng 80,8--88,4 tùy cách phá hòa. Vì vậy chúng tôi không xếp hạng Jev với GPT-6 Luna. Với MedCPT-CE trên TREC-COVID, khoảng này là 67,9--69,9 và không làm đổi kết luận.
+
+\section{Huấn luyện hai mô hình cho RQ2}
+\label{app:chain}
+\pp{Quy trình} Mỗi seed rút 256.000 bộ ba từ 600.000 bộ ba đầu tiên của \texttt{triples.train.small}, bỏ các truy vấn trong tập giữ lại. Mô hình học một lượt, 64 bộ ba mỗi bước, tối đa 256 token, AdamW với tốc độ học $2\cdot10^{-5}$ và 10\% số bước khởi động; chúng tôi lấy checkpoint cuối. Điểm khởi đầu là \texttt{bert-base-uncased} và bản PubMedBERT học từ tóm tắt PubMed. Trên 500 truy vấn giữ lại, mỗi truy vấn có một bài đúng giữa 50 bài sai của BM25, MRR@10 (trung bình nghịch đảo thứ hạng của bài đúng trong 10 bài đầu) là 0,31 cho BERT và từ 0,31 đến 0,32 cho PubMedBERT, nên hai mô hình học MS MARCO tốt như nhau. Trên chín bộ, BERT tự huấn luyện lệch checkpoint công khai từ $-$1,7 đến 1,6 điểm. BERT chỉ có hai seed: mô hình thứ ba học xong nhưng mất trước khi chấm vì một lỗi mã, và chúng tôi dành thời gian GPU còn lại cho phép kiểm dưới đây.
+
+\input{tables/steps}
+\input{tables/fulltext}
+\pp{Kiểm điểm khởi đầu} Bảng~\ref{tab:fulltext} lặp lại hai bước với bản PubMedBERT học cả toàn văn, cùng quy trình, một seed. SciDocs chưa được chấm vì hết thời gian GPU. Hai bản PubMedBERT gần như bằng nhau: bản toàn văn hơn 0,7 điểm trên sáu bộ y sinh (KTC $-$0,3 đến 1,7). Chênh lệch lớn nhất ở TREC-CT, 5,3 điểm. Nó không có ý nghĩa (KTC $-$2,5 đến 13,1), dù điểm của bản toàn văn (41,5) cao hơn cả ba seed của bản tóm tắt (33,5 đến 37,7). Một seed không cho biết điểm dao động bao nhiêu giữa các lần huấn luyện. Vì vậy, mọi KTC và phép thử của bản toàn văn trong bài cộng thêm phương sai giữa ba seed của bản tóm tắt.
+
+\pp{Quy trình đầu tiên đã hỏng} Lần đầu, chúng tôi cho mỗi bài đúng bảy bài sai rút từ 50 bài đứng đầu BM25, với 55.380 nhóm. Ba mô hình hết bộ nhớ GPU giữa chừng; ba mô hình chạy xong (BERT seed 1, PubMedBERT seed 0 và 2) chỉ đạt 22,2, 37,1 và 41,2 trên sáu bộ y sinh, thua cả BM25 (49,9) và kém xa checkpoint BERT công khai (56,2). Nguyên nhân khả dĩ nhất là dữ liệu. Bài sai đứng đầu BM25 trùng rất nhiều từ với truy vấn, nên trong dữ liệu này bài đúng lại trùng \emph{ít} hơn bài sai (61,7\% và 64,9\% số từ của truy vấn), và mô hình học được rằng trùng từ không phải là dấu hiệu tốt. Tương quan trong từng truy vấn giữa điểm của chúng và mức trùng từ là khoảng 0 (từ 0,00 đến 0,02, trung bình chín bộ), so với 0,20 của checkpoint công khai và 0,14 của MedCPT-CE. Trong bộ ba chính thức, bài đúng trùng 67,2\% và bài sai 46,6\%; các mô hình học từ chúng có tương quan 0,18 đến 0,19 (BERT) và 0,12 đến 0,13 (PubMedBERT). Các tỷ lệ này đo trên 1.000 truy vấn của dữ liệu đầu và 20.000 bộ ba chính thức. Chúng tôi chưa kiểm riêng cách giải thích này, vì khi đổi sang bộ ba chính thức, số bài sai mỗi nhóm cũng đổi từ bảy còn một. Trên chính MS MARCO, các mô hình này vẫn học được: MRR@10 trên tập giữ lại là 0,49 đến 0,51, cao hơn quy trình sau, vì tập giữ lại có đúng loại bài sai mà chúng đã học.
+
+\section{Checkpoint BioBERT xếp ngược}
+\label{app:cased}
+\input{tables/reversal}
+Trên TREC-CT, checkpoint công khai BioBERT (\texttt{nboost}, học từ MS MARCO) chỉ đạt 6,7 điểm, thấp hơn một thứ tự ngẫu nhiên (12,8). Nó không chỉ yếu mà còn xếp \emph{ngược}: ở 86\% bệnh nhân của TREC-CT và 70\% mệnh đề của SciFact, thứ tự của nó tương quan âm với thứ tự của checkpoint BERT cùng nhóm (Bảng~\ref{tab:reversal}).
+
+Chúng tôi từng nghi nguyên nhân là cách tách từ: bộ từ vựng của BioBERT phân biệt chữ hoa, nhưng checkpoint không khai báo điều đó, nên thư viện đổi mọi chữ sang chữ thường. Phép kiểm bác bỏ giả thuyết này. Khi giữ chữ hoa, điểm giảm ở tám trong chín bộ, và tỷ lệ xếp ngược không giảm ở bộ nào. Lỗi vì vậy nhiều khả năng nằm ở bản thân checkpoint, dù chúng tôi không tìm ra nguyên nhân. Chúng tôi giữ cấu hình mặc định, cũng là cấu hình tốt hơn, trong Bảng~\ref{tab:main}, và không dùng mô hình này để trả lời RQ2.
+
+\section{Độ nhạy với độ chính xác số}
+\label{app:fp}
+Các cross-encoder chạy trên GPU ở fp16 (số thực 16 bit), trừ mxbai và MonoT5 ở fp32. Vì các bài đầu của MedCPT-CE có điểm rất sát nhau, chúng tôi chạy lại nó và bge-reranker-v2-m3 ở fp32 trên TREC-COVID (cả câu hỏi và từ khóa của NIST), NQ, FiQA và SciFact. Chênh lệch nDCG@10 không quá 0,4 điểm. Kích thước nhóm bão hòa không đổi ở mọi bộ (vẫn là 28 bài trên TREC-COVID), nên hiện tượng bão hòa không phải do độ chính xác số. Khoảng cách giữa các bài đầu nhỏ đến mức chỉ 42\% truy vấn TREC-COVID giữ nguyên thứ tự mười bài đầu của MedCPT-CE khi đổi độ chính xác, so với 86\% ở bge-reranker-v2-m3.
+
+\section{Độ vững của kết quả từ khóa trên TREC-COVID}
+\label{app:inputs}
+\input{tables/form}
+\input{tables/inputs}
+Trên BioASQ, OHSUMED và SciFact, bỏ từ để hỏi và từ chức năng chỉ làm MedCPT-CE thay đổi từ $-$0,3 đến 0,3 điểm. Từ khóa của NIST dài trung bình 3,2 từ, so với 5,6 từ của bản rút bằng luật. Bảng~\ref{tab:inputs} so MedCPT-CE với từng đối thủ khi dùng từ khóa do người viết. So với BERT và BioBERT, hiệu ứng còn ý nghĩa sau hiệu chỉnh cho mọi phép đổi đầu vào, và đứng vững khi bỏ hai chủ đề có hiệu lớn nhất, bỏ bài chưa chấm, hay chỉ xếp lại 50 ứng viên. So với bge-reranker-v2-m3, nó yếu hơn: bỏ hai chủ đề thì KTC chứa 0, và $p$ sau hiệu chỉnh là 0,06 nếu chỉ tính ba can thiệp đã thử từ đầu trên bộ này. Nếu chỉ xếp lại 30 ứng viên, hiệu ứng gần như mất ở cả hai so sánh, tức nó đến từ những bài mà BM25 xếp thấp. Trên NFCorpus, ở 52 tiêu đề có dạng câu hỏi hoặc câu, MedCPT-CE hơn bge-reranker-base 11,2 điểm và không kém bge-reranker-v2-m3 một cách có ý nghĩa ($-$1,6); đây là một lý do nữa để không kết luận rằng nó yếu với câu hỏi nói chung.
+
+\pp{Từ khóa của NIST cũng đổi tên bệnh} Ở 31 trong 50 chủ đề, từ khóa của NIST bỏ tên mới (như ``COVID-19'') và dùng ``coronavirus''. So với BERT, hiệu của hai mức đổi là 12,9 điểm ở 31 chủ đề này (KTC 5,6 đến 20,2) và 7,4 điểm ở 19 chủ đề giữ tên (KTC $-$0,7 đến 15,5). So với bge-reranker-v2-m3, hai số này là 8,1 và 3,8; so với mxbai, 7,9 và 5,2. Chỉ bỏ từ chức năng và đổi tên bằng luật cũng đã cho hiệu 4,3 điểm so với bge-reranker-v2-m3, tức phần lớn trong 6,5 điểm của từ khóa NIST, nhưng chỉ 3,6 trong 10,8 điểm so với BERT. Chênh lệch giữa hai nhóm chủ đề chưa có ý nghĩa (so với BERT là 5,5 điểm, KTC $-$5,4 đến 16,4). Phản ứng với từ khóa đến từ khâu huấn luyện xếp hạng của MedCPT: PubMedBERT học MS MARCO không tăng với từ khóa của NIST ($-$2,1 điểm), và hiệu của hai mức đổi là 8,2 điểm (KTC 3,0 đến 13,3). Các số trong đoạn này chưa hiệu chỉnh.
+
+\pp{Tên bệnh mới không phải nguyên nhân rõ ràng} Log PubMed dùng để huấn luyện MedCPT được thu trong 2020--2022, nên mô hình nhiều khả năng đã gặp truy vấn về đại dịch. Khi thay ``COVID-19'' bằng ``coronavirus'', MedCPT-CE không giảm còn bge-reranker-v2-m3 mất 2,9 điểm, và khoảng cách từ 9,2 còn 5,0. Tính trung bình cả hai dạng câu, tác động lên hai mô hình khác nhau 4,2 điểm (KTC chưa hiệu chỉnh 0,8 đến 7,7), không còn có ý nghĩa sau hiệu chỉnh cho mười phép thử (năm đối thủ, hai yếu tố; $p=0{,}16$); so với bge-reranker-base, tác động này lại có ý nghĩa (5,8 điểm, $p=0{,}015$ sau hiệu chỉnh). mxbai, mô hình nhỏ tốt nhất ở đây, cũng không giảm. Có một cách hiểu khác: 73\% ứng viên chứa ``COVID-19'', nên khớp được từ này đẩy điểm của nhiều bài lên sát đỉnh; khi đổi tên, nhóm bão hòa giảm từ 28 còn 8,5 bài.
+
+\section{Trùng từ trên SciFact, theo từng cặp mô hình}
+\label{app:overlap}
+\input{tables/rewrites}
+\input{tables/overlap}
+Bảng~\ref{tab:overlap} lặp lại phép phân tầng cho nhiều cặp, gồm ba cặp không có MedCPT-CE (dưới vạch). Khi giữ cố định độ khó của mệnh đề, tương quan của MedCPT-CE gần như biến mất, nên không tách được ``ít trùng từ'' khỏi ``khó''. Với ba mô hình lớn, KTC của tương quan này không chứa 0.
+
+\pp{Mô hình lớn cũng mạnh ở nhóm này} Trên SciFact, GPT-6 Luna, Jev và Qwen3-4B cũng hơn bge-reranker-v2-m3 nhiều nhất ở mệnh đề ít trùng từ, và khác với MedCPT-CE, xu hướng của chúng còn giữ khi cố định độ khó (Bảng~\ref{tab:overlap}). MedCPT-CE đạt mức gần bằng ba mô hình này với 110 triệu tham số.
+
+\section{Mức liên quan, nhãn thiếu và số ứng viên}
+\label{app:grades}
+\input{tables/grades}
+\input{tables/labelcheck}
+\input{tables/depth}
+Bảng~\ref{tab:labelcheck} và~\ref{tab:depth} là số liệu cho hai đoạn về nhãn thiếu và về số ứng viên ở mục~\ref{sec:h2}. Bảng~\ref{tab:grades} đo khả năng tách từng cặp mức liên quan trên cả 100 ứng viên. Trên TREC-COVID, MedCPT-CE xếp bài trả lời trọn vẹn trên bài trả lời một phần đúng 61,5\% số lần, kém bge-reranker-v2-m3 7,5 điểm và kém mxbai 10,2 điểm. Ở việc tách bài trả lời một phần khỏi bài không trả lời, nó chỉ đúng 66,9\% số lần, kém mxbai 5,3 điểm và kém Qwen3-4B 7,8 điểm. Điểm yếu này không riêng của mô hình y sinh: BERT và bge-reranker-base cũng thấp như vậy hoặc thấp hơn. Độ sâu và số tham số đều không đủ để giải thích, vì mxbai cũng có 12 lớp và chỉ 184 triệu tham số. Thước đo này tính trên cả 100 ứng viên nên không thay được cho nDCG@10: GPT-6 Luna hơn MedCPT-CE 16,0 điểm nDCG@10 nhưng chỉ hơn 5,2 điểm ở cột thứ nhất và không hơn ở cột thứ hai. Vì vậy, mục~\ref{sec:h2} dựa vào thành phần của mười bài đầu.
+
+\section{Mức bão hòa điểm}
+\label{app:sat}
+\input{tables/sat}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.5\textwidth]{figures/saturation}
+\caption{Mức MedCPT-CE tách mười bài đầu (trục ngang, trung vị theo truy vấn) và chênh lệch nDCG@10 của nó với bge-reranker-v2-m3 trên chín bộ. Vạch đứng: KTC 95\%.}
+\label{fig:saturation}
+\end{figure}
+Bảng~\ref{tab:sat} cho thấy điểm của MedCPT-CE bão hòa rõ nhất trên TREC-COVID, rồi tới NQ và FiQA. Cả ba nhánh tinh chỉnh trong bảng đều giảm hiện tượng này. Trên chín bộ, tương quan Spearman giữa mức tách mười bài đầu và chênh lệch với bge-reranker-v2-m3 là 0,65 ($p=0{,}06$; Hình~\ref{fig:saturation}). Đổi ``COVID-19'' thành ``coronavirus'' cũng giảm nó (nhóm bão hòa từ 28 còn 8,5 bài) mà điểm chỉ tăng 1,2, nên bão hòa là dấu hiệu đi kèm chứ không phải nguyên nhân trực tiếp. Hai kết quả khác cũng cho thấy vậy: BioBERT bão hòa trên TREC-COVID (20 bài) mà vẫn đạt 78,4, và trong bộ này, chủ đề bị bão hòa nhiều hơn không thua nhiều hơn ($\rho=-0{,}07$).
+
+Một phép kiểm trực tiếp hơn là thay thứ tự của mô hình trong nhóm bão hòa bằng thứ tự khác. Trên TREC-COVID, thứ tự của MedCPT-CE hơn thứ tự ngẫu nhiên 5,5 điểm (từ 2,1 đến 8,9), nên nó vẫn mang thông tin, nhưng chúng tôi không thấy nó hơn thứ tự BM25 (0,7 điểm, KTC $-$3,9 đến 5,3). Với cùng số bài đầu, BERT, bge-reranker-v2-m3 và mxbai hơn BM25 4,4, 5,4 và 5,6 điểm, dù hiệu giữa chúng và MedCPT-CE (3,6 đến 4,8 điểm) chưa có ý nghĩa.
+
+\section{Mọi cặp gộp}
+\label{app:pairs}
+\input{tables/pairs}
+Bảng~\ref{tab:pairs} liệt kê mọi cặp đã thử. Chúng gồm 21 cặp từ bảy mô hình được chạy trên cả chín bộ. MedCPT-CE cộng bge-reranker-v2-m3 đứng đầu và hơn 19 trong 20 cặp còn lại một cách có ý nghĩa sau hiệu chỉnh; ngoại lệ là MedCPT-CE cộng MonoT5 ($p=0{,}058$).
+
+\section{Ca tốt và ca kém}
+\label{app:cases}
+\input{tables/cases}
+Bảng~\ref{tab:cases} liệt kê các ca được bàn ở mục~\ref{sec:cases}.
+
+\pp{Không thấy bằng chứng rằng nó đoán ra bệnh không được nêu tên} Ở vài hồ sơ TREC-CT, MedCPT-CE xếp đầu thử nghiệm về một bệnh mà hồ sơ không nêu tên (mục~\ref{sec:cases}). Để biết đây có phải là nguồn của lợi thế không, chúng tôi tính ở mỗi hồ sơ tỷ lệ thử nghiệm đúng có tên bệnh xuất hiện trong hồ sơ (116 hồ sơ; ở 9 hồ sơ còn lại, không thử nghiệm đúng nào có tên bệnh khớp được với MeSH). Khoảng cách không thay đổi rõ theo tỷ lệ này: tương quan từ $-$0,12 đến 0,16 với bốn đối thủ, không có ý nghĩa ở cặp nào.
+
+\section{Hai mốc so sánh cổ điển: LambdaMART và BiLSTM-ESIM}
+\label{app:esim}
+\pp{LambdaMART} Mô hình học trên NFCorpus và SciFact, với 11 đặc trưng gồm điểm BM25, độ trùng từ và điểm của MedCPT bi-encoder. Nó đạt 57,6 trên sáu bộ y sinh. Phần lớn sức mạnh đến từ bi-encoder: bỏ các đặc trưng MedCPT, nó mất 6,6 điểm (từ 4,9 đến 8,3), và nó chỉ hơn bi-encoder dùng riêng 1,3 điểm, không có ý nghĩa. Ngoài y sinh, nó cũng kém BM25 (20,0 so với 23,3).
+
+\pp{BiLSTM-ESIM} Mô hình chỉ dùng vector từ BioWordVec có sẵn \citep{zhang2019biowordvec}, không dùng mô hình ngôn ngữ tiền huấn luyện, và học trên NFCorpus và SciFact với hàm mất mát \eqref{eq:loss}. Ngoài \emph{bản gốc}, \emph{bản mở rộng} thêm hai thành phần để kiểm hai giả thuyết về thất bại của mô hình: vector suy ra từ ngữ cảnh cho các từ không có trong BioWordVec (như ``covid-19''), và một kênh báo một từ có xuất hiện ở cả hai phía hay không. Phép thử thứ ba nhắm vào cách lấy mẫu. Bản gốc lấy bài đúng từ toàn bộ nhãn nhưng chỉ lấy bài sai trong BM25 top-100, nên khi học trên NFCorpus, bài đúng lại \emph{ít} trùng từ với truy vấn hơn bài sai (18,5\% và 44,4\% từ của truy vấn), ngược với lúc xếp hạng lại (57,1\% và 44,4\%). Chúng tôi vì vậy huấn luyện lại hai bản với cùng 4.200 nhóm mỗi lượt, một bản giữ cách lấy mẫu gốc và một bản chỉ lấy bài đúng trong top-100, cộng một bản như bản thứ hai nhưng học từ BioASQ (5.000 nhóm). Mỗi bản có ba seed.
+
+\pp{Kiến trúc} Truy vấn (tối đa 64 token) và tài liệu (256 token) được biểu diễn bằng vector BioWordVec 200 chiều cố định và mã hóa bằng một BiLSTM 200 chiều mỗi hướng, cho $a_i$ và $b_j$. Với $e_{ij}=a_i^\top b_j$, mỗi token truy vấn được căn chỉnh mềm sang tài liệu:
+\begin{equation}
+\tilde a_i=\sum_j \frac{\exp e_{ij}}{\sum_k \exp e_{ik}}\, b_j ,
+\end{equation}
+và tương tự cho $\tilde b_j$. Vector $[a;\tilde a;a-\tilde a;a\odot\tilde a]$ được chiếu về 200 chiều, qua BiLSTM thứ hai, gộp trung bình và cực đại, rồi qua MLP ra một điểm. Tối ưu bằng Adam (tốc độ học $4\cdot10^{-4}$), tối đa 15 epoch với bản mở rộng và 8 epoch với các bản khác, dừng sớm theo tập dev.
+
+\input{tables/lstm}
+Hai giả thuyết đầu không được ủng hộ (Bảng~\ref{tab:lstm}): cả vector cho từ mới lẫn kênh khớp từ đều không làm điểm tăng (trung bình ba bộ là $-$1,0 và $-$1,7 điểm, KTC đều chứa 0).
+
+\input{tables/lstm_sampling}
+Giả thuyết về cách lấy mẫu thì được ủng hộ (Bảng~\ref{tab:lstm_sampling}). Chỉ lấy bài đúng trong top-100 làm mô hình tăng 9,5 điểm trên NFCorpus, nơi mẫu huấn luyện bị lệch, và 6,8 điểm trên TREC-COVID; bốn bộ còn lại không đổi rõ. Kiểu lệch này, bài đúng trùng từ ít hơn bài sai, cũng có trong quy trình huấn luyện đầu tiên đã hỏng ở Phụ lục~\ref{app:chain}. Dù vậy, một mô hình không có tiền huấn luyện vẫn chỉ ngang BM25: bản tốt nhất, học từ BioASQ, hơn BM25 1,5 điểm trên sáu bộ (KTC $-$0,4 đến 3,4).
+
+
+\section{Đối chiếu với số công bố}
+\label{app:api}
+\input{tables/api}
+Bảng~\ref{tab:api} đặt kết quả của chúng tôi cạnh số công bố. Trên SciFact, MedCPT-CE (79,6) cao hơn mọi dòng lấy từ \citet{abdallah2025rerankers} và thấp hơn DecisionRank-8B 0,6 điểm; trên TREC-COVID và NFCorpus, nó thấp hơn các mô hình 3B trở lên. Các so sánh này chỉ là mô tả, vì chúng tôi không có điểm từng truy vấn của các dòng công bố.
+
+\section{Tái lập số công bố}
+\label{app:e0}
+\input{tables/e0}
+BM25 khớp số của RankGPT \citep{sun2023rankgpt} trên TREC-COVID và SciFact (Bảng~\ref{tab:e0}). Trên NFCorpus, chúng tôi được 32,2, bằng số của Pyserini \citep{lin2021pyserini} và ListT5 \citep{yoon2024listt5}, trong khi RankGPT ghi 30,8. Với năm reranker, 12 trong 15 số khớp trong $\pm$1 điểm khi nhập ``tiêu đề. abstract''. Ba số lệch đều ở TREC-COVID; hai trong ba số đó (bge-reranker-v2-m3 và MonoT5-base) khớp khi chỉ nhập abstract. Dòng MonoT5 ở đây dùng bản đầu, cắt cuối chuỗi khi tài liệu dài; Bảng~\ref{tab:main} dùng bản đã sửa cách cắt, nên lệch vài phần mười điểm. Cách nhập văn bản có thể tạo chênh lệch hơn 4 điểm, nên cần nêu rõ khi so số giữa các bài.
+
+\input{tables/docfmt}
+\pp{Khoảng cách trên TREC-COVID không chủ yếu do cách nhập} Trong bài, mọi mô hình đọc ``tiêu đề. abstract''. Khi chỉ nhập abstract, cả sáu mô hình ở Bảng~\ref{tab:docfmt} đều giảm, từ 1,1 đến 4,3 điểm; MedCPT-CE giảm 2,1. Nó còn kém bge-reranker-v2-m3 6,9 điểm thay vì 9,2 (hiệu 2,2, KTC $-$1,6 đến 6,0), và kém mxbai 14,6 thay vì 13,6. Kết quả khớp với dự đoán ghi trước; lúc ghi, số của năm mô hình kia đã có, chỉ còn thiếu số của MedCPT-CE. Kế hoạch ghi trước gồm cả SciFact và NFCorpus; hai bộ này chưa chấm xong khi viết bài. Các lần chạy chỉ nhập abstract dùng fp32, không cắt ở 512 token với những mô hình đọc được dài hơn, và dùng bản MonoT5 đầu (Bảng~\ref{tab:e0}), nên cách nhập không phải khác biệt duy nhất.
+
+\section{Rò rỉ tài liệu trên SciFact}
+\label{app:leak}
+\input{tables/leak}
+Mô hình không học trên SciFact cũng có thể tăng nhiều hơn ở nhóm trùng (mxbai: 7,5 so với 0,3), nên chênh lệch thô không phải là rò rỉ. Sau khi trừ mức nền này, BiLSTM còn chênh 10,1 điểm và LambdaMART gần 0 (Bảng~\ref{tab:leak}).
+
+\section{Nhãn bổ sung của SciFact-Open}
+\label{app:labels}
+\input{tables/labels}
+Bảng~\ref{tab:labels} cho thấy mọi reranker tăng nhiều hơn BM25 khi thêm nhãn, nhưng với MedCPT-CE và các bản tinh chỉnh của nó, LambdaMART và BiLSTM, KTC của phần tăng thêm còn chứa 0. Nhãn bổ sung lấy từ pool của bốn hệ thống nên vẫn chưa đầy đủ.
+
+\section{Độ trễ và chi phí}
+\label{app:cost}
+\input{tables/cost}
+Bảng~\ref{tab:cost} là số liệu của Hình~\ref{fig:pareto}. Chi phí GPU là quy đổi ước lượng.

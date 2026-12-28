@@ -1,0 +1,23 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{SciFact: chênh nDCG@10 của từng cặp trên một phần ba mệnh đề ít trùng từ nhất và nhiều trùng nhất với bài đúng ($n=279$). $\rho$: tương quan Spearman giữa mức trùng và chênh lệch; $\rho$ riêng phần giữ cố định điểm trung bình của cặp, tức độ khó. \sig: $p<0{,}05$ sau hiệu chỉnh Holm trên 11 cặp, gồm cả cặp không in.}
+\label{tab:overlap}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Cặp & Ít trùng & Nhiều trùng & $\rho$ & $\rho$ riêng phần [KTC 95\%] \\
+\midrule
+MedCPT-CE $-$ bge-v2-m3 & $+$14{,}5 & $+$0{,}7 & $-$0{,}28\sig & $-$0{,}09 [$-$0{,}20; 0{,}02] \\
+MedCPT-CE $-$ bge-base & $+$14{,}6 & $+$2{,}2 & $-$0{,}29\sig & $-$0{,}04 [$-$0{,}15; 0{,}06] \\
+MedCPT-CE $-$ mxbai & $+$11{,}6 & $+$4{,}8 & $-$0{,}15\sig & $+$0{,}06 [$-$0{,}05; 0{,}17] \\
+MedCPT-CE $-$ GPT-6 Luna & $-$3{,}4 & $+$2{,}1 & $+$0{,}14\sig & $+$0{,}10 [$-$0{,}01; 0{,}24] \\
+MedCPT-CE $-$ Qwen3-4B & $-$1{,}4 & $+$1{,}9 & $+$0{,}02 & $+$0{,}03 [$-$0{,}08; 0{,}14] \\
+MedCPT-CE $-$ BERT & $+$16{,}1 & $+$2{,}3 & $-$0{,}28\sig & $-$0{,}05 [$-$0{,}16; 0{,}05] \\
+\midrule
+GPT-6 Luna $-$ bge-v2-m3 & $+$17{,}9 & $-$1{,}5 & $-$0{,}34\sig & $-$0{,}16 [$-$0{,}27; $-$0{,}05] \\
+Jev $-$ bge-v2-m3 & $+$16{,}1 & $+$0{,}6 & $-$0{,}33\sig & $-$0{,}13 [$-$0{,}23; $-$0{,}03] \\
+Qwen3-4B $-$ bge-v2-m3 & $+$15{,}9 & $-$1{,}3 & $-$0{,}37\sig & $-$0{,}21 [$-$0{,}30; $-$0{,}12] \\
+\bottomrule
+\end{tabular}}
+\end{table}

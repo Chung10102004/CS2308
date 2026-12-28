@@ -1,0 +1,23 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Đổi điểm khởi đầu của PubMedBERT: nDCG@10 của bản học cả toàn văn (một seed), và hai bước của Bảng~\ref{tab:decompose} tính với bản học tóm tắt hoặc bản toàn văn. \sig: $p<0{,}05$ sau hiệu chỉnh Holm, trên 27 ô của Bảng~\ref{tab:decompose} (bản tóm tắt) hoặc 16 ô ở đây (bản toàn văn). Vì bản toàn văn chỉ có một seed, phép thử của nó cộng thêm phương sai giữa ba seed của bản tóm tắt.}
+\label{tab:fulltext}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+ & nDCG@10, & \multicolumn{2}{c}{Bước 1} & \multicolumn{2}{c}{Bước 2} \\ Bộ & toàn văn & tóm tắt & toàn văn & tóm tắt & toàn văn \\
+\midrule
+BioASQ & 80{,}3 & $+$3{,}1\sig & $+$3{,}3\sig & $-$1{,}8 & $-$1{,}9\sig \\
+TREC-COVID & 79{,}0 & $+$6{,}2\sig & $+$6{,}8 & $-$9{,}0\sig & $-$9{,}6\sig \\
+OHSUMED & 51{,}7 & $+$7{,}8 & $+$7{,}4 & $+$3{,}0 & $+$3{,}5 \\
+TREC-CT & 41{,}5 & $-$2{,}7 & $+$2{,}6 & $+$7{,}4 & $+$2{,}1 \\
+SciFact & 73{,}2 & $+$3{,}0 & $+$1{,}8 & $+$5{,}3\sig & $+$6{,}4\sig \\
+NFCorpus & 35{,}6 & $+$1{,}7\sig & $+$1{,}5 & $-$1{,}1 & $-$0{,}9 \\
+TB y sinh & 60{,}2 & $+$3{,}2 & $+$3{,}9 & $+$0{,}6 & $-$0{,}1 \\
+\midrule
+NQ & 44{,}2 & $-$2{,}7 & $-$3{,}5 & $-$12{,}9\sig & $-$12{,}2\sig \\
+FiQA & 35{,}0 & $-$2{,}4 & $-$1{,}3 & $-$5{,}6\sig & $-$6{,}7\sig \\
+\bottomrule
+\end{tabular}}
+\end{table}

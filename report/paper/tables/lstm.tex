@@ -1,0 +1,19 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{BiLSTM-ESIM, ba seed mỗi bản. Trên: nDCG@10. Dưới: tác động [KTC 95\%] của từng thành phần, đo bằng cách bỏ nó khỏi bản mở rộng (bản gốc cộng cả hai thành phần).}
+\label{tab:lstm}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+BiLSTM-ESIM & TREC-COVID & SciFact & NFCorpus \\
+\midrule
+BM25 & 59{,}5 & 67{,}9 & 32{,}2 \\
+Bản gốc & 55{,}1 & 72{,}3 & 26{,}4 \\
+Bản mở rộng & 56{,}3 & 70{,}2 & 26{,}7 \\
+\midrule
+Vector cho từ mới & $-$0{,}2 [$-$6{,}5; 6{,}2] & $-$2{,}6 [$-$6{,}9; 1{,}7] & $-$0{,}2 [$-$4{,}2; 3{,}8] \\
+Kênh khớp từ & $-$1{,}3 [$-$7{,}7; 5{,}1] & $-$3{,}3 [$-$6{,}8; 0{,}1] & $-$0{,}3 [$-$4{,}2; 3{,}6] \\
+\bottomrule
+\end{tabular}}
+\end{table}

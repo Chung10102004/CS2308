@@ -1,0 +1,23 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Các phép so chính dưới ba cách xử lý nhãn: hiệu nDCG@10. \emph{Chuẩn}: như trong bài. \emph{Đã chấm}: bỏ mọi bài chưa ai chấm khỏi danh sách. \emph{+gộp}: ngoài ra còn coi mức nhãn 1 ngang mức 2. $\dagger$: KTC 95\% (chưa hiệu chỉnh) không chứa 0. Trung bình sáu bộ chỉ đổi TREC-COVID và TREC-CT.}
+\label{tab:labelcheck}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{TREC-COVID} & \multicolumn{3}{c}{TREC-CT} & \multicolumn{3}{c}{TB sáu bộ y sinh} \\ Phép so & chuẩn & đã chấm & +gộp & chuẩn & đã chấm & +gộp & chuẩn & đã chấm & +gộp \\
+\midrule
+MedCPT-CE trừ BERT & $-$3{,}3 & $-$2{,}4 & $-$2{,}2 & $+$3{,}6$^\dagger$ & $+$4{,}0$^\dagger$ & $+$2{,}8$^\dagger$ & $+$4{,}0$^\dagger$ & $+$4{,}2$^\dagger$ & $+$4{,}0$^\dagger$ \\
+MedCPT-CE trừ bge-base & $+$0{,}8 & $+$0{,}7 & $+$2{,}0 & $+$16{,}2$^\dagger$ & $+$10{,}1$^\dagger$ & $+$10{,}8$^\dagger$ & $+$8{,}5$^\dagger$ & $+$7{,}5$^\dagger$ & $+$7{,}8$^\dagger$ \\
+MedCPT-CE trừ bge-v2-m3 & $-$9{,}2$^\dagger$ & $-$6{,}7$^\dagger$ & $-$4{,}0 & $+$6{,}0$^\dagger$ & $+$4{,}3$^\dagger$ & $+$4{,}1$^\dagger$ & $+$1{,}1 & $+$1{,}3 & $+$1{,}7$^\dagger$ \\
+MedCPT-CE trừ mxbai & $-$13{,}6$^\dagger$ & $-$11{,}0$^\dagger$ & $-$9{,}1$^\dagger$ & $+$18{,}9$^\dagger$ & $+$10{,}1$^\dagger$ & $+$10{,}8$^\dagger$ & $+$5{,}9$^\dagger$ & $+$4{,}9$^\dagger$ & $+$5{,}3$^\dagger$ \\
+\midrule
+Bước 1: tiền huấn luyện & $+$6{,}2$^\dagger$ & $+$5{,}3$^\dagger$ & $+$2{,}7 & $-$2{,}7 & $-$1{,}9 & $-$2{,}8 & $+$3{,}2$^\dagger$ & $+$3{,}2$^\dagger$ & $+$2{,}6$^\dagger$ \\
+Bước 2: huấn luyện xếp hạng & $-$9{,}0$^\dagger$ & $-$6{,}4$^\dagger$ & $-$4{,}4 & $+$7{,}4$^\dagger$ & $+$6{,}7$^\dagger$ & $+$6{,}9$^\dagger$ & $+$0{,}6 & $+$0{,}9 & $+$1{,}3$^\dagger$ \\
+Bước 2, mốc toàn văn & $-$9{,}6$^\dagger$ & $-$7{,}2$^\dagger$ & $-$5{,}5$^\dagger$ & $+$2{,}1 & $+$2{,}0 & $+$1{,}1 & $-$0{,}1 & $+$0{,}3 & $+$0{,}5 \\
+\midrule
+Tinh chỉnh bằng FiQA trừ bản gốc & $+$9{,}0$^\dagger$ & $+$7{,}2$^\dagger$ & $+$5{,}8$^\dagger$ & $-$8{,}7$^\dagger$ & $-$5{,}0$^\dagger$ & $-$6{,}2$^\dagger$ & $+$0{,}6 & $+$0{,}9 & $+$0{,}4 \\
+\bottomrule
+\end{tabular}}
+\end{table}

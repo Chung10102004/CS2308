@@ -1,0 +1,19 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Corpus properties, computed on the BM25 candidates of queries with both relevant and non-relevant documents in the top 100. Overlap: share of the query's content words found in the document. Lengths are geometric means.}
+\label{tab:corpus}
+\resizebox{\ifdim\width>\columnwidth\columnwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+ & Query & Rel.\ doc. & \multicolumn{3}{c}{Overlap with query} \\ Dataset & words & words & rel. & non-rel. & gap \\
+\midrule
+BioASQ & 8.0 & 207 & 0.65 & 0.36 & 0.29 \\
+TREC-COVID & 10.2 & 237 & 0.59 & 0.53 & 0.06 \\
+OHSUMED & 12.9 & 158 & 0.34 & 0.31 & 0.03 \\
+TREC-CT & 117.7 & 460 & 0.22 & 0.23 & $-$0.01 \\
+SciFact & 11.6 & 213 & 0.50 & 0.24 & 0.26 \\
+NFCorpus & 3.2 & 238 & 0.54 & 0.43 & 0.11 \\
+\bottomrule
+\end{tabular}}
+\end{table}

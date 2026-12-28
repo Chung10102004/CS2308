@@ -1,0 +1,35 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{nDCG@10 ($\times$100) trên cùng ứng viên BM25 top-100. In đậm: cao nhất cột.}
+\label{tab:main}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrrrr|rrrr}
+\toprule
+ & Số & \multicolumn{7}{c|}{Y sinh} & \multicolumn{4}{c}{Đối chứng} \\ Hệ thống & tham số & BioASQ & TREC-COVID & OHSUMED & TREC-CT & SciFact & NFCorpus & TB & SciDocs & NQ & FiQA & TB \\
+\midrule
+ BM25 & -- & 74{,}9\textsuperscript{$\triangledown$} & 59{,}5 & 37{,}3\textsuperscript{$\triangledown$} & 27{,}3\textsuperscript{$\triangledown$} & 67{,}9\textsuperscript{$\triangledown$} & 32{,}2\textsuperscript{$\triangledown$} & 49{,}9 & 15{,}3\textsuperscript{$\triangledown$} & 30{,}5 & 24{,}1\textsuperscript{$\triangledown$} & 23{,}3 \\
+\midrule
+ BiLSTM-ESIM & -- & 76{,}4 & 61{,}5 & 39{,}3\textsuperscript{$\triangledown$} & 27{,}1\textsuperscript{$\triangledown$} & 71{,}9\textsuperscript{$\triangledown$} & 32{,}0\textsuperscript{$\triangledown$} & 51{,}4 & 13{,}1\textsuperscript{$\triangledown$} & 23{,}9\textsuperscript{$\triangledown$} & 21{,}2\textsuperscript{$\triangledown$} & 19{,}4 \\
+ LambdaMART & -- & 76{,}4 & 71{,}3 & 48{,}1\textsuperscript{$\triangledown$} & 38{,}1\textsuperscript{$\triangledown$} & 76{,}0\textsuperscript{$\triangledown$} & 35{,}7 & 57{,}6 & 16{,}4\textsuperscript{$\triangledown$} & 22{,}8 & 20{,}7\textsuperscript{$\triangledown$} & 20{,}0 \\
+ MedCPT bi-encoder & 2$\times$110 tr. & 72{,}7\textsuperscript{$\triangledown$} & 72{,}8 & 49{,}0 & 33{,}9\textsuperscript{$\triangledown$} & 74{,}4\textsuperscript{$\triangledown$} & 35{,}2 & 56{,}3 & 13{,}8\textsuperscript{$\triangledown$} & 19{,}2\textsuperscript{$\triangledown$} & 15{,}2\textsuperscript{$\triangledown$} & 16{,}1 \\
+\midrule
+\rowcolor{mainc!10} MedCPT-CE & 110 tr. & 78{,}5 & 69{,}4 & 55{,}1 & 43{,}5 & 79{,}6 & 34{,}7 & 60{,}1 & \textbf{19{,}3} & 32{,}0 & 28{,}3 & 26{,}5 \\
+ BERT (nboost) & 110 tr. & 76{,}4 & 72{,}7 & 42{,}7\textsuperscript{$\triangledown$} & 39{,}9\textsuperscript{$\triangledown$} & 70{,}9\textsuperscript{$\triangledown$} & 34{,}4 & 56{,}2 & 17{,}1\textsuperscript{$\triangledown$} & 49{,}3\textsuperscript{$\blacktriangle$} & 35{,}7\textsuperscript{$\blacktriangle$} & 34{,}1 \\
+ BioBERT (nboost) & 108 tr. & 76{,}6 & 78{,}4 & 47{,}1\textsuperscript{$\triangledown$} & 6{,}7\textsuperscript{$\triangledown$} & 58{,}7\textsuperscript{$\triangledown$} & 31{,}3\textsuperscript{$\triangledown$} & 49{,}8 & 16{,}9\textsuperscript{$\triangledown$} & 41{,}6\textsuperscript{$\blacktriangle$} & 32{,}9\textsuperscript{$\blacktriangle$} & 30{,}5 \\
+ ELECTRA (MS MARCO) & 110 tr. & 75{,}0\textsuperscript{$\triangledown$} & 68{,}8 & 39{,}2\textsuperscript{$\triangledown$} & 20{,}6\textsuperscript{$\triangledown$} & 66{,}9\textsuperscript{$\triangledown$} & 32{,}8 & 50{,}6 & 15{,}7\textsuperscript{$\triangledown$} & 49{,}9\textsuperscript{$\blacktriangle$} & 35{,}7\textsuperscript{$\blacktriangle$} & 33{,}7 \\
+ bge-reranker-base & 278 tr. & 67{,}0\textsuperscript{$\triangledown$} & 68{,}6 & 43{,}5\textsuperscript{$\triangledown$} & 27{,}3\textsuperscript{$\triangledown$} & 71{,}6\textsuperscript{$\triangledown$} & 31{,}6\textsuperscript{$\triangledown$} & 51{,}6 & 15{,}4\textsuperscript{$\triangledown$} & 51{,}0\textsuperscript{$\blacktriangle$} & 35{,}0\textsuperscript{$\blacktriangle$} & 33{,}8 \\
+ bge-reranker-large & 560 tr. & 73{,}6\textsuperscript{$\triangledown$} & 74{,}1 & 48{,}4\textsuperscript{$\triangledown$} & 34{,}0\textsuperscript{$\triangledown$} & 74{,}2\textsuperscript{$\triangledown$} & 33{,}9 & 56{,}4 & 17{,}8 & 52{,}8\textsuperscript{$\blacktriangle$} & 38{,}5\textsuperscript{$\blacktriangle$} & 36{,}4 \\
+ bge-reranker-v2-m3 & 568 tr. & 79{,}9 & 78{,}6 & 50{,}4 & 37{,}5\textsuperscript{$\triangledown$} & 74{,}0\textsuperscript{$\triangledown$} & 33{,}7 & 59{,}0 & 17{,}5 & \textbf{57{,}4}\textsuperscript{$\blacktriangle$} & \textbf{40{,}3}\textsuperscript{$\blacktriangle$} & \textbf{38{,}4} \\
+ mxbai-rerank-base & 184 tr. & 74{,}3\textsuperscript{$\triangledown$} & 83{,}1\textsuperscript{$\blacktriangle$} & 35{,}9\textsuperscript{$\triangledown$} & 24{,}6\textsuperscript{$\triangledown$} & 72{,}0\textsuperscript{$\triangledown$} & 35{,}6 & 54{,}2 & 17{,}6 & 51{,}2\textsuperscript{$\blacktriangle$} & 39{,}2\textsuperscript{$\blacktriangle$} & 36{,}0 \\
+ MonoT5-base & 223 tr. & 79{,}3 & 73{,}7 & 47{,}2\textsuperscript{$\triangledown$} & 33{,}6\textsuperscript{$\triangledown$} & 73{,}3\textsuperscript{$\triangledown$} & 35{,}1 & 57{,}0 & 17{,}1\textsuperscript{$\triangledown$} & 50{,}3\textsuperscript{$\blacktriangle$} & 39{,}9\textsuperscript{$\blacktriangle$} & 35{,}7 \\
+\midrule
+ Qwen3-4B & 4,0 tỷ & \textbf{81{,}5}\textsuperscript{$\blacktriangle$} & 85{,}1\textsuperscript{$\blacktriangle$} & \textbf{62{,}1}\textsuperscript{$\blacktriangle$} & \textbf{47{,}2}\textsuperscript{$\blacktriangle$} & 79{,}3 & 37{,}4\textsuperscript{$\blacktriangle$} & \textbf{65{,}4} & -- & -- & -- & -- \\
+ Jev & -- & -- & \textbf{86{,}1}\textsuperscript{$\blacktriangle$} & -- & -- & 79{,}5 & 38{,}4\textsuperscript{$\blacktriangle$} & -- & -- & -- & -- & -- \\
+ GPT-6 Luna & -- & -- & \textbf{85{,}5}\textsuperscript{$\blacktriangle$} & -- & -- & \textbf{79{,}8} & \textbf{38{,}6}\textsuperscript{$\blacktriangle$} & -- & -- & -- & -- & -- \\
+\midrule
+\emph{Trần} & & \emph{92{,}4} & \emph{97{,}5} & \emph{86{,}9} & \emph{70{,}3} & \emph{92{,}7} & \emph{54{,}4} & \emph{82{,}4} & \emph{46{,}9} & \emph{73{,}4} & \emph{58{,}8} & \emph{59{,}7} \\
+\bottomrule
+\end{tabular}}
+\par\vspace{2pt}\begin{minipage}{\textwidth}\footnotesize $\triangledown$: kém MedCPT-CE; $\blacktriangle$: hơn MedCPT-CE, có ý nghĩa ($p<0{,}05$ sau hiệu chỉnh Holm trong ba nhóm riêng: 45 phép thử trên ba bộ xem trước, 39 trên ba bộ thêm sau, 36 trên đối chứng). LambdaMART học trên NFCorpus và SciFact, BiLSTM-ESIM học trên BioASQ (bản tốt nhất, Phụ lục~\ref{app:esim}); các hệ thống khác dùng nguyên trạng. ``--'': không chạy, vì API trả phí hoặc vì hết ngân sách GPU (Qwen3-4B). Hòa điểm giữ thứ tự BM25. Lệch lớn nhất so với trec\_eval là ở TREC-COVID: Jev 86,1 so với 84,4 và MedCPT-CE 69,4 so với 68,8 (Phụ lục~\ref{app:ties}); các ô khác lệch không quá 0,4. Vì vậy, ở cột TREC-COVID, cả Jev và GPT-6 Luna được in đậm.\end{minipage}
+\end{table*}

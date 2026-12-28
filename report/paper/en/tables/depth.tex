@@ -1,0 +1,33 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{TREC-COVID: nDCG@10 when only the first 20, 30, 50 or 100 BM25 candidates are reranked and the rest keep their BM25 order; the change from 30 to 100 candidates; and the change of MedCPT-CE minus that of each system. Last column: change from 30 to 100 when only judged documents are counted. \sig: $p<0.05$ after Holm over 17 tests.}
+\label{tab:depth}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{nDCG@10 by number of candidates} & \multicolumn{2}{c}{from 30 to 100 [95\% CI]} & judged \\ System & 20 & 30 & 50 & 100 & change & MedCPT-CE minus system & only \\
+\midrule
+\rowcolor{mainc!10} MedCPT-CE & 69.2 & 71.3 & 70.4 & 69.4 & $-$1.9 [$-$5.7, 1.9] & -- & $-$0.5 \\
+\midrule
+MedCPT bi-encoder & 69.8 & 73.4 & 71.6 & 72.8 & $-$0.6 [$-$3.8, 2.7] & $-$1.4 [$-$5.5, 2.8] & $+$0.9 \\
+LambdaMART & 69.5 & 72.1 & 71.6 & 71.3 & $-$0.8 [$-$4.9, 3.3] & $-$1.1 [$-$5.5, 3.3] & $+$0.1 \\
+BiLSTM-ESIM & 64.8 & 65.2 & 63.5 & 61.5 & $-$3.8 [$-$8.6, 1.1] & $+$1.8 [$-$3.1, 6.8] & $-$3.2 \\
+BERT (nboost) & 67.1 & 68.1 & 70.1 & 72.7 & $+$4.6 [0.8, 8.5] & $-$6.6 [$-$10.7, $-$2.4]\sig & $+$4.7 \\
+BioBERT (nboost) & 70.2 & 72.4 & 74.3 & 78.4 & $+$5.9 [2.0, 9.8] & $-$7.9 [$-$12.2, $-$3.5]\sig & $+$5.5 \\
+ELECTRA (MS MARCO) & 66.9 & 68.3 & 68.9 & 68.8 & $+$0.5 [$-$3.4, 4.4] & $-$2.4 [$-$6.3, 1.5] & $+$2.6 \\
+bge-reranker-base & 65.1 & 66.5 & 68.1 & 68.6 & $+$2.2 [$-$1.3, 5.6] & $-$4.1 [$-$7.5, $-$0.7] & $+$2.6 \\
+bge-reranker-large & 69.1 & 70.5 & 73.0 & 74.1 & $+$3.6 [0.7, 6.5] & $-$5.5 [$-$9.5, $-$1.6] & $+$4.0 \\
+bge-reranker-v2-m3 & 72.9 & 75.9 & 78.0 & 78.6 & $+$2.7 [$-$0.4, 5.7] & $-$4.6 [$-$8.3, $-$0.9] & $+$3.1 \\
+mxbai-rerank-base & 73.8 & 77.1 & 79.1 & 83.1 & $+$5.9 [2.5, 9.3] & $-$7.8 [$-$12.3, $-$3.4]\sig & $+$6.0 \\
+MonoT5-base & 68.6 & 71.1 & 73.2 & 73.7 & $+$2.6 [$-$1.4, 6.5] & $-$4.5 [$-$9.1, 0.1] & $+$3.0 \\
+Qwen3-4B & 75.9 & 81.2 & 83.5 & 85.1 & $+$3.8 [1.1, 6.6] & $-$5.8 [$-$9.8, $-$1.7] & $+$4.0 \\
+Jev & 75.5 & 80.5 & 83.9 & 86.1 & $+$5.7 [2.1, 9.2] & $-$7.6 [$-$12.2, $-$3.0]\sig & $+$6.6 \\
+GPT-6 Luna & 72.5 & 77.8 & 82.4 & 85.5 & $+$7.7 [4.0, 11.3] & $-$9.6 [$-$13.6, $-$5.6]\sig & $+$8.7 \\
+\midrule
+BERT, ours & 67.1 & 68.9 & 70.5 & 72.2 & $+$3.3 [0.3, 6.4] & $-$5.3 [$-$8.9, $-$1.6] & $+$3.2 \\
+PubMedBERT, ours & 71.2 & 74.8 & 76.4 & 78.4 & $+$3.7 [1.1, 6.2] & $-$5.6 [$-$9.0, $-$2.2]\sig & $+$3.8 \\
+MedCPT-CE fine-tuned on FiQA & 72.9 & 76.0 & 76.8 & 78.5 & $+$2.4 [$-$0.7, 5.6] & $-$4.4 [$-$7.3, $-$1.4]\sig & $+$2.7 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,19 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Testing H1 within each dataset: nDCG@10 difference in the third of queries with the lowest and the highest word overlap with their relevant documents. $\rho$: Spearman correlation between overlap and difference; H1 predicts $\rho<0$. \sig: $p<0.05$ after Holm over 225 tests (eight rivals and five query features: length, word rarity, MeSH density, overlap with relevant and with non-relevant documents).}
+\label{tab:h1sets}
+\resizebox{\ifdim\width>\columnwidth\columnwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{MedCPT-CE $-$ bge-v2-m3} & \multicolumn{3}{c}{MedCPT-CE $-$ BERT} \\ Dataset & low & high & $\rho$ & low & high & $\rho$ \\
+\midrule
+BioASQ & $+$1.2 & $-$3.8 & $-$0.09 & $+$4.5 & 0.0 & $-$0.06 \\
+TREC-COVID & $-$2.8 & $-$11.0 & $-$0.17 & $+$3.1 & $-$4.1 & $-$0.10 \\
+OHSUMED & $+$4.5 & $+$3.4 & $-$0.11 & $+$10.4 & $+$15.0 & $+$0.06 \\
+TREC-CT & $+$9.2 & $+$6.6 & $+$0.01 & $+$3.3 & $+$7.3 & $+$0.10 \\
+SciFact & $+$14.5 & $+$0.7 & $-$0.28\sig & $+$16.1 & $+$2.3 & $-$0.28\sig \\
+NFCorpus & $-$0.7 & $+$1.2 & $+$0.06 & $-$0.6 & $-$0.5 & $-$0.03 \\
+\bottomrule
+\end{tabular}}
+\end{table}

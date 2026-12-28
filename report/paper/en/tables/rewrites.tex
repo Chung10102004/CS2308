@@ -1,0 +1,18 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Two rule-based query rewrites: change in nDCG@10 [95\% CI], averaged over datasets, on the 811 and 541 queries that change. Last column: that model's loss minus the loss of MedCPT-CE when terms are replaced by MeSH synonyms. \sig: $p<0.05$ after Holm over five tests, including BioBERT, not shown.}
+\label{tab:rewrites}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+ & Question $\to$ & Term $\to$ & MedCPT-CE \\ System & keywords (4 sets) & synonym (6 sets) & more robust by \\
+\midrule
+\rowcolor{mainc!10} MedCPT-CE & $+$0.4 [$-$0.3, 1.2] & $-$4.1 [$-$5.5, $-$2.7] & -- \\
+ BERT (nboost) & $-$0.5 [$-$1.3, 0.3] & $-$5.9 [$-$7.6, $-$4.1] & $+$1.7 \\
+ bge-reranker-base & $+$2.3 [0.7, 4.0] & $-$7.0 [$-$8.6, $-$5.4] & $+$2.9\sig \\
+ bge-reranker-v2-m3 & $-$0.6 [$-$1.4, 0.1] & $-$6.1 [$-$7.6, $-$4.6] & $+$1.9\sig \\
+ mxbai-rerank-base & $-$0.1 [$-$1.0, 0.8] & $-$3.1 [$-$4.4, $-$1.9] & $-$1.0 \\
+\bottomrule
+\end{tabular}}
+\end{table}

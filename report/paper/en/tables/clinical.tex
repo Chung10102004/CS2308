@@ -1,0 +1,18 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Shortening the queries of the two clinical datasets: nDCG@10 with the full $\to$ the shortened query, and the margin of MedCPT-CE before $\to$ after. $\dagger$: the margin after shortening still differs from 0; \sig: the margin changed ($p<0.05$ after Holm over 16 tests of each kind).}
+\label{tab:clinical}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{OHSUMED} & \multicolumn{4}{c}{TREC-CT} \\ & \multicolumn{2}{c}{information need only ($n=63$)} & \multicolumn{2}{c}{terms only ($n=61$)} & \multicolumn{2}{c}{first sentence only ($n=125$)} & \multicolumn{2}{c}{terms only ($n=124$)} \\ System & nDCG@10 & MedCPT margin & nDCG@10 & MedCPT margin & nDCG@10 & MedCPT margin & nDCG@10 & MedCPT margin \\
+\midrule
+\rowcolor{mainc!10} MedCPT-CE & 55.1 $\to$ 63.0 & -- & 54.8 $\to$ 50.2 & -- & 43.5 $\to$ 29.1 & -- & 43.9 $\to$ 37.8 & -- \\
+ BERT & 42.7 $\to$ 55.7 & $+$12.5 $\to$ $+$7.3$^\dagger$ & 41.7 $\to$ 40.1 & $+$13.1 $\to$ $+$10.1$^\dagger$ & 39.9 $\to$ 24.8 & $+$3.6 $\to$ $+$4.3$^\dagger$ & 40.2 $\to$ 36.7 & $+$3.7 $\to$ $+$1.1 \\
+ bge-base & 43.5 $\to$ 52.5 & $+$11.6 $\to$ $+$10.5$^\dagger$ & 43.0 $\to$ 41.1 & $+$11.8 $\to$ $+$9.1$^\dagger$ & 27.3 $\to$ 24.6 & $+$16.2 $\to$ $+$4.5$^\dagger$\sig & 27.5 $\to$ 36.6 & $+$16.4 $\to$ $+$1.1\sig \\
+ bge-v2-m3 & 50.4 $\to$ 55.4 & $+$4.7 $\to$ $+$7.6$^\dagger$ & 49.8 $\to$ 40.7 & $+$5.0 $\to$ $+$9.5$^\dagger$ & 37.5 $\to$ 27.6 & $+$6.0 $\to$ $+$1.5 & 37.8 $\to$ 39.2 & $+$6.0 $\to$ $-$1.4\sig \\
+ mxbai & 35.9 $\to$ 60.8 & $+$19.2 $\to$ $+$2.3\sig & 35.7 $\to$ 46.7 & $+$19.2 $\to$ $+$3.5\sig & 24.6 $\to$ 25.1 & $+$18.9 $\to$ $+$4.0$^\dagger$\sig & 24.8 $\to$ 28.1 & $+$19.0 $\to$ $+$9.6$^\dagger$\sig \\
+\bottomrule
+\end{tabular}}
+\end{table*}

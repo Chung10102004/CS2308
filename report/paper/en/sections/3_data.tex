@@ -1,0 +1,29 @@
+\section{Data}
+\label{sec:data}
+
+\subsection{Choosing biomedical datasets}
+A dataset is included if it meets all three conditions: (i) the collection is biomedical text; (ii) the queries are biomedical information needs; (iii) the relevance labels are \emph{not judged by a language model}. Table~\ref{tab:data} lists the six datasets that meet all three. To check conditions (i) and (ii) with numbers, we match the text against the 2026 MeSH thesaurus (longest string first, only the branches for anatomy, organisms, diseases, drugs, diagnosis and treatment) and measure the share of words that belong to a term. In the six biomedical datasets, this share is 14--43\% in queries and 10--16\% in documents; in the three control datasets, it is only 0.3 to 2.1\%. This matching misses gene names and everyday words, so 34\% of the BioASQ questions and 18\% of the SciFact claims contain no term, although they are clearly biomedical. The six datasets range over research, clinical, epidemic and nutrition questions, with four types of query: questions, patient records, scientific claims, and topic tags or lay titles.
+
+Condition (iii) excludes CURE \citep{sheikh2025cure}: that dataset fits the domain, but most of its labels are recorded as judged by a model.
+
+\input{tables/data}
+
+\pp{BioASQ} The questions are written by biomedical experts, and the labels are the PubMed abstracts they used to answer them \citep{tsatsaronis2015bioasq,krithara2023bioasqqa}. We use \texttt{enelpol/rag-mini-bioasq}, a public reduced version with 40,221 abstracts and no titles, and sample 400 test questions at random. This collection contains only articles attached to some question, so it is easier than the real PubMed, and the scores are \emph{not comparable} with results published on the whole of PubMed.
+
+\pp{TREC-COVID} 50 topics about the pandemic on the CORD-19 collection, with labels assigned by assessors with biomedical expertise over five rounds \citep{voorhees2020treccovid}. Grade 2 is a document that answers the question on its own, grade 1 a document that answers only part of it and has to be combined with other information, and grade 0 everything else \citep{roberts2021covid}. Each topic comes in three versions: keywords, a question, and a description of the information need. We use the question as the standard query, as does BEIR \citep{thakur2021beir}, a widely used collection of retrieval datasets.
+
+\pp{OHSUMED} 63 queries on MEDLINE 1988--1991, each consisting of a short description of a patient and the physician's information need; a different group of physicians judged relevance \citep{hersh1994ohsumed}. The released version (TREC-9 Filtering) keeps only the two relevant levels, 1 and 2. About 33\% of the documents in the collection have only a title and no abstract.
+
+\pp{TREC-CT} The queries are patient records and the documents are clinical trials. The labels are 2 (eligible), 1 (same disease but \emph{excluded}) and 0 \citep{roberts2021trecct,roberts2022trecct}. We merge the two years 2021 and 2022 (125 records). Each trial is represented by its title, condition, sex, age, the first 120 words of its summary, and its eligibility criteria. The standard TREC nDCG still gives an \emph{excluded} trial half the credit of an eligible one, so a high score does not by itself mean finding trials that the patient can join; Section~\ref{sec:clin} separates the two kinds.
+
+\pp{SciFact} Biomedical scientific claims; the relevant document is the article that the claim cites \citep{wadden2020scifact}. Of the 300 claims, 188 have a relevant document that contains an evidence sentence (supporting or refuting); for the other 112, the relevant document is cited by the claim but contains no evidence sentence. The two groups are analysed separately in Section~\ref{sec:h1}.
+
+\pp{NFCorpus} Short topic tags (53\% of queries have at most two words, for example ``benzene'') and titles of videos and articles about nutrition. The labels are created automatically from links to PubMed \citep{boteva2016nfcorpus}, including indirect ones, so they may be noisier than human judgements; 33\% of the queries contain no MeSH term at all.
+
+\pp{Controls} FiQA (financial question answering), SciDocs (finding cited papers, mostly outside biomedicine) and Natural Questions (general-knowledge questions), taken from BEIR, with 300 queries sampled at random from each.
+
+\subsection{Properties that affect rerankers}
+\input{tables/corpus}
+Table~\ref{tab:corpus} shows two notable differences. Query length ranges from 3 to more than 100 words. The gap in word overlap between relevant and non-relevant documents, which is the signal BM25 relies on, is wide on BioASQ and SciFact but almost zero on TREC-COVID, OHSUMED and TREC-CT: on these three datasets, non-relevant documents in the top 100 share as many words with the query as relevant ones, so the reranker has to rely on meaning.
+
+The ceiling of NFCorpus in Table~\ref{tab:data} is only 54.4, partly because 70 of the 323 queries have no relevant document in the top 100, and otherwise because the top 100 contains few of the relevant documents (R@100 24.6\%). A low score there does not mean that the reranker is poor.

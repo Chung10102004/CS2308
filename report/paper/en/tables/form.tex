@@ -1,0 +1,19 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{TREC-COVID, rule-generated 2$\times$2 design separating the effect of query form (question or keywords) from the effect of the disease name. nDCG@10, fixed candidates. \sig: $p<0.05$ after Holm over 12 effects.}
+\label{tab:form}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Keep ``COVID-19''} & \multicolumn{2}{c}{Rename to ``coronavirus''} & \multicolumn{2}{c}{Main effect [95\% CI]} \\ System & question & keywords & question & keywords & query form & disease name \\
+\midrule
+\rowcolor{mainc!10} MedCPT-CE & 69.4 & 71.2 & 70.7 & 72.0 & $+$1.6 [$-$0.6, 3.7] & $+$1.0 [$-$1.3, 3.4] \\
+ BERT (nboost) & 72.7 & 71.5 & 70.8 & 71.7 & $-$0.2 [$-$2.4, 2.0] & $-$0.8 [$-$4.7, 3.1] \\
+ BioBERT (nboost) & 78.4 & 77.2 & 74.8 & 74.0 & $-$1.0 [$-$2.6, 0.6] & $-$3.4 [$-$6.9, 0.2] \\
+ bge-reranker-base & 68.6 & 71.3 & 63.6 & 66.8 & $+$2.9 [$-$0.6, 6.4] & $-$4.7 [$-$7.5, $-$1.9]\sig \\
+ bge-reranker-v2-m3 & 78.6 & 80.4 & 75.7 & 76.9 & $+$1.5 [$-$0.4, 3.4] & $-$3.2 [$-$5.7, $-$0.7] \\
+ mxbai-rerank-base & 83.1 & 82.6 & 82.7 & 81.5 & $-$0.9 [$-$3.0, 1.2] & $-$0.7 [$-$1.6, 0.3] \\
+\bottomrule
+\end{tabular}}
+\end{table}

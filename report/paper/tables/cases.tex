@@ -1,0 +1,42 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[!tp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Ca tốt và ca kém, chọn theo quy tắc cố định: ở mỗi bộ, hai truy vấn MedCPT-CE hơn bge-reranker-v2-m3 nhiều nhất và hai truy vấn kém nhiều nhất. $\checkmark$: bài có nhãn đúng. ``Hạng bài đúng'': hạng của bài đúng đầu tiên, MedCPT-CE / bge. Tiêu đề bị rút gọn khi quá dài.}
+\label{tab:cases}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lL{4.5cm}L{4.1cm}L{4.1cm}cr}
+\toprule
+Bộ & Truy vấn & Bài MedCPT-CE xếp đầu & Bài bge-v2-m3 xếp đầu & Hạng bài đúng & Chênh \\
+\midrule
+BioASQ & Which main viral protein is targeted by the drug remdesivir? & The Covid-19 pandemic is highly contagious and \ldots & Coronavirus disease 19 (COVID-19) continues to \ldots & 3 / 17 & $+$52 \\
+ & Is there any relationship between histone ubiquitylation and \ldots & BACKGROUND: The packaging of DNA into chromatin \ldots~\checkmark & A chromatin code appears to mark introns and \ldots & 1 / 2 & $+$50 \\
+ & List cardinal features of the Triple A syndrome. & Background Triple A syndrome is characterized by \ldots & Allgrove (Triple A) syndrome is a rare autosomal \ldots~\checkmark & 3 / 1 & $-$47 \\
+ & Can CPX-351 be used for the treatment of tuberculosis? & The United Nations Millennium Development Goal of \ldots & PURPOSE: CPX-351 is a novel liposomal formulation \ldots~\checkmark & 13 / 1 & $-$100 \\
+\midrule
+TREC-COVID & how has COVID-19 affected Canada & Assessing the burden of COVID-19 in Canada~\checkmark & The impact of COVID-19 on food retail and food \ldots & 1 / 6 & $+$29 \\
+ & What are the impacts of COVID-19 among African-Americans that \ldots & The Disproportionate Impact of COVID-19 on Racial \ldots~\checkmark & Social Equity and COVID-19: The Case of African \ldots~\checkmark & 1 / 1 & $+$28 \\
+ & what are the guidelines for triaging patients infected with \ldots & How can dentistry get back to work safely? & Rapid De-Escalation and Triaging Patients in \ldots~\checkmark & 7 / 1 & $-$62 \\
+ & what are the initial symptoms of Covid-19? & Rethinking antiviral effects for COVID-19 in \ldots & A case of COVID-19 patient with the diarrhea as \ldots~\checkmark & 9 / 1 & $-$97 \\
+\midrule
+OHSUMED & 64 yo black male. occult blood screening, need for routine \ldots & Fecal occult blood screening in northern Idaho~\checkmark & Role of upper gastrointestinal investigations in \ldots & 1 / 8 & $+$64 \\
+ & 24 y. o. w. f. s/p DVT currently on coumadin. course of \ldots & Acute venous thrombosis. Therapeutic choices for \ldots~\checkmark & Deep venous thrombosis. Implications after open \ldots & 1 / 7 & $+$37 \\
+ & 60 year old menopausal woman without hormone replacement \ldots & Hormone replacement therapy. How to select the \ldots & Changes in lipids and lipoproteins with long-term \ldots~\checkmark & 3 / 1 & $-$36 \\
+ & 74 yo man with post-radiation pericardial effusion and near \ldots & Pericardiocentesis for patients with late \ldots & Pericardial window: mechanisms of efficacy~\checkmark & 3 / 1 & $-$39 \\
+\midrule
+TREC-CT & A 62-year-old African-American man presented with left upper \ldots & Safety Study of a Recombinant Human Plasminogen \ldots~\checkmark & Lateral Arm Flap Usage as Pedicle and Free Flap & 1 / 4 & $+$67 \\
+ & A 61-year-old man comes to the emergency department complaining \ldots & Determining Disease Activity Biomarkers in \ldots~\checkmark & Operative Procedures vs. Endovascular \ldots & 1 / 7 & $+$57 \\
+ & A 47-year-old woman comes to the office complaining of pain in \ldots & IL-1RA Treatment in Patients With Acute ACL Tear \ldots & The Study of Physical Activity Rewards After Knee \ldots & 2 / 2 & $-$29 \\
+ & 79 yo F with multifactorial chronic hypoxemia and dyspnea \ldots & Sildenafil in US Heart Failure Patients (SilHF-US) & Tadalafil for Pulmonary Hypertension Due to \ldots~\checkmark & 4 / 1 & $-$33 \\
+\midrule
+SciFact & The PPR MDA5 has two N-terminal CARD domains. & Immune signaling by RIG-I-like receptors.~\checkmark & Loss of DExD/H box RNA helicase LGP2 manifests \ldots & 1 / 34 & $+$100 \\
+ & The treatment of cancer patients with co-IR blockade does not \ldots & Is autoimmunity the Achilles' heel of cancer \ldots~\checkmark & In vitro characterization of the anti-PD-1 \ldots & 1 / 22 & $+$100 \\
+ & Arterioles have a larger lumen diameter than venules. & The shunt problem: control of functional shunting \ldots & Scaffold-based three-dimensional human fibroblast \ldots~\checkmark & 6 / 1 & $-$64 \\
+ & Venules have a thinner or absent smooth layer compared to \ldots & Vascular heterogeneity and specialization in \ldots & Scaffold-based three-dimensional human fibroblast \ldots~\checkmark & 9 / 1 & $-$70 \\
+\midrule
+NFCorpus & Chronic Headaches and Pork Parasites & Neurocysticercosis in pregnancy: not just another \ldots~\checkmark & Galactose-$\alpha$-1,3-galactose and Delayed \ldots & 1 / 2 & $+$52 \\
+ & The Saturated Fat Studies: Buttering Up the Public & Recommended dietary reference intakes, \ldots~\checkmark & Meta-analysis of prospective cohort studies \ldots & 1 / 7 & $+$46 \\
+ & Are Multivitamins Good For You? & Multivitamin-multimineral supplementation and \ldots & Who uses multivitamins? A cross-sectional study \ldots~\checkmark & 4 / 1 & $-$43 \\
+ & crib death & Ciguatera and scombroid fish poisoning in the \ldots & Relation of beta-casomorphin to apnea in sudden \ldots~\checkmark & 11 / 1 & $-$47 \\
+\bottomrule
+\end{tabular}}
+\end{table}

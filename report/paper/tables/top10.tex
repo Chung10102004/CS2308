@@ -1,0 +1,20 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Mười bài đầu trên TREC-COVID gồm những gì. Đủ, một phần, không: trả lời trọn vẹn, trả lời một phần, không trả lời (mức nhãn 2, 1, 0). Bài chung: bài cũng nằm trong BM25 top-100 của ít nhất một chủ đề khác (trong toàn bộ ứng viên: 19{,}1\%). \sig: khác MedCPT-CE, $p<0{,}05$ sau hiệu chỉnh Holm (16 phép thử cho bốn cột đầu, 11 cho cột bài chung); dòng cuối không kiểm.}
+\label{tab:top10}
+\resizebox{\ifdim\width>\columnwidth\columnwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr|r|r}
+\toprule
+ & \multicolumn{4}{c|}{\% số chỗ trong top-10} & Bài & nDCG \\ & Đủ & Một phần & Không & Chưa chấm & chung & @10 \\
+\midrule
+\rowcolor{mainc!10} MedCPT-CE & 59{,}2 & 16{,}4 & 16{,}6 & 7{,}8 & 21{,}0 & 69{,}4 \\
+ BERT & 62{,}8 & 15{,}8 & 17{,}2 & 4{,}2 & 14{,}2\sig & 72{,}7 \\
+ bge-v2-m3 & 70{,}2\sig & 13{,}2 & 14{,}8 & 1{,}8\sig & 14{,}6 & 78{,}6 \\
+ mxbai & 73{,}8\sig & 14{,}0 & 10{,}0 & 2{,}2\sig & 15{,}0\sig & 83{,}1 \\
+ Qwen3-4B & 77{,}6\sig & 10{,}6 & 10{,}6 & 1{,}2\sig & 15{,}0\sig & 85{,}1 \\
+\midrule
+ MedCPT-CE + FiQA & 68{,}7 & 14{,}9 & 12{,}7 & 3{,}6 & 17{,}3 & 78{,}5 \\
+\bottomrule
+\end{tabular}}
+\end{table}

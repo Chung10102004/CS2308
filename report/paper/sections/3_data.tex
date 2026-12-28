@@ -1,0 +1,29 @@
+\section{Ngữ liệu}
+\label{sec:data}
+
+\subsection{Chọn bộ dữ liệu y sinh}
+Một bộ dữ liệu được đưa vào nếu thỏa cả ba điều kiện: (i) kho tài liệu là văn bản y sinh; (ii) truy vấn là nhu cầu thông tin y sinh; (iii) nhãn liên quan \emph{không do mô hình ngôn ngữ chấm}. Bảng~\ref{tab:data} liệt kê sáu bộ đạt cả ba. Để kiểm điều kiện (i) và (ii) bằng số, chúng tôi khớp văn bản với bộ thuật ngữ MeSH 2026 (chuỗi dài nhất, chỉ các nhánh giải phẫu, sinh vật, bệnh, thuốc, chẩn đoán và điều trị) và đo tỷ lệ từ thuộc một thuật ngữ. Ở sáu bộ y sinh, tỷ lệ này là 14--43\% trong truy vấn và 10--16\% trong tài liệu; ở ba bộ đối chứng, chỉ từ 0,3 đến 2,1\%. Phép khớp này bỏ sót tên gen và từ phổ thông, nên 34\% câu hỏi BioASQ và 18\% mệnh đề SciFact không có thuật ngữ nào, dù chúng rõ ràng thuộc y sinh. Sáu bộ trải từ câu hỏi nghiên cứu, lâm sàng, dịch bệnh đến dinh dưỡng, với bốn kiểu truy vấn: câu hỏi, hồ sơ bệnh nhân, mệnh đề khoa học, và thẻ chủ đề hoặc tiêu đề phổ thông.
+
+Điều kiện (iii) loại CURE \citep{sheikh2025cure}: bộ này hợp miền, nhưng phần lớn nhãn của nó được ghi là do mô hình chấm.
+
+\input{tables/data}
+
+\pp{BioASQ} Câu hỏi do chuyên gia y sinh soạn, nhãn là các abstract PubMed mà họ dùng để trả lời \citep{tsatsaronis2015bioasq,krithara2023bioasqqa}. Chúng tôi dùng bản rút gọn công khai \texttt{enelpol/rag-mini-bioasq} với 40.221 abstract, không có tiêu đề, và rút ngẫu nhiên 400 câu hỏi test. Kho này chỉ gồm các bài gắn với một câu hỏi nào đó nên dễ hơn PubMed thật, và điểm \emph{không so được} với các công bố trên toàn bộ PubMed.
+
+\pp{TREC-COVID} 50 chủ đề về đại dịch trên kho CORD-19, nhãn do người chấm có chuyên môn y sinh gán qua năm vòng \citep{voorhees2020treccovid}. Mức 2 là bài tự nó trả lời được câu hỏi, mức 1 là bài chỉ trả lời một phần và cần ghép với thông tin khác, mức 0 là mọi bài còn lại \citep{roberts2021covid}. Mỗi chủ đề có sẵn ba cách viết: từ khóa, câu hỏi, và mô tả nhu cầu. Chúng tôi dùng câu hỏi làm truy vấn chuẩn, như BEIR \citep{thakur2021beir}, tập hợp các bộ dữ liệu truy hồi thường dùng.
+
+\pp{OHSUMED} 63 truy vấn trên MEDLINE 1988--1991, mỗi truy vấn gồm mô tả ngắn về bệnh nhân và nhu cầu thông tin của bác sĩ; một nhóm bác sĩ khác chấm mức liên quan \citep{hersh1994ohsumed}. Bản phát hành (TREC-9 Filtering) chỉ giữ hai mức liên quan 1 và 2. Khoảng 33\% tài liệu trong kho chỉ có tiêu đề, không có abstract.
+
+\pp{TREC-CT} Truy vấn là hồ sơ bệnh nhân, tài liệu là thử nghiệm lâm sàng. Nhãn gồm 2 (đủ điều kiện), 1 (cùng bệnh nhưng \emph{bị loại}) và 0 \citep{roberts2021trecct,roberts2022trecct}. Chúng tôi gộp hai năm 2021 và 2022 (125 hồ sơ). Mỗi thử nghiệm được biểu diễn bằng tiêu đề, bệnh, giới, tuổi, 120 từ đầu của tóm tắt và tiêu chí tuyển chọn. nDCG chuẩn của TREC vẫn cho thử nghiệm \emph{bị loại} một nửa điểm của thử nghiệm đủ điều kiện, nên một điểm cao chưa có nghĩa là tìm đúng thử nghiệm mà bệnh nhân tham gia được; mục~\ref{sec:clin} tách hai loại này.
+
+\pp{SciFact} Mệnh đề khoa học y sinh; tài liệu đúng là bài mà mệnh đề trích dẫn \citep{wadden2020scifact}. Trong 300 mệnh đề, 188 có bài đúng chứa câu bằng chứng (ủng hộ hoặc bác bỏ); ở 112 mệnh đề còn lại, bài đúng được mệnh đề trích dẫn nhưng không có câu bằng chứng nào. Hai nhóm này được phân tích riêng ở mục~\ref{sec:h1}.
+
+\pp{NFCorpus} Thẻ chủ đề ngắn (53\% truy vấn có không quá hai từ, ví dụ ``benzene'') và tiêu đề video, bài viết về dinh dưỡng. Nhãn tạo tự động từ liên kết tới PubMed \citep{boteva2016nfcorpus}, kể cả liên kết gián tiếp, nên có thể nhiễu hơn nhãn do người chấm; 33\% truy vấn không chứa thuật ngữ MeSH nào.
+
+\pp{Đối chứng} FiQA (hỏi đáp tài chính), SciDocs (tìm bài báo được trích dẫn, chủ yếu ngoài y sinh) và Natural Questions (câu hỏi bách khoa), lấy từ BEIR, mỗi bộ rút ngẫu nhiên 300 truy vấn.
+
+\subsection{Đặc điểm ảnh hưởng đến reranker}
+\input{tables/corpus}
+Bảng~\ref{tab:corpus} cho thấy hai khác biệt đáng chú ý. Truy vấn dài từ 3 đến hơn 100 từ. Khoảng cách trùng từ giữa bài đúng và bài sai, tức tín hiệu mà BM25 dựa vào, rộng trên BioASQ và SciFact nhưng gần như không có trên TREC-COVID, OHSUMED và TREC-CT: ở ba bộ này, bài sai trong top-100 cũng trùng từ với truy vấn như bài đúng, nên reranker phải dựa vào ngữ nghĩa.
+
+Trần của NFCorpus trong Bảng~\ref{tab:data} chỉ là 54,4, một phần vì 70 trong 323 truy vấn không có bài đúng nào trong top-100, phần còn lại vì top-100 chứa ít bài đúng (R@100 24,6\%). Ở đó, điểm thấp không đồng nghĩa với reranker kém.

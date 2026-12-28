@@ -1,0 +1,31 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Khả năng tách các mức liên quan, tính trên cả 100 ứng viên: xác suất (\%) xếp một bài mức cao trên một bài mức thấp. Trong ngoặc: xác suất của MedCPT-CE; 50 là ngẫu nhiên. Các cột sau: MedCPT-CE trừ đối thủ [KTC 95\%]. OHSUMED không có nhãn mức 0. Số truy vấn dùng được: TREC-COVID 49/49, OHSUMED 60, TREC-CT 102/111. \sig: $p<0{,}05$ sau hiệu chỉnh Holm trên 32 phép thử, gồm cả BioBERT không in ở đây.}
+\label{tab:grades}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{llrr}
+\toprule
+Bộ (MedCPT-CE) & MedCPT-CE trừ & Mức 2 trên mức 1 & Mức 1 trên mức 0 \\
+\midrule
+TREC-COVID (61{,}5; 66{,}9) & BERT & $+$0{,}5 [$-$4{,}2; 5{,}1] & $+$5{,}0 [1{,}7; 8{,}2] \\
+ & bge-base & $+$0{,}6 [$-$3{,}5; 4{,}6] & $+$6{,}2 [2{,}5; 9{,}9]\sig \\
+ & bge-v2-m3 & $-$7{,}5 [$-$11{,}2; $-$3{,}9]\sig & $-$1{,}8 [$-$5{,}3; 1{,}6] \\
+ & mxbai & $-$10{,}2 [$-$15{,}0; $-$5{,}4]\sig & $-$5{,}3 [$-$9{,}4; $-$1{,}1] \\
+ & Qwen3-4B & $-$14{,}5 [$-$19{,}0; $-$9{,}9]\sig & $-$7{,}8 [$-$12{,}6; $-$2{,}9] \\
+ & GPT-6 Luna & $-$5{,}2 [$-$9{,}0; $-$1{,}5] & $+$0{,}4 [$-$5{,}0; 5{,}8] \\
+\midrule
+OHSUMED (69{,}1) & BERT & $+$7{,}5 [2{,}7; 12{,}3] & -- \\
+ & bge-base & $+$4{,}5 [$-$1{,}0; 10{,}1] & -- \\
+ & bge-v2-m3 & $+$6{,}1 [0{,}1; 12{,}1] & -- \\
+ & mxbai & $+$8{,}7 [1{,}9; 15{,}4] & -- \\
+ & Qwen3-4B & $-$2{,}3 [$-$7{,}1; 2{,}6] & -- \\
+\midrule
+TREC-CT (58{,}5; 76{,}5) & BERT & $+$5{,}3 [1{,}0; 9{,}6] & $+$3{,}4 [0{,}2; 6{,}6] \\
+ & bge-base & $+$9{,}3 [2{,}4; 16{,}2] & $+$12{,}7 [9{,}0; 16{,}5]\sig \\
+ & bge-v2-m3 & $+$2{,}3 [$-$3{,}5; 8{,}1] & $+$4{,}9 [1{,}6; 8{,}2] \\
+ & mxbai & $+$5{,}4 [$-$0{,}5; 11{,}2] & $+$14{,}2 [10{,}1; 18{,}3]\sig \\
+ & Qwen3-4B & $-$4{,}2 [$-$9{,}1; 0{,}7] & $-$5{,}5 [$-$8{,}2; $-$2{,}8]\sig \\
+\bottomrule
+\end{tabular}}
+\end{table}

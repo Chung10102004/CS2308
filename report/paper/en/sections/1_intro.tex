@@ -1,0 +1,16 @@
+\section{Introduction}
+\label{sec:intro}
+People who search the medical literature usually read only the first few results. The \emph{reranking} step decides what those results are: a fast model such as BM25, which scores documents by the words they share with the query, retrieves about 100 candidates; a second model that reads more carefully, called a \emph{reranker}, then reorders them. In biomedicine, the practical question is whether to use a small \emph{domain-specific} reranker or a \emph{general-purpose} one, which may be much larger.
+
+Existing comparisons answer with a single average score, and their results conflict (Section~\ref{sec:related}). The average hides what users need to know: for \emph{which kinds of information need} the domain-specific model wins, where it loses, and why. This paper answers three questions, centred on the \textbf{MedCPT Cross-Encoder} (MedCPT-CE), a representative public biomedical reranker:
+\begin{itemize}
+\item \textbf{RQ1.} On which biomedical datasets and query types is MedCPT-CE better or worse than other rerankers?
+\item \textbf{RQ2.} Where does its advantage come from (pre-training on biomedical text, or ranking data taken from PubMed), and on which kinds of query does it appear?
+\item \textbf{RQ3.} Does its weakness come from the way queries are written, from new disease names, from missing biomedical knowledge, from how it understands ``relevant'', or from how it was trained?
+\end{itemize}
+
+\pp{Contributions}
+(i) A test suite of six biomedical and three control datasets, with no labels judged by a language model; we measure how ``biomedical'' each dataset is by its density of terms from MeSH, the thesaurus of the U.S.\ National Library of Medicine.
+(ii) A profile of the strengths and weaknesses of MedCPT-CE by domain, label type, word overlap and query form, in which the main conclusions are marked as coming from correlation or from intervention.
+(iii) Tests of causes by intervention: training two models that differ only in pre-training, a 2$\times$2 experiment on queries, shortening clinical queries, replacing terms by synonyms, and fine-tuning with different data and different negatives. They show that, averaged over the six biomedical datasets, the advantage over BERT comes mainly from pre-training, while MedCPT's ranking training helps on some datasets and hurts on others; that a PubMedBERT trained on MS MARCO comes close to MedCPT-CE on biomedical data; and that several plausible explanations are not supported by the data.
+(iv) A quantitative description of \emph{score saturation} (many top documents receive almost the same score), which is strongest in MedCPT-CE on TREC-COVID, NQ and FiQA, and a summary table (Table~\ref{tab:guide}): which model to use on which kind of data, why, and how strong the evidence is.

@@ -1,0 +1,24 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Mức bão hòa điểm. Số đầu: số bài trong nhóm bão hòa (trên 100 ứng viên). Số sau: khoảng cách điểm giữa hạng 1 và hạng 10, tính theo \% dải điểm; càng nhỏ thì mười bài đầu càng khó phân biệt. Cả hai là trung vị theo truy vấn; các bản tinh chỉnh lấy trung bình ba seed.}
+\label{tab:sat}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr|rrr}
+\toprule
+Hệ thống & BioASQ & TREC-COVID & OHSUMED & TREC-CT & SciFact & NFCorpus & SciDocs & NQ & FiQA \\
+\midrule
+\rowcolor{mainc!10} MedCPT-CE & 2 / 38{,}9 & 28 / 0{,}8 & 1 / 46{,}5 & 1 / 36{,}3 & 1 / 86{,}4 & 1 / 55{,}1 & 1 / 32{,}8 & 6 / 8{,}1 & 6 / 8{,}0 \\
+ BERT (nboost) & 2 / 27{,}3 & 10{,}5 / 5{,}0 & 2 / 23{,}6 & 1 / 48{,}9 & 1 / 68{,}3 & 1 / 71{,}5 & 2 / 31{,}9 & 2 / 18{,}4 & 1 / 49{,}3 \\
+ BioBERT (nboost) & 2 / 44{,}4 & 20 / 3{,}2 & 2 / 28{,}9 & 2 / 20{,}6 & 1 / 42{,}8 & 1 / 64{,}5 & 2 / 45{,}6 & 4 / 10{,}4 & 2 / 46{,}3 \\
+ bge-reranker-base & 1 / 38{,}3 & 2 / 13{,}3 & 1 / 28{,}8 & 1 / 26{,}8 & 1 / 48{,}1 & 1 / 35{,}7 & 1 / 33{,}8 & 1 / 31{,}2 & 1 / 32{,}9 \\
+ bge-reranker-v2-m3 & 1 / 34{,}8 & 2 / 17{,}9 & 2 / 22{,}4 & 2 / 24{,}0 & 1 / 43{,}9 & 1 / 33{,}0 & 1 / 29{,}8 & 1 / 31{,}3 & 1 / 30{,}3 \\
+ mxbai-rerank-base & 1 / 32{,}1 & 2{,}5 / 17{,}0 & 1 / 30{,}6 & 2 / 21{,}6 & 1 / 47{,}1 & 1 / 35{,}7 & 1 / 31{,}2 & 1 / 32{,}9 & 1 / 33{,}8 \\
+ MedCPT-CE + từ khóa BioASQ & 2 / 42{,}6 & 6 / 7{,}6 & 1 / 33{,}3 & 1 / 33{,}7 & 1 / 79{,}9 & 1 / 52{,}1 & 1 / 36{,}4 & 2 / 18{,}1 & 2 / 18{,}0 \\
+ MedCPT-CE + câu hỏi BioASQ & 2 / 49{,}2 & 5 / 8{,}0 & 1 / 37{,}7 & 1 / 36{,}5 & 1 / 84{,}4 & 1 / 57{,}1 & 1 / 39{,}0 & 2 / 18{,}3 & 2 / 20{,}4 \\
+ MedCPT-CE + câu hỏi FiQA & 1 / 41{,}4 & 2 / 16{,}0 & 1 / 34{,}0 & 1 / 26{,}4 & 1 / 64{,}8 & 1 / 43{,}7 & 1 / 34{,}1 & 2 / 23{,}0 & 1 / 31{,}9 \\
+\midrule
+MedCPT-CE $-$ bge-v2-m3 (nDCG@10) & $-$1{,}4 & $-$9{,}2 & $+$4{,}7 & $+$6{,}0 & $+$5{,}6 & $+$1{,}0 & $+$1{,}7 & $-$25{,}4 & $-$11{,}9 \\
+\bottomrule
+\end{tabular}}
+\end{table}

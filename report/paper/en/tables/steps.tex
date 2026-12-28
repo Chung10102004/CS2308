@@ -1,0 +1,30 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{The two steps of Table~\ref{tab:decompose} under different settings: change in mean nDCG@10 [95\% CI, uncorrected]. $\dagger$: the CI excludes 0. Dropping unjudged documents and merging grades apply only to TREC-COVID and TREC-CT, the two datasets that record documents judged as non-relevant. The three datasets in a row of their own are those where MedCPT-CE leads its group, chosen after seeing the results.}
+\label{tab:steps}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrr}
+\toprule
+Setting & Step 1: pre-training & Step 2: ranking training \\
+\midrule
+Six datasets, as in Table~\ref{tab:decompose} & $+$3.2 [1.9, 4.5]$^\dagger$ & $+$0.6 [$-$0.7, 1.9] \\
+\midrule
+Without unjudged documents & $+$3.2 [2.0, 4.4]$^\dagger$ & $+$0.9 [$-$0.3, 2.2] \\
+Without unjudged documents, two grades merged & $+$2.6 [1.5, 3.7]$^\dagger$ & $+$1.3 [0.1, 2.6]$^\dagger$ \\
+\midrule
+Without BioASQ & $+$3.2 [1.7, 4.7]$^\dagger$ & $+$1.1 [$-$0.4, 2.7] \\
+Without TREC-COVID & $+$2.6 [1.2, 4.0]$^\dagger$ & $+$2.6 [1.5, 3.7]$^\dagger$ \\
+Without OHSUMED & $+$2.3 [0.8, 3.7]$^\dagger$ & $+$0.2 [$-$1.4, 1.8] \\
+Without TREC-CT & $+$4.4 [2.9, 5.8]$^\dagger$ & $-$0.7 [$-$2.2, 0.8] \\
+Without SciFact & $+$3.2 [1.9, 4.6]$^\dagger$ & $-$0.3 [$-$1.7, 1.2] \\
+Without NFCorpus & $+$3.5 [1.9, 5.0]$^\dagger$ & $+$1.0 [$-$0.5, 2.5] \\
+\midrule
+Only OHSUMED, TREC-CT, SciFact & $+$2.7 [0.6, 4.8]$^\dagger$ & $+$5.2 [3.5, 7.0]$^\dagger$ \\
+\midrule
+Full-text reference: six datasets & $+$3.9 [2.4, 5.4]$^\dagger$ & $-$0.1 [$-$1.4, 1.3] \\
+Full-text reference: without TREC-COVID & $+$3.3 [1.9, 4.8]$^\dagger$ & $+$1.8 [0.7, 3.0]$^\dagger$ \\
+Full-text reference: OHSUMED, TREC-CT, SciFact & $+$3.9 [1.8, 6.1]$^\dagger$ & $+$4.0 [2.3, 5.7]$^\dagger$ \\
+\bottomrule
+\end{tabular}}
+\end{table}

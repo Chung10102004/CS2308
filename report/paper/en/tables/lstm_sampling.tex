@@ -1,0 +1,18 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Testing the training sample of BiLSTM-ESIM, three seeds per variant: nDCG@10 (top) and the difference between the first two rows (bottom). \sig: $p<0.05$ after Holm over the six datasets.}
+\label{tab:lstm_sampling}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+BiLSTM-ESIM & BioASQ & TREC-COVID & OHSUMED & TREC-CT & SciFact & NFCorpus & Mean \\
+\midrule
+Original sampling & 64.4 & 53.3 & 37.4 & 25.7 & 69.9 & 25.4 & 46.0 \\
+Relevant documents from the top 100 & 64.0 & 60.1 & 37.1 & 26.3 & 69.8 & 34.9 & 48.7 \\
+Same, trained on BioASQ & 76.4 & 61.5 & 39.3 & 27.1 & 71.9 & 32.0 & 51.4 \\
+\midrule
+Effect of the sampling & $-$0.4 & $+$6.8\sig & $-$0.4 & $+$0.7 & $-$0.1 & $+$9.5\sig & $+$2.7 [1.2, 4.2] \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,19 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Dropping the title and giving only the abstract: nDCG@10 and the margin of MedCPT-CE over each model, with ``title. abstract'' $\to$ abstract only. \sig: the margin with the abstract only has $p<0.05$ after Holm over 5 tests.}
+\label{tab:docfmt}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrr}
+\toprule
+ & \multicolumn{2}{c}{TREC-COVID} \\ System & nDCG@10 & MedCPT margin \\
+\midrule
+\rowcolor{mainc!10} MedCPT-CE & 69.4 $\to$ 67.3 & -- \\
+bge-reranker-base & 68.6 $\to$ 65.6 & $+$0.8 $\to$ $+$1.7 \\
+bge-reranker-large & 74.1 $\to$ 71.7 & $-$4.7 $\to$ $-$4.3 \\
+bge-reranker-v2-m3 & 78.6 $\to$ 74.3 & $-$9.2 $\to$ $-$6.9 \\
+mxbai-rerank-base & 83.1 $\to$ 81.9 & $-$13.6 $\to$ $-$14.6\sig \\
+MonoT5-base & 73.7 $\to$ 72.1 & $-$4.3 $\to$ $-$4.8 \\
+\bottomrule
+\end{tabular}}
+\end{table}

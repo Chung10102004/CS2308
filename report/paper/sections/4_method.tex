@@ -1,0 +1,63 @@
+\section{Phương pháp}
+\label{sec:method}
+
+\subsection{Bài toán}
+Cho truy vấn $q$ và danh sách ứng viên $C_q$ gồm tối đa 100 tài liệu đầu của BM25, reranker gán điểm $s(q,d)$ cho mỗi $d\in C_q$ rồi sắp xếp lại. Mọi hệ thống dùng \emph{cùng} $C_q$, nên khác biệt về điểm số chỉ đến từ reranker và lượng văn bản nó đọc được (mục~\ref{sec:limits}). Hai tài liệu hòa điểm giữ thứ tự BM25 (Phụ lục~\ref{app:ties}).
+
+\subsection{Mô hình trung tâm: MedCPT-CE}
+MedCPT-CE \citep{jin2023medcpt} là một cross-encoder 12 lớp, khoảng 110 triệu tham số. Ba đặc điểm trong cách huấn luyện nó là cơ sở cho các giả thuyết của bài:
+\begin{itemize}
+\item \textbf{Tiền huấn luyện y sinh.} Trọng số khởi tạo từ PubMedBERT \citep{gu2021pubmedbert}, học từ văn bản PubMed.
+\item \textbf{Dữ liệu xếp hạng y sinh.} Mô hình học từ 18,3 triệu cặp truy vấn--bài báo được bấm, lấy từ 7,7 triệu truy vấn trong log PubMed các năm 2020--2022. Trước đó, tác giả đã loại 79 triệu truy vấn ``từ khóa'', gồm truy vấn một từ và truy vấn mà mọi bài được bấm đều chứa nguyên văn. Ở mỗi truy vấn được giữ lại, ít nhất một bài được bấm \emph{không} chứa nguyên văn truy vấn. Bài đó có thể dùng từ khác, hoặc chỉ dùng cùng các từ theo thứ tự khác. Từ đó chúng tôi đặt giả thuyết \textbf{H1}: MedCPT-CE mạnh nhất khi tài liệu đúng dùng từ khác với truy vấn.
+\item \textbf{Không có bài sai trong 50 hạng đầu.} Mỗi bài đúng đi với 31 bài sai lấy từ hạng 50 đến 200 của bộ truy hồi MedCPT. Tác giả coi đây là bài sai khó, so với cách lấy ngẫu nhiên. Chúng tôi lưu ý thêm rằng 50 hạng đầu, tức những bài gần với truy vấn nhất, không được dùng. Từ đó, sau khi thấy mô hình yếu trên TREC-COVID, chúng tôi đặt giả thuyết \textbf{H2}: nó yếu khi phải chọn giữa các bài cùng rất gần với truy vấn. Giả thuyết thứ ba, \textbf{H3}, chỉ được đặt ra sau kết quả tinh chỉnh, nên nằm ở mục~\ref{sec:h2}.
+\end{itemize}
+
+Chúng tôi chọn MedCPT-CE làm trung tâm vì nó là reranker công khai được huấn luyện hoàn toàn trên dữ liệu y sinh, và vì nó nhỏ nên dễ triển khai.
+
+\subsection{Tách nguồn gốc của lợi thế}
+\label{sec:chain}
+So MedCPT-CE với một mô hình tổng quát bất kỳ sẽ trộn nhiều khác biệt. Chúng tôi dùng một chuỗi ba cross-encoder cùng kiến trúc BERT-base \citep{devlin2019bert} (12 lớp, 768 chiều):
+\begin{center}
+\small BERT (tự huấn luyện) $\to$ PubMedBERT (tự huấn luyện) $\to$ MedCPT-CE
+\end{center}
+Chúng tôi tự huấn luyện hai mô hình đầu bằng \emph{cùng một quy trình}, trên bộ ba huấn luyện chính thức của MS MARCO \citep{bajaj2016msmarco}: một truy vấn $q$, một bài đúng $d^+$ và một bài sai lấy từ BM25 top-1000. Với $N_q$ là tập bài sai của truy vấn, mọi mô hình nơ-ron chúng tôi huấn luyện trong bài đều tối thiểu
+\begin{equation}
+\label{eq:loss}
+\mathcal{L}=-\log\frac{\exp s(q,d^+)}{\exp s(q,d^+)+\sum_{d\in N_q}\exp s(q,d)} .
+\end{equation}
+Hai mô hình học cùng 256.000 bộ ba, theo cùng thứ tự, PubMedBERT ba seed và BERT hai seed, tức các lần huấn luyện với khởi tạo và dữ liệu rút ngẫu nhiên khác nhau. Chúng chỉ khác điểm khởi đầu (trọng số và bộ từ vựng đi kèm), nên bước thứ nhất đo tác động của \emph{tiền huấn luyện y sinh}. Bước thứ hai giữ điểm khởi đầu là một mô hình PubMedBERT và thay \emph{toàn bộ cách huấn luyện xếp hạng} bằng cách của MedCPT: nguồn, lượng và loại nhãn của dữ liệu (lượt bấm) cùng cách lấy bài sai đều đổi, nên bước này không tách được từng yếu tố. Có một khác biệt nhỏ về điểm khởi đầu: PubMedBERT có hai bản, học từ tóm tắt hoặc từ cả toàn văn. Mô hình của chúng tôi dùng bản đầu, còn bộ từ vựng của MedCPT-CE trùng khít bản sau; mục~\ref{sec:rq2} kiểm xem khác biệt này có đổi kết luận không. Chi tiết, và một quy trình đầu tiên đã hỏng, ở Phụ lục~\ref{app:chain}.
+
+\subsection{Kiểm các nguyên nhân bằng can thiệp}
+\label{sec:twobytwo}
+Các can thiệp dưới đây giữ nguyên ứng viên và nhãn, và đổi truy vấn hoặc đổi mô hình.
+
+\pp{Từ khóa do người viết} Mỗi chủ đề TREC-COVID có sẵn một bản từ khóa. Cách này tự nhiên nhưng đổi nhiều thứ cùng lúc: ``what is the origin of COVID-19'' thành ``coronavirus origin'' vừa bỏ dạng câu hỏi, vừa đổi tên bệnh.
+
+\pp{Thiết kế 2$\times$2 sinh bằng luật} Để tách hai yếu tố này, chúng tôi tạo bốn bản của mỗi câu hỏi TREC-COVID: \emph{dạng câu} (câu hỏi gốc, hoặc bỏ từ chức năng và từ để hỏi) nhân với \emph{tên gọi} (giữ ``COVID-19'', hoặc đổi các tên mới thành ``coronavirus'', từ đã có trước đại dịch). Nếu mô hình yếu vì dạng câu hỏi, yếu tố thứ nhất phải có tác động; nếu yếu vì không quen thuật ngữ mới, yếu tố thứ hai phải có tác động.
+
+\pp{Thay thuật ngữ bằng từ đồng nghĩa} Mỗi thuật ngữ MeSH trong truy vấn được thay bằng một đồng nghĩa trong cùng mục từ, ít trùng từ nhất với bản gốc, ví dụ ``vitamin B12'' thành ``cyanocobalamin''. Phép này kiểm H1 bằng can thiệp: mô hình biết từ đồng nghĩa phải ít bị ảnh hưởng.
+
+\pp{Rút gọn truy vấn lâm sàng} Truy vấn OHSUMED gồm mô tả bệnh nhân rồi đến nhu cầu thông tin; truy vấn TREC-CT là cả một hồ sơ. Chúng tôi chỉ giữ một phần: nhu cầu thông tin (OHSUMED), câu đầu của hồ sơ (TREC-CT), hoặc chỉ các thuật ngữ MeSH (cả hai bộ). Nếu MedCPT-CE thắng nhờ hiểu cả đoạn mô tả, khoảng cách phải hẹp lại khi bỏ đoạn đó. Phép này có hai giới hạn: bản chỉ còn thuật ngữ cũng mất tuổi, giới và phủ định, và truy vấn ngắn hơn chừa thêm chỗ cho tài liệu trong 512 token. Lần chạy đầu dùng một từ điển hẹp hơn, bỏ sót vài từ thông dụng như ``cancer''; chúng tôi báo cáo lần chạy lại với từ điển MeSH đầy đủ. Khoảng cách giữa các mô hình chỉ lệch tối đa 1,4 điểm giữa hai lần, và kết luận không đổi.
+
+\pp{Tinh chỉnh} Chúng tôi tinh chỉnh MedCPT-CE theo ba nhánh: câu hỏi BioASQ; \emph{cùng} các câu hỏi đó rút thành từ khóa; và câu hỏi tài chính của FiQA. Nhánh thứ hai chỉ khác nhánh đầu ở dạng truy vấn, nhánh thứ ba khác ở lĩnh vực. Mỗi nhánh dùng 5.000 nhóm huấn luyện; mỗi nhóm gồm một truy vấn, một bài đúng và bảy bài sai, đều nằm trong BM25 top-100. Mọi nhánh dùng hàm mất mát \eqref{eq:loss}, tối đa 320 token, AdamW với tốc độ học $2\cdot10^{-5}$, bốn nhóm mỗi bước, một lượt qua dữ liệu, checkpoint cuối và ba seed. Để kiểm H2, hai nhánh nữa học \emph{cùng} câu hỏi FiQA và \emph{cùng} bài đúng, chỉ khác bài sai: ở hạng BM25 1--50 (bài sai gần) hoặc 51--100 (bài sai xa). Năm nhánh này có chung hai điểm: học từ nhãn hỏi--đáp, và học trên ứng viên của BM25. Hai nhánh cuối bỏ từng điểm một. Một nhánh học từ NFCorpus, nơi nhãn là liên kết trích dẫn chứ không phải câu trả lời; nhánh kia dùng đúng các câu hỏi và bài đúng của hai nhánh FiQA trên, nhưng lấy bài sai ngẫu nhiên ngoài top-100. Câu hỏi huấn luyện có chung bài đúng với tập test, và tài liệu trùng với các bộ test khác, đều bị loại. Tiêu chí chính của ba nhánh đầu là mức tăng của nhánh BioASQ trên trung bình của TREC-COVID và OHSUMED, hai bộ có câu hỏi mà mô hình chưa học.
+
+\subsection{Các hệ thống so sánh}
+Tên checkpoint và phiên bản ở Phụ lục~\ref{app:ckpt}. Trong một số bảng, chúng tôi viết gọn các tên bge-reranker-base, -large và -v2-m3 thành bge-base, bge-large và bge-v2-m3, và mxbai-rerank-base thành mxbai.
+\begin{itemize}
+\item \textbf{Cùng cỡ với MedCPT-CE}, học từ MS MARCO: hai checkpoint công khai BERT và BioBERT \citep{lee2020biobert} của nhóm \texttt{nboost}, và ELECTRA-base \citep{clark2020electra}. Trong bài, ``BERT'' là checkpoint công khai này; mô hình ở mục~\ref{sec:chain} luôn được ghi là ``tự huấn luyện''. Checkpoint BioBERT xếp ngược thứ tự trên hai bộ (Phụ lục~\ref{app:cased}), nên chúng tôi không dùng nó để trả lời RQ2.
+\item \textbf{Cross-encoder tổng quát khác:} bge-reranker-base/large \citep{xiao2024cpack}, bge-reranker-v2-m3 \citep{chen2024m3}, mxbai-rerank-base \citep{shakir2024mxbai}, MonoT5-base \citep{nogueira2020monot5}. Chúng tôi gọi các mô hình dưới một tỷ tham số là \emph{nhỏ và vừa}.
+\item \textbf{Mô hình ngôn ngữ lớn:} Qwen3-Reranker-4B \citep{zhang2025qwen3embedding}, GPT-6 Luna của OpenAI (xếp cả danh sách, cửa sổ 20, bước 10 như RankGPT) và Jev \citep{almeida2026jev}, một dịch vụ xếp hạng lại của TypeSafe AI. Hai hệ thống sau là API trả phí, chỉ được chấm trên TREC-COVID, NFCorpus và SciFact.
+\item \textbf{Mốc khác:} MedCPT \emph{bi-encoder}, mô hình mã hóa truy vấn và tài liệu riêng rồi so hai vector; LambdaMART \citep{burges2010ranknet} trên 11 đặc trưng; và BiLSTM-ESIM \citep{chen2017esim}, mô hình học từ đầu không có tiền huấn luyện (Phụ lục~\ref{app:esim}).
+\end{itemize}
+
+\subsection{Đánh giá}
+\label{sec:eval}
+\pp{Thước đo} nDCG@10 đo chất lượng 10 kết quả đầu: tài liệu càng liên quan và càng đứng cao thì điểm càng lớn; 100 là thứ tự lý tưởng. Truy vấn không có bài đúng nào trong top-100 nhận 0. Trung bình qua các bộ là trung bình cộng của điểm từng bộ. Cross-encoder đọc tối đa 512 token; truy vấn dài hơn 256 token bị cắt. Chênh lệch trong bài tính trên số chưa làm tròn.
+
+\pp{Mức bão hòa và khả năng tách mức liên quan} Dải điểm của một truy vấn là khoảng từ điểm thấp nhất đến điểm cao nhất trong 100 ứng viên. Chúng tôi đo mức bão hòa bằng hai số: số ứng viên có điểm trong 5\% trên cùng của dải, và khoảng cách điểm giữa hạng 1 và hạng 10 tính theo \% dải. Các ứng viên trong 5\% trên cùng tạo thành \emph{nhóm bão hòa}; nhóm này lớn và khoảng cách nhỏ nghĩa là mô hình khó tách các bài đầu. Với bộ có nhãn hai mức, chúng tôi đo xác suất mô hình xếp một bài mức cao trên một bài mức thấp hơn, tính trên mọi cặp bài của mỗi truy vấn.
+
+\pp{Kiểm định} Mọi so sánh ghép cặp theo truy vấn. Khoảng tin cậy (KTC) 95\% và giá trị $p$ tính từ hai nguồn dao động: truy vấn (bootstrap, tức lấy mẫu lại có hoàn lại, 4.000 lần) và seed huấn luyện, với phân phối $t$. Khi làm nhiều phép thử cùng lúc, chúng tôi dùng hiệu chỉnh Holm, tức siết ngưỡng $p$ để hạn chế kết luận nhầm. So sánh MedCPT-CE với các đối thủ gồm ba nhóm Holm riêng: ba bộ đã xem trước, ba bộ thêm sau, và ba bộ đối chứng. Mỗi bảng phân tích là một nhóm riêng; chú thích ghi số phép thử, kể cả những phép thử không in ra.
+
+\pp{Trình tự phân tích} H1 và phân tích về dạng truy vấn được đặt ra \emph{sau khi} đã thấy kết quả trên TREC-COVID, NFCorpus và SciFact, nên chúng mang tính khám phá trên ba bộ này. H2, phân tích về mười bài đầu, về mức bão hòa, về mức liên quan và về cách gộp hai mô hình cũng được thêm sau. Hai dự đoán cho ba bộ thêm sau được đặt ra trước khi chạy: nếu lợi thế của MedCPT-CE đến từ miền y sinh, nó phải hơn BERT trên BioASQ, OHSUMED và TREC-CT; nếu H1 đúng, khoảng cách phải lớn hơn trên OHSUMED và TREC-CT, nơi bài đúng ít trùng từ với truy vấn, so với trên BioASQ. Hai dự đoán này và tiêu chí chính của thí nghiệm tinh chỉnh chỉ nằm trong ghi chú làm việc, không có dấu thời gian để kiểm. Với sáu thí nghiệm cuối (hai mô hình tự huấn luyện; bài sai gần và xa; rút gọn truy vấn lâm sàng; hai nhánh tách loại nhãn với loại ứng viên; phép kiểm điểm khởi đầu của PubMedBERT, được thêm sau khi có kết quả RQ2; và phép kiểm cách nhập văn bản), dự đoán và cách đọc kết quả được commit vào kho mã trước khi có số (tệp \texttt{predictions.md}). Riêng với phép kiểm cách nhập, số của các mô hình kia đã có từ trước; chỉ còn thiếu số của MedCPT-CE (Phụ lục~\ref{app:e0}). Các commit này nằm trên máy của nhóm và chỉ được đẩy lên GitHub cùng bản cuối, nên dấu thời gian của chúng không do bên thứ ba xác nhận. Riêng quy trình huấn luyện hai mô hình ở mục~\ref{sec:chain} đã được đổi một lần, sau khi chúng tôi thấy điểm test của lần chạy đầu; quy trình mới dùng bộ ba chuẩn của MS MARCO và là quy trình duy nhất chúng tôi thử sau đó.
+
+\pp{Mức bằng chứng} \emph{Tương quan}: phân tầng theo đặc trưng truy vấn. Khi phân tầng theo mức trùng từ, chúng tôi chỉ xét hiệu giữa hai mô hình nơ-ron, vì hiệu với BM25 tương quan một cách cơ học với mức trùng từ. \emph{Can thiệp}: đổi một phần đầu vào hoặc một thành phần của mô hình và giữ nguyên phần còn lại; đây là bằng chứng mạnh hơn về nguyên nhân. TREC-COVID (50 truy vấn) và OHSUMED (63) chỉ phát hiện được chênh lệch lớn: ``không có ý nghĩa thống kê'' ở đó không có nghĩa là ``bằng nhau''.

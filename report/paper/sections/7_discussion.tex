@@ -1,0 +1,43 @@
+\section{Thảo luận}
+\label{sec:discussion}
+
+\subsection{Mô hình nào cho dữ liệu nào, và vì sao}
+\label{sec:guide}
+Bảng~\ref{tab:guide} gom các kết quả thành khuyến nghị. Khuyến nghị chỉ về thứ tự hiển thị kết quả tra cứu. Điểm cao không có nghĩa là bằng chứng tốt hay còn cập nhật, nên không dùng chúng cho quyết định lâm sàng hay tổng quan hệ thống.
+
+\pp{Loại nhãn chỉ giải thích được một phần} MedCPT-CE học từ lượt bấm, vốn cho biết bài nào đáng mở hơn là bài nào trả lời được câu hỏi. Vì vậy, nó có thể hợp với bộ mà bài đúng là bài được trích dẫn hơn là bài chứa câu trả lời. So với PubMedBERT học MS MARCO, một phần kết quả hợp với cách giải thích này: MedCPT-CE hơn 13,8 điểm trên mệnh đề SciFact không có câu bằng chứng nhưng chỉ 0,2 điểm khi có, và kém rõ trên TREC-COVID, NQ và FiQA. Phần khác thì không. NFCorpus cũng có nhãn liên kết mà nó kém 1,1 điểm, không có ý nghĩa; trên TREC-CT, lợi thế của nó trước BERT và bge-reranker-v2-m3 nằm ở thử nghiệm đủ điều kiện chứ không ở thử nghiệm chỉ cùng bệnh; và MedCPT bi-encoder cũng học từ lượt bấm mà không thấp hơn nó trên TREC-COVID (72,8 và 69,4). Tinh chỉnh bằng liên kết trích dẫn cũng lấy lại 5,8 trong 9,2 điểm chênh với bge-reranker-v2-m3 trên TREC-COVID.
+
+\pp{Khi phải tự huấn luyện} Tính trung bình, thứ có ích ở đây là mô hình nền đã đọc PubMed, hơn là dữ liệu xếp hạng lấy từ PubMed. Vì vậy, PubMedBERT học bộ ba MS MARCO là mốc nên thử trước. Chỉ sau hơn một giờ học trên một GPU T4, nó đạt 59,5 trên y sinh, gần bằng MedCPT-CE, và 32,5 ngoài y sinh, so với 26,5. Bản PubMedBERT học cả toàn văn đạt 60,2 trên y sinh, ngang MedCPT-CE, nhưng chúng tôi mới chạy một seed. Mốc này không thay được MedCPT-CE ở mọi việc. Để tìm bài liên quan tới một mệnh đề, cả hai bản kém nó hơn 5 điểm. Để tìm thử nghiệm lâm sàng, bản học tóm tắt kém 7,4 điểm và bản toàn văn kém 2,1; hai mức này chưa có ý nghĩa, nhưng MedCPT-CE vẫn là lựa chọn an toàn hơn. Ngoài ra, MS MARCO chỉ được cung cấp cho nghiên cứu phi thương mại.
+
+\pp{Khi chọn mô hình có sẵn} Qwen3-4B tốt hơn trên y sinh nhưng cần 24 giây mỗi truy vấn trên GPU T4, so với 0,6 giây của MedCPT-CE (Hình~\ref{fig:pareto}), nên hợp khi chất lượng quan trọng hơn thời gian. Nếu truy vấn tra y văn có cả mô tả bệnh nhân và câu hỏi, có thể thử chỉ đưa câu hỏi vào reranker. Trên OHSUMED, việc này giúp MedCPT-CE ở 42 trong 63 truy vấn nhưng làm kém đi ở 17, và nó bỏ mất dữ kiện như tuổi hay thai kỳ, nên người đọc vẫn phải đối chiếu bài với bệnh nhân. Với hồ sơ TREC-CT, rút gọn làm mất điểm.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\colfig]{figures/pareto}
+\caption{Độ trễ và chất lượng trung bình trên TREC-COVID, SciFact và NFCorpus. Hình thoi: API; hình tròn: mô hình mở, đo trên một GPU T4. Ba bộ này không gồm hai bộ lâm sàng, nơi MedCPT-CE mạnh nhất; API chỉ được chấm trên ba bộ này. Không đo BERT; nó có cùng kiến trúc với MedCPT-CE. Số liệu ở Phụ lục~\ref{app:cost}.}
+\label{fig:pareto}
+\end{figure}
+
+\subsection{Kết hợp hai loại mô hình}
+\label{sec:fusion}
+\input{tables/fusion}
+Nếu MedCPT-CE và mô hình tổng quát sai ở những truy vấn khác nhau, gộp chúng có thể có lợi. Chúng tôi gộp thứ hạng của hai mô hình bằng RRF \citep{cormack2009rrf}, tức cộng nghịch đảo thứ hạng của mỗi bài trong từng danh sách, và không dò tham số. MedCPT-CE cộng bge-reranker-v2-m3 đạt 62,2 trên sáu bộ y sinh (Bảng~\ref{tab:fusion}), hơn MedCPT-CE 2,1 điểm (từ 1,1 đến 3,1) và hơn bge-reranker-v2-m3 3,2 điểm (từ 2,4 đến 4,0). Đây là điểm cao nhất trong mọi cặp chúng tôi thử (Phụ lục~\ref{app:pairs}).
+
+Có bốn điều cần biết khi dùng kết quả này. (i) Gộp mô hình có lợi ích chung: trong 15 cặp chỉ gồm mô hình tổng quát, sáu cặp cũng hơn mô hình tốt hơn trong cặp một cách có ý nghĩa, từ 1,7 đến 2,7 điểm, dù không cặp nào vượt 59,7; ngược lại, cặp bge-reranker-base và bge-reranker-v2-m3 kém đi 1,7 điểm. Vậy không phải toàn bộ mức tăng là nhờ mô hình chuyên miền. (ii) Mức tăng so với MedCPT-CE chủ yếu đến từ TREC-COVID; bỏ bộ này, nó còn 0,6 điểm và không có ý nghĩa. Trên SciFact, gộp làm giảm 1,8 điểm. (iii) Ngoài y sinh, cặp này kém bge-reranker-v2-m3 dùng riêng 3,5 điểm. (iv) Chúng tôi chọn cặp này sau khi đã thấy kết quả trên tập test. Tập dev, vốn chỉ có ở NFCorpus và SciFact, sẽ chọn MedCPT-CE cộng mxbai, cặp chỉ hơn MedCPT-CE 0,2 điểm trên sáu bộ.
+
+\pp{Chỉ xếp lại nhóm bão hòa} Thứ tự của MedCPT-CE trong nhóm bão hòa kém tin cậy, nên có thể giữ nguyên phần còn lại và chỉ để bge-reranker-v2-m3 xếp lại nhóm này. Trên TREC-COVID, điểm tăng từ 69,4 lên 75,9, tức thu hồi 6,5 trong 9,2 điểm chênh giữa hai mô hình. Ở năm bộ y sinh còn lại, nhóm này trung bình chỉ có từ một đến bốn bài và điểm gần như không đổi (0,2). Chúng tôi vì vậy chưa thấy cách này gây hại ở nơi MedCPT-CE đang tốt, và mô hình thứ hai chỉ phải đọc trung bình 7 trên 100 bài. Nó cũng được nghĩ ra sau khi thấy kết quả test. Ngưỡng 5\% không quyết định kết quả: với ngưỡng 2\% và 10\%, mức tăng trên TREC-COVID là 6,5 và 6,9 điểm.
+
+\subsection{Độ tin cậy và hạn chế}
+\pp{Nhãn thiếu} SciFact-Open bổ sung nhãn chuyên gia cho 190 mệnh đề \emph{khác} với 300 mệnh đề ở trên, tất cả đều có bằng chứng. Khi thêm nhãn, MedCPT-CE được cộng ít hơn các mô hình bge và mxbai (Phụ lục~\ref{app:labels}; chưa kiểm định), nên trên nhóm có bằng chứng, lợi thế vốn nhỏ của nó có thể còn hẹp hơn. Trên TREC-COVID, nó đưa nhiều bài chưa được chấm vào top-10 hơn (92,2\% bài đã chấm, so với 98,2\% của bge-reranker-v2-m3). Khi bỏ mọi bài chưa chấm, khoảng cách giảm từ 9,2 còn 6,7 điểm. Trên TREC-CT, cũng bỏ bài chưa chấm, MedCPT-CE vẫn hơn BERT 4,0 và hơn bge-reranker-v2-m3 4,3 điểm, đều có ý nghĩa. Lợi thế trước mxbai và bge-reranker-base thì giảm mạnh, từ 18,9 và 16,2 còn cùng mức 10,1 điểm, vì mười bài đầu của chúng có nhiều thử nghiệm chưa được chấm (Bảng~\ref{tab:labelcheck}). Bốn bộ y sinh còn lại chỉ ghi bài đúng, không ghi bài đã chấm là sai, nên không kiểm được như vậy; trong đó có OHSUMED, nơi nó hơn BERT nhiều nhất. CORD-19 còn chứa nhiều bản của cùng một bài, và các bản này đôi khi nhận mức nhãn khác nhau, nên phép so mức 2 với mức 1 có nhiễu.
+
+\pp{Hạn chế}\label{sec:limits} Ngoài vấn đề nhãn thiếu, các kết luận trên có những giới hạn sau.
+\begin{itemize}
+\item TREC-COVID là bộ y sinh duy nhất cho thấy điểm yếu rõ. NQ và FiQA lặp lại hiện tượng nhưng nằm ngoài y sinh, nên với chúng, không tách được ``nhãn đo câu trả lời'' khỏi ``xa miền huấn luyện''.
+\item Phần lớn phân tích ở mục~\ref{sec:analysis} được thêm sau khi có kết quả, nên mang tính khám phá; TREC-COVID và OHSUMED chỉ có 50 và 63 truy vấn.
+\item Lợi thế trên SciFact nằm ở nhóm có nhãn yếu nhất: bài đúng được trích dẫn nhưng không có câu bằng chứng. Nếu chỉ tính nhóm có bằng chứng, khoảng cách với bge-reranker-v2-m3 trên sáu bộ giảm từ 1,1 còn 0,4 điểm.
+\item ``Tổng quát'' không có nghĩa là chưa từng thấy y sinh. Họ mô hình của bge-reranker-v2-m3 học từ một tập dữ liệu có cả PubMedQA và NQ,\footnote{\url{https://huggingface.co/datasets/Shitao/bge-m3-data}} nên điểm của nó trên NQ có thể được lợi.
+\item Từ đồng nghĩa và bản rút gọn được sinh tự động từ MeSH, chưa được người kiểm. Một số bản thay nghe lạ hoặc sai về y khoa, ví dụ ``TGF-beta'' thành ``milk growth factor'', ``lactase deficiency'' thành ``lac z protein deficiency''.
+\item Log PubMed dùng để huấn luyện MedCPT không công khai, nên không kiểm được mức trùng với các bộ test. Mô hình API cũng có thể đã thấy các bộ công khai này.
+\item Ngân sách đầu vào của các hệ thống không bằng nhau: cross-encoder đọc tối đa 512 token cho cả truy vấn và tài liệu, Qwen3-4B đọc 512 token tài liệu cộng truy vấn, GPT-6 Luna đọc 300 từ mỗi tài liệu. bge-reranker-v2-m3 đọc được chuỗi dài hơn 512 token, nên giới hạn này có thể bất lợi cho nó trên TREC-CT, bộ có tài liệu dài nhất.
+\item Chúng tôi chỉ phân tích sâu một mô hình y sinh, nên kết luận là về MedCPT-CE, không phải về mọi reranker chuyên miền.
+\end{itemize}

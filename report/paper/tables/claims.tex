@@ -1,0 +1,26 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{SciFact theo loại nhãn: chênh nDCG@10 [KTC 95\%] của MedCPT-CE với từng hệ thống, ở mệnh đề có và không có câu bằng chứng trong bài đúng. \sig: $p<0{,}05$ sau hiệu chỉnh Holm trên 22 phép thử (không tính BM25).}
+\label{tab:claims}
+\resizebox{\ifdim\width>\columnwidth\columnwidth\else\width\fi}{!}{%
+\begin{tabular}{lrr}
+\toprule
+MedCPT-CE trừ & Có câu bằng chứng (188) & Không có (112) \\
+\midrule
+BM25 & $+$6{,}7 [3{,}9; 9{,}5] & $+$20{,}1 [13{,}7; 26{,}5] \\
+\midrule
+BERT (nboost) & $+$2{,}6 [0{,}2; 5{,}0] & $+$18{,}8 [12{,}7; 24{,}9]\sig \\
+BioBERT (nboost) & $+$8{,}4 [4{,}4; 12{,}3]\sig & $+$42{,}0 [34{,}1; 49{,}9]\sig \\
+ELECTRA (MS MARCO) & $+$4{,}4 [1{,}6; 7{,}1]\sig & $+$26{,}6 [20{,}0; 33{,}2]\sig \\
+bge-reranker-base & $+$4{,}8 [2{,}3; 7{,}3]\sig & $+$13{,}5 [7{,}8; 19{,}1]\sig \\
+bge-reranker-large & $+$1{,}6 [$-$0{,}5; 3{,}8] & $+$11{,}6 [6{,}0; 17{,}3]\sig \\
+bge-reranker-v2-m3 & $+$1{,}4 [$-$0{,}7; 3{,}6] & $+$12{,}6 [6{,}3; 18{,}8]\sig \\
+mxbai-rerank-base & $+$1{,}2 [$-$1{,}3; 3{,}7] & $+$18{,}2 [12{,}8; 23{,}6]\sig \\
+MonoT5-base & $+$2{,}1 [$-$0{,}2; 4{,}4] & $+$13{,}2 [7{,}9; 18{,}6]\sig \\
+Qwen3-4B & $-$1{,}5 [$-$3{,}8; 0{,}7] & $+$3{,}3 [$-$1{,}4; 8{,}0] \\
+Jev & $-$2{,}0 [$-$3{,}9; 0{,}0] & $+$3{,}6 [$-$1{,}7; 8{,}8] \\
+GPT-6 Luna & $-$1{,}3 [$-$3{,}8; 1{,}3] & $+$1{,}6 [$-$3{,}7; 6{,}9] \\
+\bottomrule
+\end{tabular}}
+\end{table}

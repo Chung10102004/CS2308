@@ -1,0 +1,29 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{TREC-COVID: replacing the question by the keyword version written at NIST, with candidates and labels fixed. Top: against each rival; Holm over the 74 comparisons of every input change on every dataset. Bottom: robustness checks, uncorrected $p$.}
+\label{tab:inputs}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Change of} & Difference of & & $p$ after & Gap \\ Compared with & MedCPT-CE & rival & changes [95\% CI] & $p$ & Holm & before $\to$ after \\
+\midrule
+BERT & $+$6.1 & $-$4.7 & $+$10.8 [5.5, 16.1] & $<$0.001 & 0.012\sig & $-$3.3 $\to$ $+$7.5 \\
+BioBERT & $+$6.1 & $-$5.8 & $+$11.9 [6.8, 17.1] & $<$0.001 & 0.002\sig & $-$8.9 $\to$ $+$3.0 \\
+ELECTRA & $+$6.1 & $+$1.9 & $+$4.2 [$-$1.2, 9.5] & 0.122 & 1.00 & $+$0.7 $\to$ $+$4.8 \\
+bge-base & $+$6.1 & $+$2.5 & $+$3.6 [$-$2.2, 9.3] & 0.218 & 1.00 & $+$0.8 $\to$ $+$4.4 \\
+bge-v2-m3 & $+$6.1 & $-$0.4 & $+$6.5 [1.1, 11.9] & 0.020 & 1.00 & $-$9.2 $\to$ $-$2.7 \\
+mxbai & $+$6.1 & $-$0.7 & $+$6.9 [1.4, 12.3] & 0.015 & 0.99 & $-$13.6 $\to$ $-$6.8 \\
+\midrule
+BERT: drop the 2 topics with the largest difference & $+$5.7 & $-$3.3 & $+$9.0 [4.0, 14.0] & $<$0.001 & -- & $-$3.2 $\to$ $+$5.8 \\
+BERT: drop unjudged documents & $+$4.4 & $-$4.2 & $+$8.6 [3.1, 14.1] & 0.003 & -- & $-$2.4 $\to$ $+$6.2 \\
+BERT: rerank the top 50 only & $+$3.5 & $-$3.2 & $+$6.7 [2.0, 11.4] & 0.006 & -- & $+$0.3 $\to$ $+$7.0 \\
+BERT: rerank the top 30 only & $+$0.3 & $-$2.8 & $+$3.1 [$-$1.7, 7.9] & 0.198 & -- & $+$3.2 $\to$ $+$6.3 \\
+\midrule
+bge-v2-m3: drop the 2 topics with the largest difference & $+$5.1 & $+$0.8 & $+$4.3 [$-$0.2, 8.9] & 0.063 & -- & $-$8.4 $\to$ $-$4.0 \\
+bge-v2-m3: drop unjudged documents & $+$4.4 & $-$0.4 & $+$4.7 [$-$0.4, 9.8] & 0.068 & -- & $-$6.7 $\to$ $-$1.9 \\
+bge-v2-m3: rerank the top 50 only & $+$3.5 & $-$2.1 & $+$5.6 [0.2, 11.0] & 0.044 & -- & $-$7.6 $\to$ $-$2.0 \\
+bge-v2-m3: rerank the top 30 only & $+$0.3 & $-$1.5 & $+$1.9 [$-$2.3, 6.1] & 0.379 & -- & $-$4.6 $\to$ $-$2.7 \\
+\bottomrule
+\end{tabular}}
+\end{table}

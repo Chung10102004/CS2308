@@ -1,0 +1,25 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Đối chiếu với số công bố (dưới vạch) trên TREC-COVID, SciFact và NFCorpus. Năm dòng đầu dưới vạch lấy theo \citet{abdallah2025rerankers}. Dòng MedCPT là số của tác giả với tầng truy xuất khác; các dòng còn lại dùng BM25 top-100. Cách nhập văn bản có thể khác (Phụ lục~\ref{app:e0}).}
+\label{tab:api}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+Hệ thống & TREC-COVID & NFCorpus & SciFact & TB \\
+\midrule
+ GPT-6 Luna & 85{,}5 & 38{,}6 & 79{,}8 & 67{,}9 \\
+ Jev & 86{,}1 & 38{,}4 & 79{,}5 & 68{,}0 \\
+ Qwen3-4B & 85{,}1 & 37{,}4 & 79{,}3 & 67{,}3 \\
+\rowcolor{mainc!10} MedCPT-CE & 69{,}4 & 34{,}7 & 79{,}6 & 61{,}2 \\
+\midrule
+RankGPT gpt-4 \citep{sun2023rankgpt} & 85{,}5 & 38{,}5 & 75{,}0 & 66{,}3 \\
+InRanker-3B \citep{laitz2025inranker} & 81{,}8 & 38{,}2 & 78{,}3 & 66{,}1 \\
+MonoT5-3B \citep{nogueira2020monot5} & 80{,}7 & 39{,}0 & 76{,}6 & 65{,}4 \\
+ListT5-3B \citep{yoon2024listt5} & 84{,}7 & 37{,}7 & 77{,}0 & 66{,}5 \\
+RankZephyr 7B \citep{pradeep2023rankzephyr} & 80{,}7 & 36{,}6 & 75{,}1 & 64{,}1 \\
+DecisionRank-8B \citep{wu2026decisionrank} & 86{,}5 & 40{,}8 & 80{,}1 & 69{,}1 \\
+MedCPT (tác giả) \citep{jin2023medcpt} & 70{,}9 & 35{,}5 & 76{,}1 & 60{,}8 \\
+\bottomrule
+\end{tabular}}
+\end{table}

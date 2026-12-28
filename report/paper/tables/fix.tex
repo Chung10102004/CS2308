@@ -1,0 +1,22 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Tinh chỉnh MedCPT-CE bằng 5.000 nhóm, ba seed mỗi nhánh: thay đổi nDCG@10 so với bản gốc. Ba nhánh FiQA ở giữa có cùng câu hỏi và cùng bài đúng, chỉ khác bài sai. Ô xám: bộ dùng để học; ``--'': không chấm. \sig: $p<0{,}05$ sau hiệu chỉnh Holm trên 49 ô. Trên TREC-CT, khoảng 40 đến 50\% mức mất của ba nhánh FiQA học trên ứng viên BM25 là do nhãn thiếu (mục~\ref{sec:h2}).}
+\label{tab:fix}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{llrrrrrr|r|rrr}
+\toprule
+Học từ & Bài sai (BM25) & BioASQ & TREC-COVID & OHSUMED & TREC-CT & SciFact & NFCorpus & TB 6 bộ & SciDocs & NQ & FiQA \\
+\midrule
+BioASQ, câu hỏi & hạng 1--100 & \cellcolor{black!8}$+$4{,}1\sig & $+$6{,}4 & $-$2{,}6 & $-$1{,}9 & $-$0{,}5 & $+$1{,}5\sig & $+$1{,}2 & $-$0{,}3 & $+$6{,}2\sig & $+$3{,}9\sig \\
+BioASQ, từ khóa & hạng 1--100 & \cellcolor{black!8}$+$4{,}0\sig & $+$4{,}7 & $-$5{,}6\sig & 0{,}0 & $-$0{,}3 & $+$1{,}2\sig & $+$0{,}7 & $-$0{,}9 & $+$5{,}0\sig & $+$2{,}6\sig \\
+FiQA, câu hỏi & hạng 1--100 & $+$1{,}5 & $+$9{,}0\sig & $+$0{,}6 & $-$8{,}7 & $-$0{,}7 & $+$1{,}6\sig & $+$0{,}6 & $+$1{,}1 & $+$8{,}7\sig & \cellcolor{black!8}$+$10{,}0\sig \\
+\midrule
+FiQA, câu hỏi & gần: hạng 1--50 & $+$1{,}1 & $+$9{,}3\sig & $-$0{,}9 & $-$15{,}0\sig & $-$1{,}0 & $+$1{,}7\sig & $-$0{,}8 & -- & -- & -- \\
+FiQA, câu hỏi & xa: hạng 51--100 & $+$2{,}3\sig & $+$7{,}8\sig & $+$2{,}0 & $-$5{,}7\sig & $-$1{,}0 & $+$1{,}6\sig & $+$1{,}2 & -- & -- & -- \\
+FiQA, câu hỏi & ngẫu nhiên & $+$0{,}5 & $-$5{,}2 & $+$2{,}2 & $-$0{,}1 & $-$0{,}8 & -- & -- & -- & -- & -- \\
+\midrule
+NFCorpus, trích dẫn & hạng 1--100 & $+$0{,}7 & $+$5{,}8 & $+$0{,}7 & $+$1{,}8 & $-$0{,}6 & \cellcolor{black!8}-- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table*}

@@ -1,0 +1,30 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Hai bước của Bảng~\ref{tab:decompose} dưới các cách tính khác nhau: thay đổi nDCG@10 trung bình [KTC 95\%, chưa hiệu chỉnh]. $\dagger$: KTC không chứa 0. Bỏ bài chưa chấm và gộp mức nhãn chỉ áp dụng cho TREC-COVID và TREC-CT, hai bộ có ghi bài đã chấm là sai. Ba bộ ở dòng riêng là nơi MedCPT-CE dẫn đầu nhóm, chọn sau khi thấy kết quả.}
+\label{tab:steps}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrr}
+\toprule
+Cách tính & Bước 1: tiền huấn luyện & Bước 2: huấn luyện xếp hạng \\
+\midrule
+Sáu bộ, như Bảng~\ref{tab:decompose} & $+$3{,}2 [1{,}9; 4{,}5]$^\dagger$ & $+$0{,}6 [$-$0{,}7; 1{,}9] \\
+\midrule
+Bỏ bài chưa chấm & $+$3{,}2 [2{,}0; 4{,}4]$^\dagger$ & $+$0{,}9 [$-$0{,}3; 2{,}2] \\
+Bỏ bài chưa chấm và gộp hai mức nhãn & $+$2{,}6 [1{,}5; 3{,}7]$^\dagger$ & $+$1{,}3 [0{,}1; 2{,}6]$^\dagger$ \\
+\midrule
+Bỏ BioASQ & $+$3{,}2 [1{,}7; 4{,}7]$^\dagger$ & $+$1{,}1 [$-$0{,}4; 2{,}7] \\
+Bỏ TREC-COVID & $+$2{,}6 [1{,}2; 4{,}0]$^\dagger$ & $+$2{,}6 [1{,}5; 3{,}7]$^\dagger$ \\
+Bỏ OHSUMED & $+$2{,}3 [0{,}8; 3{,}7]$^\dagger$ & $+$0{,}2 [$-$1{,}4; 1{,}8] \\
+Bỏ TREC-CT & $+$4{,}4 [2{,}9; 5{,}8]$^\dagger$ & $-$0{,}7 [$-$2{,}2; 0{,}8] \\
+Bỏ SciFact & $+$3{,}2 [1{,}9; 4{,}6]$^\dagger$ & $-$0{,}3 [$-$1{,}7; 1{,}2] \\
+Bỏ NFCorpus & $+$3{,}5 [1{,}9; 5{,}0]$^\dagger$ & $+$1{,}0 [$-$0{,}5; 2{,}5] \\
+\midrule
+Chỉ OHSUMED, TREC-CT, SciFact & $+$2{,}7 [0{,}6; 4{,}8]$^\dagger$ & $+$5{,}2 [3{,}5; 7{,}0]$^\dagger$ \\
+\midrule
+Mốc toàn văn: sáu bộ & $+$3{,}9 [2{,}4; 5{,}4]$^\dagger$ & $-$0{,}1 [$-$1{,}4; 1{,}3] \\
+Mốc toàn văn: bỏ TREC-COVID & $+$3{,}3 [1{,}9; 4{,}8]$^\dagger$ & $+$1{,}8 [0{,}7; 3{,}0]$^\dagger$ \\
+Mốc toàn văn: OHSUMED, TREC-CT, SciFact & $+$3{,}9 [1{,}8; 6{,}1]$^\dagger$ & $+$4{,}0 [2{,}3; 5{,}7]$^\dagger$ \\
+\bottomrule
+\end{tabular}}
+\end{table}

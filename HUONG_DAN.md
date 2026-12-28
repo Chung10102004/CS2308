@@ -1,6 +1,45 @@
 # Hướng dẫn BioRerank
 
-Cập nhật 09/11/2026. Chỉ dùng **GPT-6 Luna** cho API. Người dùng đã chọn **không phát sinh thêm phí API** sau E1.
+Cập nhật 29/12/2026.
+
+## Báo cáo (bản nộp)
+
+| Tệp | Nội dung |
+|---|---|
+| `report/paper/main.pdf` | Báo cáo tiếng Việt |
+| `report/paper/en/main.pdf` | Báo cáo tiếng Anh, cùng nội dung |
+| `report/paper/title.tex`, `report/paper/en/title.tex` | **Cần điền** họ tên, MSSV trước khi nộp |
+
+Hai bản dùng chung số liệu. Mọi bảng và hình được sinh từ run đã lưu, không gõ tay và không gọi mô hình:
+
+```bash
+make paper        # tính lại phân tích → bảng → hình → hai tệp PDF (khoảng 1 phút, cần tectonic)
+make test
+```
+
+| Bước | Tệp |
+|---|---|
+| Danh mục hệ thống, nDCG, kiểm định | `src/eval/paper.py` |
+| Phân tích | `scripts/paper_analysis.py`, `scripts/paper_core.py` → `results/paper/*.json` |
+| Bảng, hình (Việt + Anh) | `scripts/paper_build.py`, `scripts/paper_plots.py` |
+| Chọn ca tốt/kém theo quy tắc cố định | `scripts/paper_cases.py` |
+| LambdaMART trên các bộ mới | `scripts/paper_ltr.py` |
+| Dữ liệu huấn luyện của hai mô hình tự huấn luyện (RQ2) và lý do lần chạy đầu hỏng | `scripts/paper_msmarco.py` (cần mạng ở lần đầu) |
+| Phần tài liệu mỗi cross-encoder đọc được trong 512 token | `scripts/paper_tokens.py` (cần mạng ở lần đầu) |
+| Dự đoán ghi trước khi có kết quả | `report/paper/predictions.md` |
+| Job Kaggle (GPU T4) | `scripts/kaggle_job.py`, `scripts/paper_pipeline.py`, mã trong `src/kaggle_tasks/` |
+
+Dữ liệu không nằm trong kho mã, vì nhiều bộ có điều khoản riêng. Ba bộ cũ (TREC-COVID, SciFact, NFCorpus): `make local`, tức `make data bm25 metadata pack`, tạo `data/raw/` và `data/kaggle_pack/` (cần mạng và Java cho Pyserini). Chuỗi lệnh này được viết cho lần chạy tháng 11 và chưa được chạy lại từ đầu trên một máy mới.
+
+Tải lại dữ liệu mới: job `prep_bio` và `prep_nq` tạo BioASQ, OHSUMED, TREC-CT, FiQA, SciDocs, NQ và BM25 top-100; `python scripts/paper_pipeline.py pack2` tải về `data/pack2/`. Bộ thuật ngữ MeSH 2026 (`desc2026.gz` của NLM) đặt ở `data/raw/mesh/` rồi chạy `python -m src.data.mesh`; lệnh này đo mật độ thuật ngữ, sinh bản thay từ đồng nghĩa và bản rút gọn truy vấn lâm sàng.
+
+Báo cáo cũ (`report/BioRerank.md`, `report/draft/tieu_luan.md`, `report/tables/`) được giữ để đối chiếu, **không phải bản nộp**.
+
+---
+
+# Phần cũ (tháng 11/2026)
+
+API trả phí chỉ dùng **GPT-6 Luna**, và không chạy thêm lượt nào sau E1.
 
 ## Demo offline trên Windows
 
@@ -48,13 +87,13 @@ Các bài API dùng client giả. Nếu sandbox chặn thư mục tạm của py
 
 Ước tính bổ sung khoảng **10,48 USD**, chưa gồm dự phòng; chi tiết trong `results/cost_estimates/luna_remaining.json`. Ba lượt metadata vẫn dùng proxy token. Không cộng lại 3,78 USD của E1. Đây không phải khoản được phép chi.
 
-`scripts/run_api.py` mặc định chỉ chọn `gpt_small` (GPT-6 Luna) và **chỉ ước tính**. Cần `--execute` hoặc `--confirm` để chạy thật; `--max-usd` chặn trước nếu ước tính vượt trần. Không dùng cờ chạy thật khi chưa có quyết định mới của người dùng. M1 báo thiếu dữ liệu nếu metadata chưa có, thay vì chạy abstract-only rồi ghi nhầm là có metadata.
+`scripts/run_api.py` mặc định chỉ chọn `gpt_small` (GPT-6 Luna) và **chỉ ước tính**. Cần `--execute` hoặc `--confirm` để chạy thật; `--max-usd` chặn trước nếu ước tính vượt trần. Chỉ dùng cờ chạy thật khi nhóm đồng ý trả thêm phí. M1 báo thiếu dữ liệu nếu metadata chưa có, thay vì chạy abstract-only rồi ghi nhầm là có metadata.
 
 ## Tài nguyên còn thiếu để tái huấn luyện đầy đủ
 
 - Metadata TREC-COVID xử lý sẵn: `data/processed/trec-covid/doc_meta.json`, `topic_mesh.json`.
 - ID chia train/dev gốc và pack huấn luyện/đặc trưng gốc.
-- Embedding BioWordVec/à la carte, checkpoint và quyền truy cập Kaggle GPU. Hai ablation v2 mới có seed 0; chưa có seed 1/2.
+- Embedding BioWordVec/à la carte, checkpoint và quyền truy cập Kaggle GPU. Hai ablation v2 nay đủ ba seed (xem `results/runs/`).
 
 Không thay các file này bằng dữ liệu giả. Kết quả lịch sử được giữ nguyên và được ghi rõ nguồn trong báo cáo. Đợt hiện tại chưa tái lập lại toàn bộ quá trình huấn luyện.
 

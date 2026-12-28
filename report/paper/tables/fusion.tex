@@ -1,0 +1,23 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table*}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Kết hợp mô hình chuyên miền với mô hình tổng quát (nDCG@10). Các dòng giữa gộp thứ hạng của hai mô hình bằng RRF với $k=60$, trọng số bằng nhau, không dò tham số. Dòng cuối giữ thứ tự của MedCPT-CE và chỉ để bge-v2-m3 xếp lại nhóm bão hòa.}
+\label{tab:fusion}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr|rr}
+\toprule
+Hệ thống & BioASQ & TREC-COVID & OHSUMED & TREC-CT & SciFact & NFCorpus & TB y sinh & TB đối chứng \\
+\midrule
+MedCPT-CE & 78{,}5 & 69{,}4 & 55{,}1 & 43{,}5 & 79{,}6 & 34{,}7 & 60{,}1 & 26{,}5 \\
+bge-v2-m3 & 79{,}9 & 78{,}6 & 50{,}4 & 37{,}5 & 74{,}0 & 33{,}7 & 59{,}0 & 38{,}4 \\
+\midrule
+\rowcolor{mainc!10} \textbf{MedCPT-CE + bge-v2-m3} & 80{,}6 & 79{,}3 & 55{,}8 & 44{,}5 & 77{,}8 & 35{,}5 & 62{,}2 & 35{,}0 \\
+MedCPT-CE + BERT & 79{,}2 & 78{,}2 & 52{,}8 & 44{,}6 & 74{,}9 & 35{,}8 & 60{,}9 & 32{,}5 \\
+MedCPT-CE + mxbai & 79{,}0 & 81{,}0 & 50{,}4 & 38{,}4 & 76{,}8 & 36{,}6 & 60{,}4 & 34{,}4 \\
+bge-v2-m3 + mxbai & 79{,}5 & 82{,}8 & 48{,}1 & 33{,}7 & 74{,}9 & 35{,}4 & 59{,}1 & 39{,}1 \\
+BERT + bge-v2-m3 & 79{,}2 & 79{,}5 & 50{,}4 & 41{,}6 & 72{,}6 & 34{,}6 & 59{,}6 & 37{,}5 \\
+\midrule
+bge-v2-m3 chỉ xếp lại nhóm bão hòa & 79{,}2 & 75{,}9 & 54{,}7 & 43{,}6 & 79{,}9 & 34{,}9 & 61{,}4 & 32{,}3 \\
+\bottomrule
+\end{tabular}}
+\end{table*}

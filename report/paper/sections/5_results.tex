@@ -1,0 +1,26 @@
+\section{MedCPT-CE mạnh và yếu ở đâu (RQ1)}
+\label{sec:results}
+\input{tables/main}
+
+\pp{Đứng đầu nhóm nhỏ và vừa trên y sinh, với khoảng cách nhỏ} Trung bình trên sáu bộ y sinh, MedCPT-CE đạt 60,1, cao nhất trong các reranker công khai nhỏ và vừa được chấm trên cả sáu bộ (Bảng~\ref{tab:main}). Nó hơn bge-reranker-v2-m3, mô hình lớn gấp khoảng năm lần, 1,1 điểm; mức này không có ý nghĩa thống kê (KTC 95\% từ $-$0,3 đến 2,5). So với BERT, mô hình cùng kiến trúc nhưng học từ dữ liệu web, nó hơn 4,0 điểm (từ 2,5 đến 5,4). Vị trí đầu nhóm nhờ hai bộ lâm sàng: trên bốn bộ còn lại, bge-reranker-v2-m3 (66,5) và mxbai (66,2) nhỉnh hơn nó (65,5).
+
+\pp{Lợi thế gắn với miền y sinh} Trên ba bộ đối chứng, thứ tự đảo ngược: MedCPT-CE kém BERT 7,5 điểm và kém bge-reranker-v2-m3 11,9 điểm. Như vậy, so với BERT, nó hơn 4,0 điểm trên y sinh nhưng kém 7,5 điểm ngoài y sinh, chênh nhau 11,5 điểm (từ 9,3 đến 13,6). NQ chi phối nhóm đối chứng, và cũng có thể đã nằm trong dữ liệu huấn luyện của bge-reranker-v2-m3 (mục~\ref{sec:limits}). Khi bỏ NQ, MedCPT-CE còn kém bge-reranker-v2-m3 5,1 điểm và kém BERT 2,6 điểm, đều có ý nghĩa. Vì chỉ có ba bộ đối chứng, con số này mô tả chín bộ ở đây chứ chưa khái quát cho mọi miền. SciDocs là ngoại lệ: truy vấn và tài liệu ở đó đều là bài báo khoa học, nhãn là quan hệ trích dẫn, và MedCPT-CE có điểm cao nhất: hơn BERT 2,2 điểm, có ý nghĩa, và hơn bge-reranker-v2-m3 1,7 điểm, không có ý nghĩa (Hình~\ref{fig:profile}).
+
+\pp{Mạnh ở lâm sàng và mệnh đề khoa học} Trong nhóm nhỏ và vừa, MedCPT-CE có điểm cao nhất trên OHSUMED, TREC-CT và SciFact. So với BERT, dự đoán của chúng tôi đúng hướng trên cả ba bộ thêm sau, và có ý nghĩa ở hai: nó hơn 12,5 điểm trên OHSUMED và 3,6 trên TREC-CT; 2,0 điểm trên BioASQ thì chưa có ý nghĩa sau hiệu chỉnh ($p=0{,}09$). So với bge-reranker-v2-m3, nó hơn 6,0 điểm trên TREC-CT và 5,6 điểm trên SciFact, đều có ý nghĩa sau hiệu chỉnh; khoảng cách 4,7 điểm trên OHSUMED thì không ($p=0{,}16$).
+
+\pp{Mô hình lớn hơn nhiều vẫn tốt hơn} Qwen3-4B, lớn gấp khoảng 37 lần, hơn MedCPT-CE trên năm trong sáu bộ y sinh, đều có ý nghĩa, kể cả hai bộ lâm sàng (7,0 điểm trên OHSUMED và 3,7 trên TREC-CT); chỉ trên SciFact hai mô hình ngang nhau (0,3 điểm). Trung bình, nó hơn 5,3 điểm (từ 3,9 đến 6,7). Hai API, chỉ được chấm trên ba bộ, có điểm gần bằng Qwen3-4B. Lợi thế của MedCPT-CE vì vậy là lợi thế so với các mô hình cỡ nhỏ và vừa: chuyên miền bù được một phần cho kích thước, không thay thế được nó.
+
+\pp{Kém ở câu hỏi về đại dịch, khác biệt không rõ ở hai bộ còn lại} Trên TREC-COVID, MedCPT-CE kém mxbai 13,6 điểm và kém GPT-6 Luna 16,0 điểm, đều có ý nghĩa. Nó kém bge-reranker-v2-m3 9,2 điểm, sát ngưỡng ý nghĩa sau hiệu chỉnh ($p=0{,}058$). Trên BioASQ và NFCorpus, chênh lệch với bge-reranker-v2-m3 không có ý nghĩa ($-$1,4 và 1,0). Trên NFCorpus, các mô hình gần như không tách nhau. Trần thấp (54,4) không đủ để giải thích, vì FiQA có trần gần như vậy (58,8) mà khác biệt vẫn rõ; nhãn tạo tự động và truy vấn rất ngắn là hai khả năng chúng tôi chưa kiểm.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\colfig]{figures/profile}
+\caption{Chênh lệch nDCG@10 của MedCPT-CE với mô hình cùng kiến trúc (BERT) và với bge-reranker-v2-m3. Bên phải số 0: MedCPT-CE tốt hơn. Vạch ngang: KTC 95\% chưa hiệu chỉnh; ý nghĩa sau hiệu chỉnh Holm xem Bảng~\ref{tab:main}.}
+\label{fig:profile}
+\end{figure}
+
+\pp{Các mô hình tổng quát cũng yếu theo những cách khác nhau} mxbai mạnh nhất nhóm trên TREC-COVID nhưng không hơn BM25 trên OHSUMED và TREC-CT, hai bộ có truy vấn mô tả bệnh nhân. bge-reranker-base thấp hơn BM25 7,9 điểm trên BioASQ, và dạng câu hỏi là một nguyên nhân: bỏ từ để hỏi và từ chức năng làm nó tăng 10,8 điểm trên bộ này (KTC 8,8 đến 12,9).
+
+\pp{Mô hình cùng họ cũng giảm mạnh ngoài y sinh} MedCPT \emph{bi-encoder} cũng học từ log PubMed nhưng có kiến trúc khác. Nó đạt 56,3 trên y sinh, còn ngoài y sinh chỉ 16,1, thấp hơn cả BM25 (23,3). Sự sụt điểm ngoài y sinh vì vậy không chỉ xảy ra ở một checkpoint.
+
+\pp{Mốc không tiền huấn luyện, và số công bố} BiLSTM-ESIM, mô hình học từ đầu không có tiền huấn luyện, đạt 51,4 với bản tốt nhất: chỉ ngang BM25 (hơn 1,5 điểm, KTC $-$0,4 đến 3,4) và kém MedCPT-CE 8,8 điểm. Lỗi chính của bản đầu là cách lấy mẫu huấn luyện; sửa nó làm điểm tăng 9,5 trên NFCorpus (Phụ lục~\ref{app:esim}). Quy trình đo của chúng tôi khớp với số công bố: 12 trong 15 số của năm reranker lệch không quá 1 điểm (Phụ lục~\ref{app:e0}). So với số công bố (Phụ lục~\ref{app:api}), MedCPT-CE trên SciFact (79,6) cao hơn mọi dòng chúng tôi lấy từ \citet{abdallah2025rerankers} và kém DecisionRank-8B 0,6 điểm; trên TREC-COVID và NFCorpus, nó kém các mô hình từ 3B trở lên. Phụ lục~\ref{app:fp} kiểm ảnh hưởng của độ chính xác số học; Phụ lục~\ref{app:leak} kiểm rò rỉ dữ liệu.

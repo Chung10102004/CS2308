@@ -1,0 +1,23 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{The BioBERT (nboost) checkpoint with two tokenisations: lower-cased (the checkpoint's default) and cased. ``Reversed order'': the ranking correlates negatively with that of BERT (nboost); the ELECTRA column is a reference. \sig: $p<0.05$ after Holm over the nine datasets.}
+\label{tab:reversal}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{nDCG@10} & \multicolumn{3}{c}{\% of queries in reversed order} \\ Dataset & random & lower-cased & cased & difference [95\% CI] & ELECTRA & lower-cased & cased \\
+\midrule
+BioASQ & 9.1 & 76.6 & 73.5 & $-$3.1 [$-$4.3, $-$1.8]\sig & 0 & 3 & 18 \\
+TREC-COVID & 40.4 & 78.4 & 76.4 & $-$1.9 [$-$4.4, 0.6] & 0 & 0 & 0 \\
+OHSUMED & 17.0 & 47.1 & 37.4 & $-$9.7 [$-$14.3, $-$5.2]\sig & 0 & 2 & 19 \\
+TREC-CT & 12.8 & 6.7 & 4.1 & $-$2.7 [$-$4.0, $-$1.4]\sig & 6 & 86 & 98 \\
+SciFact & 4.4 & 58.7 & 55.2 & $-$3.4 [$-$5.8, $-$1.1]\sig & 0 & 70 & 89 \\
+NFCorpus & 15.2 & 31.3 & 27.8 & $-$3.5 [$-$4.7, $-$2.3]\sig & 0 & 17 & 46 \\
+\midrule
+SciDocs & 2.9 & 16.9 & 15.2 & $-$1.7 [$-$2.8, $-$0.6]\sig & 0 & 9 & 22 \\
+NQ & 3.4 & 41.6 & 32.2 & $-$9.5 [$-$12.8, $-$6.2]\sig & 0 & 0 & 4 \\
+FiQA & 3.0 & 32.9 & 33.1 & $+$0.2 [$-$1.2, 1.6] & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}}
+\end{table}

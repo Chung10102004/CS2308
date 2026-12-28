@@ -1,0 +1,56 @@
+% Biên dịch: tectonic -X compile main.tex   (hoặc xelatex + bibtex)
+\documentclass[10pt,twocolumn,a4paper]{article}
+\usepackage[a4paper,top=2cm,bottom=2.1cm,left=1.8cm,right=1.8cm,columnsep=0.7cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{amsmath,amssymb,booktabs,multirow,graphicx,xcolor,array,tabularx,enumitem,titlesec,caption,url}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xurl,placeins,float,needspace}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\renewcommand{\abstractname}{Tóm tắt}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\appendixname}{Phụ lục}
+\widowpenalty=10000 \clubpenalty=10000 \raggedbottom
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=2.5em \tolerance=2000
+\setlist{nosep,leftmargin=1.2em}
+\titlespacing*{\section}{0pt}{1.6ex plus .4ex}{.8ex}
+\titlespacing*{\subsection}{0pt}{1.2ex plus .3ex}{.5ex}
+\titleformat{\section}{\large\bfseries}{\thesection}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.6em}{}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\newcommand{\br}{\textsc{BioRerank}}
+\newcommand{\colfig}{\columnwidth}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\sig}{\textsuperscript{*}}
+\newcommand{\pp}[1]{\textbf{#1.}\ }
+\definecolor{mainc}{HTML}{257DE0}
+\definecolor{zsc}{HTML}{F47230}
+\definecolor{finc}{HTML}{00B894}
+\input{title}
+\begin{document}
+\maketitle
+\input{sections/0_abstract}
+\input{sections/1_intro}
+\input{sections/2_related}
+\input{sections/3_data}
+\input{sections/4_method}
+\input{sections/5_results}
+\input{sections/6_analysis}
+\input{sections/7_discussion}
+\input{sections/8_conclusion}
+\FloatBarrier
+\bibliographystyle{plainnat}
+{\footnotesize\linespread{.94}\selectfont\raggedright\setlength{\bibsep}{0pt plus 1pt}\bibliography{refs}}
+\FloatBarrier
+\clearpage
+\onecolumn
+\raggedbottom
+\appendix
+\input{sections/A_appendix}
+\end{document}

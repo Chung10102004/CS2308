@@ -1,0 +1,31 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Tái lập số công bố (nDCG@10). BM25: RankGPT; các dòng khác: \citet{abdallah2025rerankers}. Cột ``chúng tôi'' nhập ``tiêu đề. abstract''; cột cuối chỉ nhập abstract.}
+\label{tab:e0}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Hệ thống & Bộ & Công bố & Chúng tôi & Lệch & Chỉ abstract \\
+\midrule
+BM25 & TREC-COVID & 59{,}5 & 59{,}5 & 0{,}0 & -- \\
+BM25 & NFCorpus & 30{,}8 & 32{,}2 & $+$1{,}4 & -- \\
+BM25 & SciFact & 67{,}9 & 67{,}9 & 0{,}0 & -- \\
+bge-reranker-v2-m3 & TREC-COVID & 74{,}8 & 78{,}6 & $+$3{,}8 & 74{,}3 \\
+bge-reranker-v2-m3 & NFCorpus & 33{,}8 & 33{,}7 & $-$0{,}1 & 32{,}8 \\
+bge-reranker-v2-m3 & SciFact & 73{,}5 & 74{,}0 & $+$0{,}5 & 71{,}4 \\
+bge-reranker-base & TREC-COVID & 67{,}5 & 68{,}6 & $+$1{,}1 & 65{,}5 \\
+bge-reranker-base & NFCorpus & 31{,}1 & 31{,}6 & $+$0{,}5 & 30{,}2 \\
+bge-reranker-base & SciFact & 70{,}6 & 71{,}5 & $+$0{,}9 & 67{,}4 \\
+bge-reranker-large & TREC-COVID & 74{,}3 & 74{,}2 & $-$0{,}1 & 71{,}6 \\
+bge-reranker-large & NFCorpus & 34{,}8 & 33{,}8 & $-$1{,}0 & 32{,}8 \\
+bge-reranker-large & SciFact & 74{,}1 & 74{,}2 & $+$0{,}1 & 71{,}3 \\
+mxbai-rerank-base & TREC-COVID & 84{,}0 & 83{,}1 & $-$0{,}9 & 81{,}9 \\
+mxbai-rerank-base & NFCorpus & 35{,}6 & 35{,}5 & $-$0{,}2 & 35{,}3 \\
+mxbai-rerank-base & SciFact & 72{,}3 & 72{,}0 & $-$0{,}3 & 70{,}3 \\
+MonoT5-base & TREC-COVID & 72{,}2 & 74{,}1 & $+$1{,}8 & 72{,}1 \\
+MonoT5-base & NFCorpus & 34{,}8 & 35{,}1 & $+$0{,}2 & 35{,}0 \\
+MonoT5-base & SciFact & 73{,}1 & 73{,}2 & $+$0{,}1 & 72{,}9 \\
+\bottomrule
+\end{tabular}}
+\end{table}

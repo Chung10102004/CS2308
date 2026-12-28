@@ -1,0 +1,18 @@
+% Sinh bởi scripts/paper_build.py — không sửa tay
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Hai phép đổi truy vấn bằng luật: mức đổi nDCG@10 [KTC 95\%], trung bình qua các bộ, trên 811 và 541 truy vấn bị đổi. Cột cuối: mức giảm của mô hình đó trừ mức giảm của MedCPT-CE khi thay thuật ngữ bằng từ đồng nghĩa MeSH. \sig: $p<0{,}05$ sau hiệu chỉnh Holm trên năm phép thử, gồm cả BioBERT không in.}
+\label{tab:rewrites}
+\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+ & Câu hỏi $\to$ & Thuật ngữ $\to$ & MedCPT-CE \\ Hệ thống & từ khóa (4 bộ) & đồng nghĩa (6 bộ) & bền hơn \\
+\midrule
+\rowcolor{mainc!10} MedCPT-CE & $+$0{,}4 [$-$0{,}3; 1{,}2] & $-$4{,}1 [$-$5{,}5; $-$2{,}7] & -- \\
+ BERT (nboost) & $-$0{,}5 [$-$1{,}3; 0{,}3] & $-$5{,}9 [$-$7{,}6; $-$4{,}1] & $+$1{,}7 \\
+ bge-reranker-base & $+$2{,}3 [0{,}7; 4{,}0] & $-$7{,}0 [$-$8{,}6; $-$5{,}4] & $+$2{,}9\sig \\
+ bge-reranker-v2-m3 & $-$0{,}6 [$-$1{,}4; 0{,}1] & $-$6{,}1 [$-$7{,}6; $-$4{,}6] & $+$1{,}9\sig \\
+ mxbai-rerank-base & $-$0{,}1 [$-$1{,}0; 0{,}8] & $-$3{,}1 [$-$4{,}4; $-$1{,}9] & $-$1{,}0 \\
+\bottomrule
+\end{tabular}}
+\end{table}
