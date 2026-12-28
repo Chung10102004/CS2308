@@ -96,7 +96,7 @@ Lúc ghi, chúng tôi đã biết thành phần top-10 trên TREC-COVID: phần 
 
 ---
 
-# Kết quả thí nghiệm 1 (lần chạy thứ hai), ghi lúc 21:30 ngày 28/12/2026
+# Kết quả thí nghiệm 1 (lần chạy thứ hai), ghi khoảng 21:25 ngày 28/12/2026
 
 Năm trong sáu mô hình chạy xong. BERT seed 0 học xong nhưng hỏng ở bước đo mốc tham chiếu, do lỗi mã, trước khi chấm. Vì vậy BERT có hai seed (1, 2), PubMedBERT có ba.
 
@@ -105,10 +105,36 @@ Năm trong sáu mô hình chạy xong. BERT seed 0 học xong nhưng hỏng ở 
 - Dự đoán "bước 2 lớn hơn bước 1": **sai**. Dự đoán "bước 2 âm trên TREC-COVID, NQ và FiQA": đúng, cả ba có ý nghĩa sau hiệu chỉnh.
 - Quan sát thêm, không ghi trước: bỏ TREC-COVID, mỗi bước thêm 2,6 điểm.
 
-# Bổ sung lúc 21:30 ngày 28/12/2026, trước khi có kết quả của `tune_msfull`
+# Bổ sung khoảng 21:25 ngày 28/12/2026, khi `tune_msfull` đã gửi lên Kaggle nhưng còn chờ GPU
 
 Một người phản biện phát hiện bộ từ vựng của MedCPT-CE trùng khít bản PubMedBERT học cả toàn văn (`abstract-fulltext`), trong khi hai mốc ở thí nghiệm 1 dùng bản chỉ học tóm tắt (`abstract`).
 `tune_msfull` lặp lại bước 1 với đúng bản đó, cùng quy trình, một seed (0) vì quota GPU trong tuần sắp hết. Đây là phép kiểm độ vững, không thay kết quả chính.
 
 - Cách đọc: so nDCG@10 của mô hình này với ba seed của PubMedBERT (bản tóm tắt) và với MedCPT-CE. Kết luận về bước 2 đứng vững nếu, so với mô hình này, MedCPT-CE vẫn kém trên TREC-COVID, NQ và FiQA, vẫn hơn trên SciFact, và chênh lệch trung bình trên sáu bộ y sinh vẫn dưới 2 điểm.
 - Chúng tôi đoán: kết luận đứng vững; hai bản PubMedBERT lệch nhau dưới 1,5 điểm trên trung bình y sinh.
+
+---
+
+# Kết quả phép kiểm điểm khởi đầu (`tune_msfull`), ghi lúc 00:16 ngày 29/12/2026
+
+Chạy xong một seed, chấm được tám trong chín bộ; SciDocs và hai bản truy vấn khác của TREC-COVID bị bỏ vì hết giờ GPU.
+
+| So với PubMedBERT toàn văn | TREC-COVID | NQ | FiQA | SciFact | TB sáu bộ y sinh |
+|---|---|---|---|---|---|
+| MedCPT-CE hơn (kém) | −9,6 | −12,2 | −6,7 | +6,4 | −0,1 [−1,4; 1,3] |
+
+- Cả năm điều kiện ghi trước đều đạt, nên kết luận về bước 2 đứng vững.
+- Dự đoán "hai bản PubMedBERT lệch nhau dưới 1,5 điểm trên trung bình y sinh": đúng (0,7 [−0,3; 1,7]).
+- Quan sát thêm, không ghi trước: trên TREC-CT, bước 2 chỉ còn +2,1 thay vì +7,4. Vì vậy bài không còn quy lợi thế trên bộ này cho cách huấn luyện xếp hạng của MedCPT.
+- Bỏ TREC-COVID, hai bước thêm 3,3 và 1,8 điểm (hiệu 1,5 [−0,7; 3,7]), thay cho 2,6 và 2,6. Bài đổi câu "hai khâu góp ngang nhau" thành "không còn thấy khâu nào góp nhiều hơn".
+- Vì chỉ có một seed, mọi khoảng tin cậy ở mục này cộng thêm dao động giữa ba seed của bản học tóm tắt (sửa lúc 00:35, theo góp ý phản biện; trước đó các khoảng hẹp hơn vì bỏ qua dao động này). Kết luận không đổi.
+
+---
+
+# Phép kiểm cách nhập văn bản (`ce_abs`), ghi khoảng 00:40 ngày 29/12/2026, trước khi chạy
+
+Trên TREC-COVID, bge-reranker-v2-m3 giảm từ 78,6 xuống 74,3 khi chỉ nhập abstract, bỏ tiêu đề. MedCPT-CE chưa được thử với cách nhập này, nên chưa biết khoảng cách 9,2 điểm phụ thuộc bao nhiêu vào cách nhập.
+Chạy MedCPT-CE chỉ với abstract trên TREC-COVID, SciFact và NFCorpus (CPU, độ chính xác 32 bit), rồi so với năm reranker đã có số ở đúng cách nhập này.
+
+- Cách đọc: nếu khoảng cách với bge-reranker-v2-m3 và mxbai trên TREC-COVID vẫn âm và mxbai vẫn hơn có ý nghĩa, điểm yếu không phải do cách nhập. Nếu khoảng cách với bge-reranker-v2-m3 còn dưới một nửa (dưới 4,6 điểm), bài phải nói rằng cách nhập góp phần lớn vào khoảng cách đó.
+- Chúng tôi đoán: MedCPT-CE cũng giảm, khoảng 2 đến 4 điểm; khoảng cách hẹp lại một chút nhưng vẫn trên 4,6.
