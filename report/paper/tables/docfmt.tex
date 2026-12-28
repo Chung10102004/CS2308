@@ -1,19 +1,19 @@
 % Sinh bởi scripts/paper_build.py — không sửa tay
 \begin{table}[H]
 \centering\small\setlength{\tabcolsep}{4pt}
-\caption{Bỏ tiêu đề, chỉ nhập abstract: nDCG@10 và khoảng cách của MedCPT-CE với từng mô hình, khi nhập ``tiêu đề. abstract'' $\to$ chỉ abstract. \sig: khoảng cách khi chỉ nhập abstract có $p<0{,}05$ sau hiệu chỉnh Holm trên 5 phép thử.}
+\caption{Bỏ tiêu đề, chỉ nhập abstract: nDCG@10 và khoảng cách của MedCPT-CE với từng mô hình, khi nhập ``tiêu đề. abstract'' $\to$ chỉ abstract. \sig: khoảng cách khi chỉ nhập abstract có $p<0{,}05$ sau hiệu chỉnh Holm trên 15 phép thử.}
 \label{tab:docfmt}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
-\begin{tabular}{lrr}
+\begin{tabular}{lrrrrrr}
 \toprule
- & \multicolumn{2}{c}{TREC-COVID} \\ Hệ thống & nDCG@10 & MedCPT hơn \\
+ & \multicolumn{2}{c}{TREC-COVID} & \multicolumn{2}{c}{SciFact} & \multicolumn{2}{c}{NFCorpus} \\ Hệ thống & nDCG@10 & MedCPT hơn & nDCG@10 & MedCPT hơn & nDCG@10 & MedCPT hơn \\
 \midrule
-\rowcolor{mainc!10} MedCPT-CE & 69{,}4 $\to$ 67{,}3 & -- \\
-bge-reranker-base & 68{,}6 $\to$ 65{,}6 & $+$0{,}8 $\to$ $+$1{,}7 \\
-bge-reranker-large & 74{,}1 $\to$ 71{,}7 & $-$4{,}7 $\to$ $-$4{,}3 \\
-bge-reranker-v2-m3 & 78{,}6 $\to$ 74{,}3 & $-$9{,}2 $\to$ $-$6{,}9 \\
-mxbai-rerank-base & 83{,}1 $\to$ 81{,}9 & $-$13{,}6 $\to$ $-$14{,}6\sig \\
-MonoT5-base & 73{,}7 $\to$ 72{,}1 & $-$4{,}3 $\to$ $-$4{,}8 \\
+\rowcolor{mainc!10} MedCPT-CE & 69{,}4 $\to$ 67{,}3 & -- & 79{,}6 $\to$ 78{,}6 & -- & 34{,}7 $\to$ 34{,}6 & -- \\
+bge-reranker-base & 68{,}6 $\to$ 65{,}6 & $+$0{,}8 $\to$ $+$1{,}7 & 71{,}6 $\to$ 67{,}4 & $+$8{,}0 $\to$ $+$11{,}2\sig & 31{,}6 $\to$ 30{,}3 & $+$3{,}1 $\to$ $+$4{,}3\sig \\
+bge-reranker-large & 74{,}1 $\to$ 71{,}7 & $-$4{,}7 $\to$ $-$4{,}3 & 74{,}2 $\to$ 71{,}3 & $+$5{,}4 $\to$ $+$7{,}3\sig & 33{,}9 $\to$ 32{,}9 & $+$0{,}8 $\to$ $+$1{,}7 \\
+bge-reranker-v2-m3 & 78{,}6 $\to$ 74{,}3 & $-$9{,}2 $\to$ $-$6{,}9 & 74{,}0 $\to$ 71{,}4 & $+$5{,}6 $\to$ $+$7{,}2\sig & 33{,}7 $\to$ 32{,}9 & $+$1{,}0 $\to$ $+$1{,}7 \\
+mxbai-rerank-base & 83{,}1 $\to$ 81{,}9 & $-$13{,}6 $\to$ $-$14{,}6\sig & 72{,}0 $\to$ 70{,}3 & $+$7{,}6 $\to$ $+$8{,}3\sig & 35{,}6 $\to$ 35{,}4 & $-$0{,}9 $\to$ $-$0{,}8 \\
+MonoT5-base & 73{,}7 $\to$ 72{,}1 & $-$4{,}3 $\to$ $-$4{,}8 & 73{,}3 $\to$ 72{,}9 & $+$6{,}2 $\to$ $+$5{,}7\sig & 35{,}1 $\to$ 35{,}1 & $-$0{,}4 $\to$ $-$0{,}4 \\
 \bottomrule
 \end{tabular}}
 \end{table}

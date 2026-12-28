@@ -145,3 +145,9 @@ Chạy MedCPT-CE chỉ với abstract trên TREC-COVID, SciFact và NFCorpus (CP
 - MedCPT-CE giảm từ 69,4 xuống 67,3 (−2,1): đúng dự đoán (2 đến 4 điểm).
 - Kém bge-reranker-v2-m3 6,9 [0,9; 13,0] thay vì 9,2; kém mxbai 14,6 [8,6; 20,6], có ý nghĩa. Theo cách đọc đã ghi, điểm yếu không phải do cách nhập.
 - SciFact và NFCorpus còn đang chạy trên CPU lúc ghi.
+
+## Kết quả trên SciFact và NFCorpus, ghi ngày 29/12/2026 sau khi hai phép chạy xong (05:06)
+
+- SciFact: MedCPT-CE giảm từ 79,6 xuống 78,6; vẫn hơn cả năm mô hình có ý nghĩa (5,7 đến 11,2 điểm).
+- NFCorpus: giảm từ 34,7 xuống 34,6; khoảng cách với năm mô hình đổi nhiều nhất 1,2 điểm.
+- Không khoảng cách nào đổi dấu trên cả ba bộ. Lúc lập kế hoạch, chúng tôi không ghi dự đoán riêng cho hai bộ này.

@@ -1,0 +1,11 @@
+[{"stream_name":"stdout","time":9.842610774,"data":"code: {\"stamp\": \"2026-12-28 21:19:27\"}\n"}
+,{"stream_name":"stderr","time":50.502536422,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":56.137088134,"data":"\rLoading weights:   0%|          | 0/201 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 201/201 [00:00\u003c00:00, 8099.83it/s]\n"}
+,{"stream_name":"stdout","time":14654.976771037,"data":"medcpt_ce    nfcorpus      medcpt_ce.rk           308 truy vấn\n"}
+,{"stream_name":"stderr","time":14659.914122146,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":14659.914163532,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":14660.254196882,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":14660.254231453,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":14661.29912962,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":14662.68815193,"data":"[NbConvertApp] Writing 282998 bytes to __results__.html\n"}
+]
