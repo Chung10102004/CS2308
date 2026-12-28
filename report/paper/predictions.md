@@ -79,3 +79,36 @@ Thước đo chính: thay đổi nDCG@10 trên TREC-COVID so với bản gốc, 
 
 Giới hạn biết trước: `nfcite` khác `finq` cả về lĩnh vực và dạng truy vấn (tiêu đề bài viết). Hai nhánh BioASQ cũ cho thấy hai điều đó không ngăn được mức tăng, nhưng phép so này không sạch bằng `finrand` với `finfar`.
 Lúc ghi, chúng tôi đã biết thành phần top-10 trên TREC-COVID: phần lớn chỗ mà MedCPT-CE mất so với bge-reranker-v2-m3 thuộc về bài không trả lời hoặc chưa chấm, không phải bài trả lời một phần.
+
+---
+
+# Kết quả thí nghiệm 4, ghi lúc 20:55 ngày 28/12/2026
+
+| Nhánh | Thay đổi trên TREC-COVID | Từng seed | p (Holm, hai phép thử) |
+|---|---|---|---|
+| `nfcite` | +5,8 [2,1; 9,5] | 76,9; 74,9; 73,9 (bản gốc 69,4) | 0,007 |
+| `finrand` | −5,2 [−27,3; 16,9] | 74,2; 53,9; 64,6 | 0,48 |
+
+- Theo cách đọc ghi trước ("chỉ `nfcite` tăng"): nhãn hỏi–đáp không phải yếu tố cần. Phần còn lại, rằng ứng viên BM25 là yếu tố cần, chưa kết luận được: `finrand` dao động quá lớn giữa các seed, và `finfar` trừ `finrand` là 13,0 [−9,4; 35,5].
+- Dự đoán "`finrand` tăng gần bằng `finfar`": không được xác nhận.
+- Dự đoán "`nfcite` tăng ít hơn `finq`": đúng hướng, chưa có ý nghĩa (−3,2 [−7,2; 0,8]).
+- Quan sát thêm, không ghi trước: hàm mất mát 25 bước đầu của `finrand` là 0,02–0,03, so với 0,9–4,5 ở sáu nhánh kia; bài sai ngẫu nhiên quá dễ nên gần như không còn gì để học.
+
+---
+
+# Kết quả thí nghiệm 1 (lần chạy thứ hai), ghi lúc 21:30 ngày 28/12/2026
+
+Năm trong sáu mô hình chạy xong. BERT seed 0 học xong nhưng hỏng ở bước đo mốc tham chiếu, do lỗi mã, trước khi chấm. Vì vậy BERT có hai seed (1, 2), PubMedBERT có ba.
+
+- Điều kiện tin cậy đạt: BERT tự huấn luyện được 56,3 trên sáu bộ y sinh, checkpoint công khai 56,2; MRR@10 trên tập giữ lại là 0,31 cho cả hai loại mô hình.
+- Bước 1 (tiền huấn luyện): +3,2 [1,9; 4,5]. Bước 2 (cách huấn luyện xếp hạng của MedCPT): +0,6 [−0,7; 1,9].
+- Dự đoán "bước 2 lớn hơn bước 1": **sai**. Dự đoán "bước 2 âm trên TREC-COVID, NQ và FiQA": đúng, cả ba có ý nghĩa sau hiệu chỉnh.
+- Quan sát thêm, không ghi trước: bỏ TREC-COVID, mỗi bước thêm 2,6 điểm.
+
+# Bổ sung lúc 21:30 ngày 28/12/2026, trước khi có kết quả của `tune_msfull`
+
+Một người phản biện phát hiện bộ từ vựng của MedCPT-CE trùng khít bản PubMedBERT học cả toàn văn (`abstract-fulltext`), trong khi hai mốc ở thí nghiệm 1 dùng bản chỉ học tóm tắt (`abstract`).
+`tune_msfull` lặp lại bước 1 với đúng bản đó, cùng quy trình, một seed (0) vì quota GPU trong tuần sắp hết. Đây là phép kiểm độ vững, không thay kết quả chính.
+
+- Cách đọc: so nDCG@10 của mô hình này với ba seed của PubMedBERT (bản tóm tắt) và với MedCPT-CE. Kết luận về bước 2 đứng vững nếu, so với mô hình này, MedCPT-CE vẫn kém trên TREC-COVID, NQ và FiQA, vẫn hơn trên SciFact, và chênh lệch trung bình trên sáu bộ y sinh vẫn dưới 2 điểm.
+- Chúng tôi đoán: kết luận đứng vững; hai bản PubMedBERT lệch nhau dưới 1,5 điểm trên trung bình y sinh.
