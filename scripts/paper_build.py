@@ -273,7 +273,7 @@ def docfmt():
         c = [f"{f(F[d]['score'][s][0])} $\\to$ {f(F[d]['score'][s][1])} & " + ("--" if s == "medcpt" else f"{f(F[d]['gap'][s]['before']['delta'], 1, True)} $\\to$ {f(F[d]['gap'][s]['after']['delta'], 1, True)}{star(F[d]['gap'][s]['after'])}") for d in ds]
         rows.append(("\\rowcolor{mainc!10} " if s == "medcpt" else "") + f"{name(s)} & " + " & ".join(c))
     tab("docfmt", "l" + "rr" * len(ds), " & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{P.DS_NAME[d]}}}" for d in ds) + " \\\\ " + t("Hệ thống", "System") + "".join(t(" & nDCG@10 & MedCPT hơn", " & nDCG@10 & MedCPT margin") for _ in ds), rows,
-        t(f"Bỏ tiêu đề, chỉ nhập abstract: nDCG@10 và khoảng cách của MedCPT-CE với từng mô hình, khi nhập ``tiêu đề. abstract'' $\\to$ chỉ abstract. \\sig: khoảng cách khi chỉ nhập abstract có $p<0{{,}}05$ sau hiệu chỉnh Holm trên {5 * len(ds)} phép thử.",
+        t(f"So sánh hai cấu hình đầu vào: nDCG@10 và khoảng cách của MedCPT-CE với từng mô hình, khi nhập ``tiêu đề. abstract'' $\\to$ chỉ abstract. Cấu hình chỉ dùng abstract chạy ở FP32, bỏ giới hạn 512 token với các mô hình hỗ trợ đầu vào dài hơn và dùng phiên bản MonoT5 ban đầu. \\sig: khoảng cách khi chỉ nhập abstract có $p<0{{,}}05$ sau hiệu chỉnh Holm trên {5 * len(ds)} phép thử.",
           f"Dropping the title and giving only the abstract: nDCG@10 and the margin of MedCPT-CE over each model, with ``title. abstract'' $\\to$ abstract only. \\sig: the margin with the abstract only has $p<0.05$ after Holm over {5 * len(ds)} tests."), "docfmt")
 
 

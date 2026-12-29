@@ -3,8 +3,10 @@
 
 \subsection{Lợi thế đến từ đâu (RQ2)}
 \label{sec:rq2}
+\noindent\textbf{Với cùng quy trình huấn luyện xếp hạng trên MS MARCO, thay BERT bằng PubMedBERT tăng trung bình 3,2 điểm nDCG@10 trên sáu bộ y sinh.}
+
 \input{tables/decompose}
-Câu trả lời ngắn: tính trung bình trên sáu bộ y sinh, lợi thế trước BERT chủ yếu đến từ tiền huấn luyện trên PubMed. So với học trên MS MARCO, cách huấn luyện xếp hạng của MedCPT không thêm rõ ràng vào trung bình, vì nó giúp ở bộ này và làm kém đi ở bộ khác: hơn trên SciFact, kém trên TREC-COVID, NQ và FiQA.
+Trong thiết lập chính, khi cùng huấn luyện xếp hạng trên MS MARCO, thay BERT bằng PubMedBERT cho mức tăng trung bình rõ hơn trên sáu bộ y sinh. Mức đóng góp tương đối của hai bước thay đổi theo bộ dữ liệu và cách xử lý nhãn. So với học trên MS MARCO, cách huấn luyện xếp hạng của MedCPT không thêm rõ ràng vào trung bình, vì nó giúp ở bộ này và làm kém đi ở bộ khác: hơn trên SciFact, kém trên TREC-COVID, NQ và FiQA.
 
 \pp{Tiền huấn luyện nâng điểm trung bình} Chỉ đổi điểm khởi đầu từ BERT sang PubMedBERT, điểm trung bình trên sáu bộ y sinh tăng 3,2 (KTC 1,9 đến 4,5; Bảng~\ref{tab:decompose}). Thay tiếp cách huấn luyện xếp hạng bằng cách của MedCPT chỉ thêm 0,6 điểm, không có ý nghĩa (KTC $-$0,7 đến 1,9). Theo quy tắc chúng tôi ghi trước, một bước chỉ được coi là có đóng góp khi KTC của nó không chứa 0, nên ở đây chỉ có bước một. Nó hơn bước hai 2,6 điểm (KTC 0,5 đến 4,7), trái với dự đoán ghi trước rằng bước hai lớn hơn.
 
@@ -68,6 +70,8 @@ Không học với bài sai của BM25 & tinh chỉnh với bài sai ngẫu nhi�
 
 \subsection{Vì sao kém trên TREC-COVID (RQ3)}
 \label{sec:h2}
+\noindent\textbf{Trên TREC-COVID, PubMedBERT học xếp hạng bằng MS MARCO hơn MedCPT-CE 9,0 điểm nDCG@10, gợi ý rằng sự khác biệt giữa hai quy trình huấn luyện xếp hạng góp phần vào điểm yếu này.}
+
 ``Kém'' ở đây là so với mxbai, bge-reranker-v2-m3 và các mô hình lớn; chênh lệch với BERT, mô hình cùng kiến trúc, chỉ là $-$3,3 điểm (KTC $-$9,6 đến 3,0). Câu trả lời ngắn gồm năm ý. (i) So với học trên MS MARCO, điểm yếu xuất hiện ở khâu huấn luyện xếp hạng của MedCPT, không ở tiền huấn luyện: PubMedBERT học MS MARCO đạt 78,4 trên bộ này (mục~\ref{sec:rq2}). (ii) Mười bài đầu của MedCPT-CE thiếu bài trả lời trọn vẹn; nhãn thiếu giải thích một phần khoảng cách, không phải tất cả. (iii) Khi có thêm ứng viên, phần lớn hệ thống khác tăng điểm, còn nó thì không. (iv) Cách viết truy vấn có ảnh hưởng: với từ khóa do người viết, nó hơn BERT 7,5 điểm, nhưng so với mxbai và bge-reranker-v2-m3, hiệu ứng chưa vững. (v) Tinh chỉnh một lượt trên ứng viên của BM25 lấy lại phần lớn khoảng cách mà không cần dữ liệu y sinh; với bài sai ngẫu nhiên, kết quả không ổn định. Bảng~\ref{tab:causes} tóm tắt các nguyên nhân đã kiểm.
 
 \input{tables/top10}

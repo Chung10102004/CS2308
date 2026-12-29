@@ -1,7 +1,7 @@
 % Sinh bởi scripts/paper_build.py — không sửa tay
 \begin{table}[H]
 \centering\small\setlength{\tabcolsep}{4pt}
-\caption{Bỏ tiêu đề, chỉ nhập abstract: nDCG@10 và khoảng cách của MedCPT-CE với từng mô hình, khi nhập ``tiêu đề. abstract'' $\to$ chỉ abstract. \sig: khoảng cách khi chỉ nhập abstract có $p<0{,}05$ sau hiệu chỉnh Holm trên 15 phép thử.}
+\caption{So sánh hai cấu hình đầu vào: nDCG@10 và khoảng cách của MedCPT-CE với từng mô hình, khi nhập ``tiêu đề. abstract'' $\to$ chỉ abstract. Cấu hình chỉ dùng abstract chạy ở FP32, bỏ giới hạn 512 token với các mô hình hỗ trợ đầu vào dài hơn và dùng phiên bản MonoT5 ban đầu. \sig: khoảng cách khi chỉ nhập abstract có $p<0{,}05$ sau hiệu chỉnh Holm trên 15 phép thử.}
 \label{tab:docfmt}
 \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
 \begin{tabular}{lrrrrrr}
